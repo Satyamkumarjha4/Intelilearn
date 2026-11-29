@@ -1,0 +1,20 @@
+import { chromium, sleep, shot } from "./lib.mjs";
+import { newLearner } from "./flow.mjs";
+const [label, lat, kbps, cache] = process.argv.slice(2);
+const b = await chromium.launch();
+const { ctx } = await newLearner(b, "j12f");
+const p = await ctx.newPage();
+const cdp = await ctx.newCDPSession(p);
+await cdp.send("Network.enable"); if (cache === "off") await cdp.send("Network.setCacheDisabled", { cacheDisabled: true });
+await cdp.send("Network.emulateNetworkConditions", { offline: false, latency: Number(lat), downloadThroughput: (Number(kbps) * 1024) / 8, uploadThroughput: (Number(kbps) * 1024) / 8 });
+const t0 = Date.now(); const ev = [];
+p.on("request", (r) => { if (r.url().includes("/api/")) ev.push(`${Math.round((Date.now() - t0) / 1000)}s > ${r.method()} ${r.url().replace("http://localhost:7400", "")}`); });
+p.on("response", (r) => { if (r.url().includes("/api/")) ev.push(`${Math.round((Date.now() - t0) / 1000)}s < ${r.status()} ${r.url().replace("http://localhost:7400", "")}`); });
+p.on("console", (m) => { if (["error", "warning"].includes(m.type())) ev.push("console " + m.type() + ": " + m.text().slice(0, 120)); });
+await p.goto("/lessons/new", { waitUntil: "domcontentloaded", timeout: 120000 });
+await p.locator("#topic").fill("Fractions");
+for (let i = 0; i < 30; i++) { if (await p.locator("form button[type=submit]").isEnabled()) { console.log(label, "enabled after", Math.round((Date.now() - t0) / 1000), "s"); break; } await sleep(2000); if (i === 29) console.log(label, "STILL DISABLED after", Math.round((Date.now() - t0) / 1000), "s"); }
+console.log(ev.join("\n"));
+await shot(p, "j12e-" + label);
+console.log((await p.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 300));
+await b.close();

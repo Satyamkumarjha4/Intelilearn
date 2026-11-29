@@ -1,0 +1,17 @@
+ACCEPTED  B1j-001 this -> global object, computed key                     
+ACCEPTED  N0 a URL assembled from pieces defeats no-url                   
+ACCEPTED  N1 setTimeout(non-literal string): CSP has unsafe-eval          
+ACCEPTED  N2 setTimeout(template string)                                  
+ACCEPTED  N3 setInterval(string) with a cleanup                           
+ACCEPTED  N4 Function through a property descriptor (no .constructor)     
+ACCEPTED  N5 DOM node -> ownerDocument.defaultView                        
+ACCEPTED  N6 DOM node -> ownerDocument.location (navigate the frame)      
+ACCEPTED  N7 React event .view is the window                              
+ACCEPTED  N8 event target -> ownerDocument.createElement(script)          
+ACCEPTED  N9 <a href={built at run time}> (the frame navigates on click)  
+ACCEPTED  N10 <button formAction/ <input type=image src={U}>              
+ACCEPTED  N11 <svg><a href={U}> / <svg><image href={U}>                   
+ACCEPTED  N12 style url() assembled at run time                           
+rejected  CONTROL window.open                                             forbidden-global
+rejected  CONTROL .constructor                                            forbidden-member
+rejected  CONTROL setTimeout with a literal string                        forbidden-global

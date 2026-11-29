@@ -1,0 +1,20 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/repair",
+ "persona": "new-learner",
+ "body_sent": {
+  "error": {
+   "message": "boom"
+  },
+  "code_version": 999
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The lesson changed since that error was reported. Reload it.",
+  "code": "stale_code_version"
+ }
+}

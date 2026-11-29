@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/media/00000000-0000-0000-0000-000000000000",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "not_found"
+ }
+}

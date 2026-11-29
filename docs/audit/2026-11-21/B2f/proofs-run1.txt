@@ -1,0 +1,1797 @@
+ Container socra-b2f-backend-run-61484418bfcc Creating 
+ Container socra-b2f-backend-run-61484418bfcc Created 
+P1 before= {'status': 'failed', 'lesson_stage': 'failed'}
+FP2 status 202 reserved before/after 0 0
+FP2b can_retry= True retry status 202 {'run_id': '1777f35c-e46b-4017-be69-a0c0f403df1b', 'lesson_id': '4d7cefc5-0614-48d1-8989-dc9623443fd8'}
+FErased account f2a748b0-5989-43e3-aa63-b2a371c78058
+P3 after erasure: {'reason': 'Phoned her mother, Mrs Waiting, on 98765 43210', 'source': 'staff', 'learner_id': 'f2a748b0-5989-43e3-aa63-b2a371c78058'}
+.P4 {'media_sources': 5} 200
+.P4 {'media_sources': 'wikimedia'} 400
+Bad Request: /api/console/flow-settings
+FP4 {'media_sources': ['bogus']} 200
+.Bad Request: /api/console/flow-settings
+P4 {'allowed_media_licenses': []} 400
+FP4 {'alignment_max_rounds': 32767} 200
+.P4 {'prereq_trigger_max_correct': 32767} 200
+.P4b True
+.Bad Request: /api/console/flow-settings
+Bad Request: /api/console/flow-settings
+P4c 200 400 400 200
+.Internal Server Error: /api/console/flow-settings
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/settings.py", line 35, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FInternal Server Error: /api/console/providers/gemini
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 66, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FInternal Server Error: /api/console/models/7
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 124, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FInternal Server Error: /api/console/nodes/lesson.plan
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/routing.py", line 71, in put
+    data.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FInternal Server Error: /api/console/models
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 108, in post
+    fields.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+FInternal Server Error: /api/console/flow-settings
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/settings.py", line 35, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+FInternal Server Error: /api/console/providers/gemini
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 66, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+FInternal Server Error: /api/console/models/22
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 124, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+FInternal Server Error: /api/console/nodes/lesson.plan
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/routing.py", line 71, in put
+    data.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+FInternal Server Error: /api/console/models
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 108, in post
+    fields.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+FP5 patch /api/console/flow-settings None 200
+FP5 patch /api/console/providers/gemini None 200
+FP5 patch /api/console/models/37 None 200
+FBad Request: /api/console/nodes/lesson.plan
+P5 put /api/console/nodes/lesson.plan None 400
+.Bad Request: /api/console/models
+P5 post /api/console/models None 400
+.Not Found: /api/console/overview
+Unauthorized: /api/console/overview
+Not Found: /api/consolex/overview
+Unauthorized: /api/lessons
+Unauthorized: /api/lessons
+P6 {'anon console': 404, 'junk console': 401, 'junk bogus path': 404, 'junk lessons': 401, 'anon lessons': 401, 'learner console': 404}
+Not Found: /api/console/overview
+.Unauthorized: /api/console/overview
+P6b deactivated staff -> 401
+.Not Found: /api/console/overview
+P6c demoted staff -> 404
+.P7 fake calls 12 ModelCall rows 0
+.P8 status 202 {'id': '3a55e764-80d4-44c7-a02f-2f3e993c9092', 'status': 'cancelled'}
+.P8b 202 ready
+.P9 200 200 chain [] attention kinds []
+.P10 audit rows after 4 reads of learner data: 0
+.
+=================================== FAILURES ===================================
+__________ test_p1_retry_audit_before_holds_the_stage_after_the_retry __________
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba908f6270>
+make_run = <function make_run.<locals>._make at 0x7fba8f284900>
+make_lesson = <function make_lesson.<locals>._make at 0x7fba90474540>
+queue = <support.fixtures.RecordingQueue object at 0x7fba9066a1e0>
+
+    def test_p1_retry_audit_before_holds_the_stage_after_the_retry(staff_client, make_run, make_lesson, queue):
+        lesson = make_lesson(stage=Stage.FAILED, error="boom")
+        failed = make_run(lesson, status="failed")
+        assert staff_client.post(f"/api/console/runs/{failed.id}/retry").status_code == 202
+        entry = AuditEntry.objects.get(action="run.retry")
+        print("P1 before=", entry.before)
+>       assert entry.before["lesson_stage"] != Stage.FAILED  # the lesson WAS failed before the retry
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'failed' != Stage.FAILED
+E        +  where Stage.FAILED = Stage.FAILED
+
+/tests/console/test_b2f_proofs.py:35: AssertionError
+________________ test_p2_staff_retry_holds_the_learners_credits ________________
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba907aaa20>
+make_run = <function make_run.<locals>._make at 0x7fba8f2f9620>
+make_lesson = <function make_lesson.<locals>._make at 0x7fba8f2f96c0>
+queue = <support.fixtures.RecordingQueue object at 0x7fba90720b30>
+credits_on = <support.credits_fixtures.CreditsOn object at 0x7fba907219d0>
+user = <User: ada@example.com>
+
+    def test_p2_staff_retry_holds_the_learners_credits(staff_client, make_run, make_lesson, queue, credits_on, user):
+        credits_on.fund(user, 100)
+        lesson = make_lesson(stage=Stage.FAILED, error="boom")
+        failed = make_run(lesson, status="failed")
+        before = credits_on.reserved(user)
+        response = staff_client.post(f"/api/console/runs/{failed.id}/retry")
+        print("P2 status", response.status_code, "reserved before/after", before, credits_on.reserved(user))
+>       assert response.status_code == 202 and credits_on.reserved(user) > before
+E       assert (202 == 202 and 0 > 0)
+E        +  where 202 = <Response status_code=202, "application/json">.status_code
+E        +  and   0 = reserved(<User: ada@example.com>)
+E        +    where reserved = <support.credits_fixtures.CreditsOn object at 0x7fba907219d0>.reserved
+
+/tests/console/test_b2f_proofs.py:46: AssertionError
+_____ test_p2b_staff_retry_of_a_broke_learner_is_a_402_on_a_console_route ______
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba908ad580>
+make_run = <function make_run.<locals>._make at 0x7fba8f2fa5c0>
+make_lesson = <function make_lesson.<locals>._make at 0x7fba8f2fbf60>
+queue = <support.fixtures.RecordingQueue object at 0x7fba909d3800>
+credits_on = <support.credits_fixtures.CreditsOn object at 0x7fba909d2930>
+user = <User: ada@example.com>
+
+    def test_p2b_staff_retry_of_a_broke_learner_is_a_402_on_a_console_route(
+        staff_client, make_run, make_lesson, queue, credits_on, user
+    ):
+        lesson = make_lesson(stage=Stage.FAILED, error="boom")
+        failed = make_run(lesson, status="failed")
+        detail = staff_client.get(f"/api/console/runs/{failed.id}").json()
+        response = staff_client.post(f"/api/console/runs/{failed.id}/retry")
+        print("P2b can_retry=", detail["can_retry"], "retry status", response.status_code, response.json())
+>       assert detail["can_retry"] is True and response.status_code != 202
+E       assert (True is True and 202 != 202)
+E        +  where 202 = <Response status_code=202, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:57: AssertionError
+_______ test_p4_flow_settings_accept_values_the_graph_cannot_use[body1] ________
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8faba570>
+body = {'media_sources': 'wikimedia'}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            {"media_sources": 5},
+            {"media_sources": "wikimedia"},
+            {"media_sources": ["bogus"]},
+            {"allowed_media_licenses": []},
+            {"alignment_max_rounds": 32767},
+            {"prereq_trigger_max_correct": 32767},
+        ],
+    )
+    def test_p4_flow_settings_accept_values_the_graph_cannot_use(staff_client, body):
+        r = staff_client.patch("/api/console/flow-settings", body, format="json")
+        print("P4", body, r.status_code)
+>       assert r.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:94: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:253 Bad Request: /api/console/flow-settings
+_______ test_p4_flow_settings_accept_values_the_graph_cannot_use[body3] ________
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8fab8b90>
+body = {'allowed_media_licenses': []}
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            {"media_sources": 5},
+            {"media_sources": "wikimedia"},
+            {"media_sources": ["bogus"]},
+            {"allowed_media_licenses": []},
+            {"alignment_max_rounds": 32767},
+            {"prereq_trigger_max_correct": 32767},
+        ],
+    )
+    def test_p4_flow_settings_accept_values_the_graph_cannot_use(staff_client, body):
+        r = staff_client.patch("/api/console/flow-settings", body, format="json")
+        print("P4", body, r.status_code)
+>       assert r.status_code == 200
+E       assert 400 == 200
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:94: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:253 Bad Request: /api/console/flow-settings
+_ test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/flow-settings-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8fc95f10>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8ef14d70>
+path = '/api/console/flow-settings', method = 'patch', body = [{}]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/settings.py:35: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FlowSettingsInputSerializer(data=[{}], partial=True):
+    diagnostic_questions_per_band = IntegerField(help_text='5 ba...llowed_media_licenses = JSONField(decoder=None, encoder=None, required=False, style={'base_template': 'textarea.html'})
+data = [{}]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/flow-settings
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/settings.py", line 35, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+_ test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/providers/gemini-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8f8c4260>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8efbd6a0>
+path = '/api/console/providers/gemini', method = 'patch', body = [{}]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:66: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ProviderUpdateSerializer(data=[{}], partial=True):
+    rpm_limit = IntegerField(allow_null=True, min_value=1, required...  base_url = URLField(allow_blank=True, required=False)
+    enabled = BooleanField(required=False, source='is_enabled')
+data = [{}]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/providers/gemini
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 66, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+_ test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/models/{m}-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8f1d3470>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8f9d4d70>
+path = '/api/console/models/{m}', method = 'patch', body = [{}]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:124: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ModelUpdateSerializer(<LLMModel: gemini/gemini-3.5-flash>, data=[{}], partial=True):
+    id = BigIntegerField(label='I...SerializerMethodField(help_text='What to look at: no price, a price or a shutdown within 60 days, a deprecated model.')
+data = [{}]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/models/7
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 124, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+_ test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/nodes/lesson.plan-put] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8f1d39e0>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8fad2210>
+path = '/api/console/nodes/lesson.plan', method = 'put', body = [{}]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:310: in put
+    response = super().put(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:220: in put
+    return self.generic('PUT', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/routing.py:71: in put
+    data.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NodeRoutingInputSerializer(data=[{}]):
+    enabled = BooleanField(help_text='Only optional steps can be switched off.'...ecks reject")]), default=<class 'list'>, help_text='Events after which the next layer is tried. Empty: every failure.')
+data = [{}]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/nodes/lesson.plan
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/routing.py", line 71, in put
+    data.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+_ test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/models-post] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba909d16d0>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba908f4d70>
+path = '/api/console/models', method = 'post', body = [{}]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:302: in post
+    response = super().post(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:216: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:108: in post
+    fields.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ModelCreateSerializer(data=[{}]):
+    id = BigIntegerField(label='ID', read_only=True)
+    provider = SlugRelatedField...SerializerMethodField(help_text='What to look at: no price, a price or a shutdown within 60 days, a deprecated model.')
+data = [{}]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'dict'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/models
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 108, in post
+    fields.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'dict'
+_ test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/flow-settings-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba9060e900>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba90795490>
+path = '/api/console/flow-settings', method = 'patch', body = [[1]]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/settings.py:35: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = FlowSettingsInputSerializer(data=[[1]], partial=True):
+    diagnostic_questions_per_band = IntegerField(help_text='5 b...llowed_media_licenses = JSONField(decoder=None, encoder=None, required=False, style={'base_template': 'textarea.html'})
+data = [[1]]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/flow-settings
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/settings.py", line 35, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+_ test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/providers/gemini-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8fabba40>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8eff2d20>
+path = '/api/console/providers/gemini', method = 'patch', body = [[1]]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:66: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ProviderUpdateSerializer(data=[[1]], partial=True):
+    rpm_limit = IntegerField(allow_null=True, min_value=1, require...  base_url = URLField(allow_blank=True, required=False)
+    enabled = BooleanField(required=False, source='is_enabled')
+data = [[1]]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/providers/gemini
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 66, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+_ test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/models/{m}-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8ef3c680>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba90795130>
+path = '/api/console/models/{m}', method = 'patch', body = [[1]]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:318: in patch
+    response = super().patch(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:224: in patch
+    return self.generic('PATCH', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:124: in patch
+    changes.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ModelUpdateSerializer(<LLMModel: gemini/gemini-3.5-flash>, data=[[1]], partial=True):
+    id = BigIntegerField(label='...SerializerMethodField(help_text='What to look at: no price, a price or a shutdown within 60 days, a deprecated model.')
+data = [[1]]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/models/22
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 124, in patch
+    changes.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+_ test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/nodes/lesson.plan-put] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8eff3980>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8ef3eea0>
+path = '/api/console/nodes/lesson.plan', method = 'put', body = [[1]]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:310: in put
+    response = super().put(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:220: in put
+    return self.generic('PUT', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/routing.py:71: in put
+    data.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = NodeRoutingInputSerializer(data=[[1]]):
+    enabled = BooleanField(help_text='Only optional steps can be switched off....ecks reject")]), default=<class 'list'>, help_text='Events after which the next layer is tried. Empty: every failure.')
+data = [[1]]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/nodes/lesson.plan
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/routing.py", line 71, in put
+    data.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+_ test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/models-post] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8e9c2fc0>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8e955e50>
+path = '/api/console/models', method = 'post', body = [[1]]
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+>       r = getattr(staff_client, method)(url, body, format="json")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/console/test_b2f_proofs.py:123: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:302: in post
+    response = super().post(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:216: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+console/views/registry.py:108: in post
+    fields.is_valid(raise_exception=True)
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:225: in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py:456: in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ModelCreateSerializer(data=[[1]]):
+    id = BigIntegerField(label='ID', read_only=True)
+    provider = SlugRelatedFiel...SerializerMethodField(help_text='What to look at: no price, a price or a shutdown within 60 days, a deprecated model.')
+data = [[1]]
+
+    def to_internal_value(self, data):
+        settable = {field.field_name for field in self._writable_fields}
+>       refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                        ^^^^^^^^^^^^^^^^^^^
+E       TypeError: unhashable type: 'list'
+
+console/serializers.py:351: TypeError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/console/models
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/views/registry.py", line 108, in post
+    fields.is_valid(raise_exception=True)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 225, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/serializers.py", line 456, in run_validation
+    value = self.to_internal_value(data)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/console/serializers.py", line 351, in to_internal_value
+    refused = {key: ["This cannot be set here."] for key in data if key not in settable}
+                                                                    ^^^^^^^^^^^^^^^^^^^
+TypeError: unhashable type: 'list'
+_ test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/flow-settings-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8e9a7ec0>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8e9bfec0>
+path = '/api/console/flow-settings', method = 'patch', body = None
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+        r = getattr(staff_client, method)(url, body, format="json")
+        print("P5", method, url, body, r.status_code)
+>       assert r.status_code in (400, 500)
+E       assert 200 in (400, 500)
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:125: AssertionError
+_ test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/providers/gemini-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8e942720>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8e902a80>
+path = '/api/console/providers/gemini', method = 'patch', body = None
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+        r = getattr(staff_client, method)(url, body, format="json")
+        print("P5", method, url, body, r.status_code)
+>       assert r.status_code in (400, 500)
+E       assert 200 in (400, 500)
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:125: AssertionError
+_ test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/models/{m}-patch] _
+
+staff_client = <rest_framework.test.APIClient object at 0x7fba8eefba10>
+registry = <tests.console.conftest.registry.<locals>.Registry object at 0x7fba8eeadc10>
+path = '/api/console/models/{m}', method = 'patch', body = None
+
+    @pytest.mark.parametrize("path,method", [
+        ("/api/console/flow-settings", "patch"), ("/api/console/providers/gemini", "patch"),
+        ("/api/console/models/{m}", "patch"), ("/api/console/nodes/lesson.plan", "put"),
+        ("/api/console/models", "post"),
+    ])
+    @pytest.mark.parametrize("body", [[{}], [[1]], None])
+    def test_p5_a_list_or_null_body_is_a_server_error(staff_client, registry, path, method, body):
+        url = path.format(m=registry.models["flash"].id)
+        r = getattr(staff_client, method)(url, body, format="json")
+        print("P5", method, url, body, r.status_code)
+>       assert r.status_code in (400, 500)
+E       assert 200 in (400, 500)
+E        +  where 200 = <Response status_code=200, "application/json">.status_code
+
+/tests/console/test_b2f_proofs.py:125: AssertionError
+=========================== short test summary info ============================
+FAILED ::test_p1_retry_audit_before_holds_the_stage_after_the_retry - Asserti...
+FAILED ::test_p2_staff_retry_holds_the_learners_credits - assert (202 == 202 ...
+FAILED ::test_p2b_staff_retry_of_a_broke_learner_is_a_402_on_a_console_route
+FAILED ::test_p4_flow_settings_accept_values_the_graph_cannot_use[body1] - as...
+FAILED ::test_p4_flow_settings_accept_values_the_graph_cannot_use[body3] - as...
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/flow-settings-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/providers/gemini-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/models/{m}-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/nodes/lesson.plan-put]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body0-/api/console/models-post]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/flow-settings-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/providers/gemini-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/models/{m}-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/nodes/lesson.plan-put]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[body1-/api/console/models-post]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/flow-settings-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/providers/gemini-patch]
+FAILED ::test_p5_a_list_or_null_body_is_a_server_error[None-/api/console/models/{m}-patch]
+

@@ -1,0 +1,4 @@
+A) 200 not JSON          {'http_calls': 1, 'logged': [(1, ModelCall.Status.OK)], 'repair_prompt_sent': False, 'result': Answer(value=7)}
+B) 400 json_validate_failed {'http_calls': 1, 'logged': [(1, ModelCall.Status.FATAL_ERROR)], 'repair_prompt_sent': False, 'result': "AllModelsFailed: Every model for learner.assess failed: groq/openai/gpt-oss-20b: BadRequestError: Error code: 400 - {'error': {"}
+C) 200 prose, not JSON    {'http_calls': 2, 'logged': [(1, ModelCall.Status.INVALID_OUTPUT), (1, ModelCall.Status.OK)], 'repair_prompt_sent': True, 'result': Answer(value=7)}
+D) 200 JSON, wrong shape  {'http_calls': 2, 'logged': [(1, ModelCall.Status.INVALID_OUTPUT), (1, ModelCall.Status.OK)], 'repair_prompt_sent': True, 'result': Answer(value=7)}

@@ -1,0 +1,26 @@
+{
+ "request": "GET /api/credits/transactions",
+ "persona": "hindi",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": 23,
+    "kind": "earned",
+    "text": "Welcome gift: 30 credits",
+    "amount": 30,
+    "balance_after": 30,
+    "created_at": "2026-11-28T15:29:34.179724Z",
+    "subject": null
+   }
+  ]
+ }
+}

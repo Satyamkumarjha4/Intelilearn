@@ -1,0 +1,5 @@
+25 logins, one X-Forwarded-For (198.51.100.77), through Next: {401: 20, 429: 5}
+25 logins, a new X-Forwarded-For each, through Next:         {401: 25}
+25 logins, no X-Forwarded-For, through Next:                 {401: 20, 429: 5}
+40 parallel logins for one email (limit 10/min): {401: 10, 429: 30}
+5 more, one by one, right after: {429: 5}

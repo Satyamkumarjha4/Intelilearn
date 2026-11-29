@@ -1,0 +1,11 @@
+import { chromium, newContext, login, api, settle } from "./lib.mjs";
+import { sh } from "./flow.mjs";
+const b = await chromium.launch();
+const oid = sh(`from payments.models import PaymentOrder\no = PaymentOrder.objects.filter(user__email="audit-weekly@example.test").first()\nprint("OID", o.id)`).split("\n").find((l) => l.startsWith("OID")).split(" ")[1];
+const ctx = await newContext(b); const page = await ctx.newPage(); await page.goto("/auth"); await login(page, "monthly");
+console.log("other learner GET order:", (await api(page, "GET", `/payments/orders/${oid}`)).status);
+await page.goto(`/buy/return?order=${oid}`); await settle(page, 1500);
+console.log("page:", (await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 160));
+const ctx2 = await newContext(b); const p2 = await ctx2.newPage(); await p2.goto("/auth"); await login(p2, "weekly");
+console.log("owner GET order:", (await api(p2, "GET", `/payments/orders/${oid}`)).status);
+await b.close();

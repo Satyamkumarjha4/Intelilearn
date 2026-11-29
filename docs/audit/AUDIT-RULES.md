@@ -17,6 +17,7 @@ The run folder is `docs/audit/<run>/` (the orchestrator gives you `<run>`, e.g. 
   - Copy `.env` into the worktree if the proof needs it, and remove the worktree afterwards.
   - Paste the essential lines into the finding.
 - Never send a proof or a probe to any system that isn't on this machine.
+- Never set `LLM_TRACING`, `LANGSMITH_*`, `LANGFUSE_*` or any other setting that sends data off this machine, not even for one test run. To test how a setting behaves, use a fake value and block the network.
 - Audit only the baseline commit (tag `audit-baseline-<run>`). Put its SHA at the top of your report. If you notice the working tree differs from the tag, stop and tell the orchestrator.
 
 ## 2. Secrets, data and money

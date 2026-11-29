@@ -1,0 +1,70 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+  "topic": "Binary search",
+  "stage": "ready",
+  "route": "lesson",
+  "title": "Binary search",
+  "level": "proficient",
+  "entry": "self_rating",
+  "intent": "lesson",
+  "sheets_only": false,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:27:26.109104Z",
+  "updated_at": "2026-11-28T15:29:30.578044Z",
+  "test_status": "graded",
+  "test_score": {
+   "awarded": 0,
+   "available": 20
+  },
+  "latest_score": {
+   "awarded": 0,
+   "available": 20
+  },
+  "best_score": {
+   "awarded": 0,
+   "available": 20
+  },
+  "attempts_count": 2,
+  "has_open_attempt": false,
+  "material_count": 1,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "self_rating",
+  "self_rating": 4.0,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": {
+   "level": "proficient",
+   "source": "self_rating",
+   "known_concepts": [],
+   "gaps": [],
+   "start_point": "Skip the basics. Begin with the core ideas and go straight to how they are used.",
+   "confidence": "low"
+  },
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": null,
+   "prerequisite": null
+  },
+  "materials": [
+   "cheat_sheet"
+  ]
+ }
+}

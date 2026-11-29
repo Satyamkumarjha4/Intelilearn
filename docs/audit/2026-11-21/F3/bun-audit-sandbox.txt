@@ -1,0 +1,12 @@
+[0m[1mbun audit [0m[2mv1.3.2 (b131639c)[0m
+katex  >=0.11.0 <0.18.2
+  (direct dependency)
+  mafs › katex
+  rehype-katex › katex
+  remark-math › micromark-extension-math › katex
+  low: KaTeX: Existing prototype pollution can bypass trust restrictions - https://github.com/advisories/GHSA-238p-pmpm-9mq7
+1 vulnerabilities (1 low)
+To update all dependencies to the latest compatible versions:
+  bun update
+To update all dependencies to the latest versions (including breaking changes):
+  bun update --latest

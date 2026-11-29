@@ -1,0 +1,408 @@
+{
+ "request": "GET /api/console/overview?range=30d",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "range": "30d",
+  "period": {
+   "start": "2026-10-30T00:00:00Z",
+   "end": "2026-11-28T15:41:03.274011Z"
+  },
+  "health": {
+   "status": "ok",
+   "database": {
+    "ok": true,
+    "latency_ms": 1,
+    "detail": "PostgreSQL 17.11 on x86_64-pc-linux-musl"
+   },
+   "redis": {
+    "ok": true,
+    "latency_ms": 2,
+    "detail": "redis 7.4.11"
+   },
+   "celery": {
+    "ok": true,
+    "latency_ms": 1005,
+    "detail": "1 worker(s)"
+   },
+   "workers": 1
+  },
+  "lessons": {
+   "started": 7,
+   "finished": 3,
+   "failed": 1,
+   "previous_started": 0,
+   "previous_finished": 0
+  },
+  "spend": {
+   "range_total": "0.000000",
+   "per_lesson_avg": "0.000000",
+   "month_to_date": "0.000000",
+   "monthly_budget": "25.000000"
+  },
+  "calls": {
+   "total": 58,
+   "ok": 57,
+   "retried": 0,
+   "failed": 1,
+   "fallbacks": 0
+  },
+  "daily_spend": [
+   {
+    "date": "2026-10-30",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-10-31",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-01",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-02",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-03",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-04",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-05",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-06",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-07",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-08",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-09",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-10",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-11",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-12",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-13",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-14",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-15",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-16",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-17",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-18",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-19",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-20",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-21",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-22",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-23",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-24",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-25",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-26",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-27",
+    "by_provider": {}
+   },
+   {
+    "date": "2026-11-28",
+    "by_provider": {}
+   }
+  ],
+  "daily_activity": [
+   {
+    "date": "2026-10-30",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-10-31",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-01",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-02",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-03",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-04",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-05",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-06",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-07",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-08",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-09",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-10",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-11",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-12",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-13",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-14",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-15",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-16",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-17",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-18",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-19",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-20",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-21",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-22",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-23",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-24",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-25",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-26",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-27",
+    "lessons_started": 0,
+    "calls_total": 0,
+    "calls_worked": 0
+   },
+   {
+    "date": "2026-11-28",
+    "lessons_started": 7,
+    "calls_total": 58,
+    "calls_worked": 57
+   }
+  ],
+  "funnel": {
+   "started": 7,
+   "quick_check_done": 1,
+   "built": 3,
+   "test_submitted": 2,
+   "retested": 2,
+   "followups_started": 1,
+   "study_sheets": 0,
+   "failed_building": 1,
+   "waiting": 3
+  },
+  "slowest_steps": [
+   {
+    "node": "page.generate",
+    "p95_s": 0.156
+   },
+   {
+    "node": "test.generate",
+    "p95_s": 0.11
+   },
+   {
+    "node": "interactive.generate",
+    "p95_s": 0.055
+   },
+   {
+    "node": "page.compile",
+    "p95_s": 0.045
+   },
+   {
+    "node": "topic.traits",
+    "p95_s": 0.025
+   },
+   {
+    "node": "lesson.plan",
+    "p95_s": 0.023
+   }
+  ],
+  "attention": [
+   {
+    "kind": "lessons_failed",
+    "severity": "error",
+    "title": "1 lesson failed in the last 24 hours",
+    "detail": "Latest: Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan",
+    "link": "/console/runs?status=failed"
+   }
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "request": "POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer",
+ "persona": "monthly",
+ "body_sent": {
+  "question_id": "q5",
+  "answer": 0
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "done": false,
+  "step": 2,
+  "total": 5,
+  "question": {
+   "id": "q7",
+   "question": "(moderate_hard) Which statement about idea 7 of Photosynthesis is true?",
+   "options": [
+    "A false claim X about idea 7",
+    "A false claim Y about idea 7",
+    "The true statement about idea 7",
+    "A false claim Z about idea 7"
+   ]
+  }
+ }
+}

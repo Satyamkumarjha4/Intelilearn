@@ -1,0 +1,12 @@
+PASS dblclick on 'create lesson': one lesson, one hold {"lessons":1,"runs":{"flow":1},"subs":0,"mats":0,"quizzes":0,"qattempts":0,"holds":{"lesson.create:committed":1}}
+PASS dblclick on the Quick check hand-in: 7 held once, one lesson.continue hold {"lesson.create:committed":1,"lesson.continue:committed":1} stage=ready
+PASS lesson built, ledger consistent bal=121 txsum=121 consistent held=[] last=commit+0@lesson.continue(committed) hold-7@lesson.continue(committed) grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+PASS dblclick on 'Start the test': exactly one attempt {"lessons":1,"runs":{"flow":2},"subs":1,"mats":0,"quizzes":0,"qattempts":0,"holds":{"lesson.create:committed":1,"lesson.continue:committed":1}}
+  submit responses: [200]
+PASS dblclick on hand-in of the Test: one graded attempt, second submit refused or the same ["graded"] submit=[200]
+PASS dblclick on retake: one retake hold (2 credits), one new attempt {"lessons":1,"runs":{"question_bank":1,"flow":2},"subs":2,"mats":0,"quizzes":0,"qattempts":0,"holds":{"lesson.create:committed":1,"lesson.continue:committed":1,"test.retake:committed":1}}
+FAIL EXCEPTION TimeoutError: locator.dblclick: Timeout 10000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /add cheat sheet/i })
+
+{"console":8,"pageerrors":0,"failed":1,"http4xx5xx":0}

@@ -1,0 +1,71 @@
+{
+ "request": "GET /api/credits/plans",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "plans": [
+   {
+    "key": "one_time",
+    "name": "One-time credits",
+    "kind": "one_time",
+    "credits": 0,
+    "period_days": 365,
+    "price_paise": 200,
+    "max_quantity": 1
+   },
+   {
+    "key": "weekly_pro",
+    "name": "Weekly Pro",
+    "kind": "recurring",
+    "credits": 100,
+    "period_days": 7,
+    "price_paise": 14700,
+    "max_quantity": 12
+   },
+   {
+    "key": "monthly_pro",
+    "name": "Monthly Pro",
+    "kind": "recurring",
+    "credits": 500,
+    "period_days": 28,
+    "price_paise": 59700,
+    "max_quantity": 1
+   },
+   {
+    "key": "pro_plus",
+    "name": "Pro Plus",
+    "kind": "recurring",
+    "credits": 750,
+    "period_days": 28,
+    "price_paise": 83700,
+    "max_quantity": 1
+   }
+  ],
+  "one_time": {
+   "min_credits": 10,
+   "max_credits": 5000,
+   "price_paise_per_credit": 200,
+   "valid_days": 365
+  },
+  "periods": [
+   {
+    "plan": "monthly_pro",
+    "plan_name": "Monthly Pro",
+    "status": "active",
+    "starts_at": "2026-11-28T15:27:25.361946Z",
+    "ends_at": "2026-12-26T15:27:25.361946Z",
+    "credits": 500
+   }
+  ],
+  "queue": {
+   "open": 1,
+   "limit": 12
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "request": "GET /api/auth/me",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "dabf972b-fe10-4dd2-99db-a3d7f73a1b1a",
+  "email": "audit-history@example.test",
+  "name": "Hana History",
+  "profile_complete": true,
+  "is_staff": false
+ }
+}

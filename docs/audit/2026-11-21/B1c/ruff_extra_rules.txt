@@ -1,0 +1,9 @@
+96	ANN001	missing-type-function-argument
+39	ANN201	missing-return-type-undocumented-public-function
+33	ANN204	missing-return-type-special-method
+18	TRY003	raise-vanilla-args
+ 6	BLE001	blind-except
+ 5	ANN202	missing-return-type-private-function
+ 1	C901  	complex-structure
+Found 198 errors.
+No fixes available (49 hidden fixes can be enabled with the `--unsafe-fixes` option).

@@ -1,0 +1,92 @@
+{
+ "request": "GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/materials/cheat_sheet",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "kind": "cheat_sheet",
+  "content": {
+   "title": "Sheets only topic: cheat sheet",
+   "summary": "The essentials of Sheets only topic.",
+   "sections": [
+    {
+     "items": [
+      {
+       "kind": "formula",
+       "label": "Sheets only topic (0)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "T(n) = O(\\log n)",
+       "variables": [
+        {
+         "symbol": "n",
+         "meaning": "size of the input"
+        }
+       ],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (1)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (2)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (3)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Key ideas"
+    },
+    {
+     "items": [
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (4)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (5)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Sheets only topic (6)",
+       "content": "Remember: Sheets only topic works like this in Sheets only topic.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Watch out for"
+    }
+   ]
+  },
+  "solutions": {}
+ }
+}

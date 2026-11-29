@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/console/payments/45fc38f5-a042-470d-ab9b-9463f80f63b3/refund",
+ "persona": "staff",
+ "body_sent": {
+  "token": "55555555-5555-4555-8555-555555555555"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Only a payment that was fulfilled can be refunded.",
+  "code": "not_fulfilled"
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "request": "POST /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f/retry",
+ "persona": "weekly",
+ "body_sent": null,
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "run_id": "7527a085-91e4-45f9-bee8-e6efbd364524"
+ }
+}

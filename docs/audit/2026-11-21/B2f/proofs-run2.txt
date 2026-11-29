@@ -1,0 +1,12 @@
+ Container socra-b2f-backend-run-e4faee183020 Creating 
+ Container socra-b2f-backend-run-e4faee183020 Created 
+Bad Request: /api/console/flow-settings
+P11 {'media_sources': 'wikimedia'} 400 {'detail': 'Please correct the highlighted fields.', 'code': 'invalid', 'fields': {'media_sources': ['Enter a valid JSON.']}}
+Bad Request: /api/console/flow-settings
+P11 {'allowed_media_licenses': []} 400 {'detail': 'Please correct the highlighted fields.', 'code': 'invalid', 'fields': {'allowed_media_licenses': ['This field is required.']}}
+P11 {'media_sources': 5} 200 
+P11 {'media_sources': {'a': 1}} 200 
+P11 {'media_sources': ['bogus']} 200 
+P11 {'allowed_media_licenses': [7]} 200 
+..P1b stopped_in preparing_diagnostic retry 202 audit before {'status': 'cancelled', 'lesson_stage': 'preparing_diagnostic'}
+.

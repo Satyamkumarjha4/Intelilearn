@@ -1,0 +1,6 @@
+gemini 429 daily quota (GoogleRateLimitError)        status=None  retryable=True  delay1=0.5s breaker_counts=False
+gemini 401 (GoogleAuthenticationError)               status=None  retryable=False delay1=0.5s breaker_counts=False
+gemini 400 (GoogleInvalidRequestError)               status=None  retryable=False delay1=0.5s breaker_counts=False
+groq 429 daily quota                                 status=429   retryable=False delay1=30.0s breaker_counts=False
+groq 400 json_validate_failed                        status=400   retryable=False delay1=0.5s breaker_counts=False
+groq 401                                             status=401   retryable=False delay1=0.5s breaker_counts=True

@@ -1,0 +1,82 @@
+ Container socra-b2f-redis-1 Running 
+ Container socra-b2f-db-1 Running 
+ Container socra-b2f-sandbox-build-1 Starting 
+ Container socra-b2f-sandbox-build-1 Started 
+ Container socra-b2f-db-1 Waiting 
+ Container socra-b2f-redis-1 Waiting 
+ Container socra-b2f-sandbox-build-1 Waiting 
+ Container socra-b2f-redis-1 Healthy 
+ Container socra-b2f-db-1 Healthy 
+ Container socra-b2f-sandbox-build-1 Exited 
+ Container socra-b2f-backend-run-a7f2e12f83a1 Creating 
+ Container socra-b2f-backend-run-a7f2e12f83a1 Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 12%]
+........................................................................ [ 25%]
+........................................................................ [ 38%]
+........................................................................ [ 51%]
+........................................................................ [ 64%]
+........................................................................ [ 77%]
+........................................................................ [ 90%]
+...................................................                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                       Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------
+console/__init__.py                            0      0      0      0   100%
+console/access.py                             10      0      2      0   100%
+console/admin.py                              14      3      0      0    79%   16, 19, 22
+console/apps.py                                4      0      0      0   100%
+console/audit.py                              11      0      0      0   100%
+console/errors.py                             12      0      0      0   100%
+console/migrations/0001_initial.py             7      0      0      0   100%
+console/migrations/__init__.py                 0      0      0      0   100%
+console/models.py                             17      1      0      0    94%   28
+console/outcomes.py                           31      0      2      0   100%
+console/pagination.py                          6      0      0      0   100%
+console/periods.py                            37      0      4      0   100%
+console/serializers.py                       469      1     14      1    99%   763
+console/serializers_auth.py                  100      0      0      0   100%
+console/serializers_credits.py               161      0      2      0   100%
+console/serializers_testimonials.py           16      0      0      0   100%
+console/services/__init__.py                   0      0      0      0   100%
+console/services/abuse.py                     39      0      4      0   100%
+console/services/attention.py                 81      0     10      0   100%
+console/services/credit_config.py             57      0     10      0   100%
+console/services/erasure.py                   50      0     12      0   100%
+console/services/flow_settings.py             25      0      2      0   100%
+console/services/health.py                    25      0      0      0   100%
+console/services/learner_verification.py     107      0     22      0   100%
+console/services/learners.py                  43      0      6      0   100%
+console/services/overview.py                  97      0      6      0   100%
+console/services/payments.py                  23      0      6      0   100%
+console/services/prices.py                    62      1     22      2    96%   89->86, 106
+console/services/probing.py                   38      0      8      0   100%
+console/services/registry.py                  84      0      6      0   100%
+console/services/revenue.py                   26      0      0      0   100%
+console/services/routing.py                  147      1     30      1    99%   315
+console/services/runs.py                     124      0     22      0   100%
+console/services/signups.py                   79      0     12      0   100%
+console/services/testimonials.py              69      0     12      0   100%
+console/services/usage.py                     70      0      6      0   100%
+console/services/wallets.py                   50      0      6      0   100%
+console/urls.py                                3      0      0      0   100%
+console/views/__init__.py                      0      0      0      0   100%
+console/views/base.py                         18      0      0      0   100%
+console/views/credits.py                      44      1      2      1    96%   131
+console/views/erasure.py                      19      0      0      0   100%
+console/views/overview.py                     13      0      0      0   100%
+console/views/payments.py                     73      0      8      1    99%   48->50
+console/views/people.py                       31      0      0      0   100%
+console/views/registry.py                     73      0      2      0   100%
+console/views/routing.py                      46      0      6      0   100%
+console/views/runs.py                         42      0      2      0   100%
+console/views/settings.py                     15      0      0      0   100%
+console/views/signin.py                       67      0      0      0   100%
+console/views/testimonials.py                 33      0      0      0   100%
+console/views/usage.py                        28      0      2      0   100%
+--------------------------------------------------------------------------------------
+TOTAL                                       2696      8    248      6    99%

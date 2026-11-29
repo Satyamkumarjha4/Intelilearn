@@ -1,0 +1,1 @@
+{"request": "POST /api/auth/login (body is a JSON list)", "status": 500, "headers": {"content-type": "text/html; charset=utf-8"}, "response": "(HTML debug page, DEBUG=true on this stack; with DEBUG=false Django answers a short HTML 'Server Error (500)')"}

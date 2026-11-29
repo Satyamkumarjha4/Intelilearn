@@ -1,0 +1,34 @@
+{
+ "request": "GET /api/credits/wallet",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "balance": 300,
+  "reserved": 0,
+  "buckets": [
+   {
+    "source": "signup",
+    "remaining": 14,
+    "expires_at": null
+   },
+   {
+    "source": "admin_grant",
+    "remaining": 270,
+    "expires_at": null
+   },
+   {
+    "source": "admin_grant",
+    "remaining": 16,
+    "expires_at": null
+   }
+  ],
+  "next_expiry": null,
+  "exempt": false
+ }
+}

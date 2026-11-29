@@ -1,0 +1,183 @@
+{
+ "request": "POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust",
+ "persona": "staff",
+ "body_sent": {
+  "amount": 1,
+  "reason": "x1 probe",
+  "token": "11111111-1111-4111-8111-111111111111"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "learner": {
+   "id": "dabf972b-fe10-4dd2-99db-a3d7f73a1b1a",
+   "name": "Hana History",
+   "email": "audit-history@example.test"
+  },
+  "balance": 301,
+  "reserved": 0,
+  "credits_exempt": false,
+  "buckets": [
+   {
+    "id": "782a9416-c927-4237-8f36-fe56bbb3a63a",
+    "source": "signup",
+    "remaining": 14,
+    "granted": 30,
+    "expires_at": null,
+    "lapsed": false,
+    "created_at": "2026-11-28T15:27:26.039715Z"
+   },
+   {
+    "id": "8254e131-835f-4d06-83f5-5a9ec07805ed",
+    "source": "admin_grant",
+    "remaining": 270,
+    "granted": 270,
+    "expires_at": null,
+    "lapsed": false,
+    "created_at": "2026-11-28T15:27:26.061747Z"
+   },
+   {
+    "id": "86f749d8-da4e-4d4e-bb4a-8b5ed4da41dc",
+    "source": "admin_grant",
+    "remaining": 16,
+    "granted": 16,
+    "expires_at": null,
+    "lapsed": false,
+    "created_at": "2026-11-28T15:29:37.792701Z"
+   },
+   {
+    "id": "c892d981-ca82-4c52-a511-ad6d60637ce2",
+    "source": "admin_grant",
+    "remaining": 1,
+    "granted": 1,
+    "expires_at": null,
+    "lapsed": false,
+    "created_at": "2026-11-28T15:42:20.399724Z"
+   }
+  ],
+  "transactions": [
+   {
+    "id": 46,
+    "type": "admin_adjust",
+    "amount": 1,
+    "balance_after": 301,
+    "action": "",
+    "reason": "x1 probe",
+    "created_at": "2026-11-28T15:42:20.399724Z"
+   },
+   {
+    "id": 26,
+    "type": "admin_adjust",
+    "amount": 16,
+    "balance_after": 300,
+    "action": "",
+    "reason": "audit seed: synthetic persona",
+    "created_at": "2026-11-28T15:29:37.792701Z"
+   },
+   {
+    "id": 22,
+    "type": "commit",
+    "amount": 0,
+    "balance_after": 284,
+    "action": "quiz.create",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:33.295470Z"
+   },
+   {
+    "id": 21,
+    "type": "hold",
+    "amount": -2,
+    "balance_after": 284,
+    "action": "quiz.create",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:32.939275Z"
+   },
+   {
+    "id": 20,
+    "type": "commit",
+    "amount": 0,
+    "balance_after": 286,
+    "action": "sheet.generate",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:32.262760Z"
+   },
+   {
+    "id": 19,
+    "type": "hold",
+    "amount": -3,
+    "balance_after": 286,
+    "action": "sheet.generate",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:31.868912Z"
+   },
+   {
+    "id": 18,
+    "type": "commit",
+    "amount": 0,
+    "balance_after": 289,
+    "action": "test.retake",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:31.083268Z"
+   },
+   {
+    "id": 17,
+    "type": "hold",
+    "amount": -2,
+    "balance_after": 289,
+    "action": "test.retake",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:30.802719Z"
+   },
+   {
+    "id": 16,
+    "type": "grant",
+    "amount": 1,
+    "balance_after": 291,
+    "action": "",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:30.640565Z"
+   },
+   {
+    "id": 15,
+    "type": "commit",
+    "amount": 0,
+    "balance_after": 290,
+    "action": "lesson.create",
+    "reason": "",
+    "created_at": "2026-11-28T15:29:30.626269Z"
+   },
+   {
+    "id": 14,
+    "type": "hold",
+    "amount": -10,
+    "balance_after": 290,
+    "action": "lesson.create",
+    "reason": "",
+    "created_at": "2026-11-28T15:27:26.089503Z"
+   },
+   {
+    "id": 13,
+    "type": "admin_adjust",
+    "amount": 270,
+    "balance_after": 300,
+    "action": "",
+    "reason": "audit seed: synthetic persona",
+    "created_at": "2026-11-28T15:27:26.061747Z"
+   },
+   {
+    "id": 12,
+    "type": "grant",
+    "amount": 30,
+    "balance_after": 30,
+    "action": "",
+    "reason": "",
+    "created_at": "2026-11-28T15:27:26.039715Z"
+   }
+  ]
+ }
+}

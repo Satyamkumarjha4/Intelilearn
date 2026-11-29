@@ -1,0 +1,16 @@
+{
+ "request": "GET /api/lessons",
+ "persona": "zero-credits",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": []
+ }
+}

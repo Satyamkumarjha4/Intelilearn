@@ -1,0 +1,1 @@
+{"DB_CONN_MAX_AGE": "<default>", "requests": 50, "statuses": {"200": 50}, "burst_s": 0.8, "before": {"active": "1", "idle": "3"}, "right_after": {"active": "1", "idle": "45"}, "after_90s": {"active": "1", "idle": "45"}, "after_150s": {"active": "1", "idle": "1"}}

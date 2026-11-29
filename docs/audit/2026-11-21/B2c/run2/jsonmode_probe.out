@@ -1,0 +1,2 @@
+groq response_format = {'type': 'json_object'} | messages = [{"role": "user", "content": "Assess the learner."}] | schema on the wire: False
+openai_compatible response_format = {'type': 'json_object'} | messages = [{"content": "Assess the learner.", "role": "user"}] | schema on the wire: False

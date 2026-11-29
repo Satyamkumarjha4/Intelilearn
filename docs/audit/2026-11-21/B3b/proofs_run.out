@@ -1,0 +1,13 @@
+. B3B 001 runs queued: 3 | same reserve: True | balance: 20
+B3B 001 lesson: ready | balance: 30 | holds: ['released', 'released']
+.B3B 001 threads: ['GraphRun', 'GraphRun', 'GraphRun', 'GraphRun', 'GraphRun', 'GraphRun'] | runs: 6 | reserves: 1
+======================= 3 passed, 25 deselected in 3.47s =======================
+=== expiry
+============================= test session starts ==============================
+django: version: 5.2.17, settings: config.settings (from ini)
+collected 1 item
+. B3B 002 cycle 1: balance 100, now lapsing 2026-12-12
+B3B 002 cycle 2: balance 100, now lapsing 2027-01-11
+B3B 002 cycle 3: balance 100, now lapsing 2027-02-10
+.
+============================== 1 passed in 2.56s ===============================

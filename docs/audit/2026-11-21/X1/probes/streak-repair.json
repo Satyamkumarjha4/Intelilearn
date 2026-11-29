@@ -1,0 +1,22 @@
+{
+ "request": "POST /api/credits/streak/repair",
+ "persona": "streak",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "day": "2026-11-27",
+  "cost": 1,
+  "bonus": 0,
+  "streak": {
+   "current": 6,
+   "longest": 6,
+   "run_started_on": "2026-11-22",
+   "alive": true
+  }
+ }
+}

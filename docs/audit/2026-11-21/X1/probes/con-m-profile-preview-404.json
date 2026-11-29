@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/console/profiles/zzz/preview",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "not_found"
+ }
+}

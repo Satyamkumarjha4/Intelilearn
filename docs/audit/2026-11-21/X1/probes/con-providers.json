@@ -1,0 +1,29 @@
+{
+ "request": "GET /api/console/providers",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "key": "fake",
+    "kind": "openai_compatible",
+    "api_key_env": "FAKE_LLM_API_KEY",
+    "api_key_set": true,
+    "base_url": "http://fake-llm.lan:9000/v1",
+    "rpm_limit": null,
+    "enabled": true,
+    "models_count": 1,
+    "spend_7d": "0.000000"
+   }
+  ]
+ }
+}

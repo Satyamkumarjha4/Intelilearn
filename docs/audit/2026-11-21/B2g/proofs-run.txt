@@ -1,0 +1,682 @@
+ Container socra-b2g-backend-run-7d3f48a3d008 Creating 
+ Container socra-b2g-backend-run-7d3f48a3d008 Created 
+B2G P2 stored stage after Stop raced the worker: failed
+FB2G P2b stored stage after the worker raced a Stop: ready ''
+FB2G P4 lessons made from one attempt's one revisit topic: [('Quantum field theory', 'recommendation'), ('Medieval French poetry', 'recommendation'), ('Sorting', 'recommendation')] gate asked: [('recommendation', 'lesson.create'), ('recommendation', 'lesson.create'), ('recommendation', 'lesson.create')]
+.B2G P5 follow-up detail at creation: {'stage': 'preparing_diagnostic', 'route': '', 'entry': 'followup', 'origin': 'followup', 'level_source': '', 'intent': 'lesson', 'followup_level': 'foundation', 'assessment': None, 'results': {'diagnostic': None, 'prerequisite': None}}
+B2G P5 assessment.source sent for a follow-up: followup | allowed by the schema enum: ['diagnostic', 'quiz_result', 'self_rating', 'test_score']
+B2G P5 runs: [('flow', 'start')]
+FB2G P6 submit with a 400-digit integer answer -> OverflowError | attempt status: in_progress
+FBad Request: /api/lessons/bef110d7-6bf0-407c-8040-a33bcfcbe505/test/attempts/b3819040-e883-4c7e-9548-4c804a71181f/answers/t6
+B2G P6b PUT answer 1e999 -> 400 b'{"detail":"Please correct the highlighted fields.","code":"invalid","fields":{"answer":["Value must be valid JSON."]}}'
+.B2G P10 non-ASCII sig raised TypeError comparing strings with non-ASCII characters is not supported
+Internal Server Error: /api/media/5693cf5e-86f6-410c-a7c2-9a08fcc3bb23
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/views.py", line 803, in get
+    if not MediaUrlSigner().verify(asset_id, exp, sig):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/media_urls.py", line 32, in verify
+    return hmac.compare_digest(self._signature(asset_id, expires), str(sig))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: comparing strings with non-ASCII characters is not supported
+.B2G P11 numerical key 4.0 answer 4, 11 -> awarded 2 of 2
+.B2G P12 after the admin delete: lesson rows 0 model calls 0
+.B2G P1 outcomes: ['GraphRun', 'GraphRun'] retry runs: 2 queued: 2
+FB2G P8 two submits: ['AttemptSealed', 'Submitted']
+.B2G P8b two saves: ['TestSubmission', 'QuestionLocked'] stored: {'t1': 0}
+.B2G P8c two quiz submits: ['AlreadyAttempted', 'tuple'] runs: 1
+B2G P8c two chooses: ['RunInProgress', 'GraphRun'] runs: 1
+B2G P8c two sheet requests: ['GraphRun', 'RunInProgress'] runs: 1
+.B2G P8d two retakes: [False, True] asked: 1 attempts: 2
+.......Run 4f0dbd36-e5b3-463b-a409-6be65e1e8f9d failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 82, in run
+    result = ctx.invoke(state, self.node_key, messages, schema=self.schema_of(state))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/context.py", line 102, in invoke
+    return self.gateway.invoke(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/fakes.py", line 75, in invoke
+    raise item
+llm_registry.gateway.AllModelsFailed: Every model for diagnostic.generate failed: gemini: 401
+During task with name 'generate_diagnostic' and id '4a3d88a9-6e2a-7c7b-938c-3c926eb408a8'
+.............Run f461dabb-67f1-4eee-8ab2-bb3ebeefeba7 stopped by the learner, then raised RuntimeError('the connection dropped')
+.Run cdf12d80-9967-47b9-800b-34638a79c1a7 failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 191, in _stream
+    graph = self.graphs.builder(graph_name).build(saver)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/registry.py", line 39, in builder
+    raise UnknownGraph(f"Unknown graph {name!r}; known graphs: {', '.join(sorted(self.builders))}") from None
+graph.registry.UnknownGraph: "Unknown graph 'runtime_repair'; known graphs: flow"
+...Run 3bd83857-b324-4e9b-84c3-1452e081b98f failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/mastery.py", line 60, in run
+    raise RunFailed(state.get("error") or "The study sheet could not be written.")
+graph.errors.RunFailed: The study sheets still failed their checks: Use at least 2 sections.; A cheat sheet needs at least 6 items; it has 4.
+During task with name 'fail_study_material' and id '88c004b0-e8b2-56a0-03c6-a89b472c340f'
+..Run a1054f08-866f-408d-880d-010cf9d32717 failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/repair.py", line 89, in run
+    raise RepairFailed("The model returned the same code, so nothing was changed.")
+graph.errors.RepairFailed: The model returned the same code, so nothing was changed.
+During task with name 'repair_runtime' and id '252c8dad-8138-c0a2-15eb-911a87dff951'
+..Run 319d1d15-4f71-407a-a0cd-900b7cceb1d2 failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 82, in run
+    result = ctx.invoke(state, self.node_key, messages, schema=self.schema_of(state))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/context.py", line 102, in invoke
+    return self.gateway.invoke(
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/fakes.py", line 75, in invoke
+    raise item
+llm_registry.gateway.AllModelsFailed: Every model for test.grade failed: gemini: 429
+During task with name 'grade_open' and id '21475dd3-c1d6-da09-11d8-98b5925471ed'
+....................Run 85f6d5be-c59c-470e-a991-91843858ef3f failed
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 303, in _commit
+    return self.connection.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/connection.py", line 309, in commit
+    self.wait(self._commit_gen())
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/connection.py", line 495, in wait
+    return waiting.wait(
+           ^^^^^^^^^^^^^
+  File "psycopg_binary/_psycopg/waiting.pyx", line 255, in psycopg_binary._psycopg.wait_c
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/_connection_base.py", line 592, in _commit_gen
+    yield from self._exec_command(b"COMMIT")
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/_connection_base.py", line 487, in _exec_command
+    raise e.error_from_result(result, encoding=self.pgconn._encoding)
+psycopg.errors.ForeignKeyViolation: insert or update on table "lessons_quiz" violates foreign key constraint "lessons_quiz_lesson_id_f96710de_fk_lessons_lesson_id"
+DETAIL:  Key (lesson_id)=(f6bb4041-3354-4193-9540-996ebc0063d1) is not present in table "lessons_lesson".
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 163, in run
+    return self.publish(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/diagnose.py", line 116, in publish
+    quiz, _ = Quiz.objects.update_or_create(
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/query.py", line 987, in update_or_create
+    with transaction.atomic(using=self.db):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/transaction.py", line 263, in __exit__
+    connection.commit()
+  File "/opt/venv/lib/python3.12/site-packages/django/utils/asyncio.py", line 26, in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 327, in commit
+    self._commit()
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 302, in _commit
+    with debug_transaction(self, "COMMIT"), self.wrap_database_errors:
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 303, in _commit
+    return self.connection.commit()
+           ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/connection.py", line 309, in commit
+    self.wait(self._commit_gen())
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/connection.py", line 495, in wait
+    return waiting.wait(
+           ^^^^^^^^^^^^^
+  File "psycopg_binary/_psycopg/waiting.pyx", line 255, in psycopg_binary._psycopg.wait_c
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/_connection_base.py", line 592, in _commit_gen
+    yield from self._exec_command(b"COMMIT")
+  File "/opt/venv/lib/python3.12/site-packages/psycopg/_connection_base.py", line 487, in _exec_command
+    raise e.error_from_result(result, encoding=self.pgconn._encoding)
+django.db.utils.IntegrityError: insert or update on table "lessons_quiz" violates foreign key constraint "lessons_quiz_lesson_id_f96710de_fk_lessons_lesson_id"
+DETAIL:  Key (lesson_id)=(f6bb4041-3354-4193-9540-996ebc0063d1) is not present in table "lessons_lesson".
+During task with name 'publish_diagnostic' and id 'c9789656-7399-5f11-58c3-6bdc38c98edd'
+B2G nodes after the delete: [{'node': 'validate_diagnostic', 'status': 'running'}, {'node': 'validate_diagnostic', 'status': 'done'}, {'node': 'publish_diagnostic', 'status': 'running'}]
+B2G events: ['node', 'node', 'node', 'node', 'node', 'node', 'node']
+B2G raised: DoesNotExist('Lesson matching query does not exist.')
+B2G run row still there: False lesson still there: False
+B2G threads right after the erase: set()
+B2G threads at the end: {'f'}
+.B2G Q1 after the 503: stage failed | attempt stored: True
+B2G Q1 retry payload keys: []
+Run 1f806851-9dfe-4310-8a53-ec6ae17c396a failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/diagnose.py", line 143, in run
+    attempt = QuizAttempt.objects.get(pk=state["diagnostic_attempt_id"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/query.py", line 635, in get
+    raise self.model.DoesNotExist(
+lessons.models.QuizAttempt.DoesNotExist: QuizAttempt matching query does not exist.
+During task with name 'grade_diagnostic' and id 'fa790e86-d7a5-29ae-3aae-78c483e606b6'
+B2G Q1 retry run: failed | Something went wrong while building the lesson (DoesNotExist). Press Retry. | lesson: failed 
+FB2G Q2 after the perfect Quick check: stage awaiting_choice route mastery
+B2G Q2 after the 503: stage failed
+B2G Q2 the failed run's payload: {'resume': {'choice': 'lesson'}}
+B2G Q2 retry payload keys: []
+Run 2bb97734-c650-45a5-b9a2-364c5e275eb7 failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 177, in run
+    return {self.result_key: self.accept(value)}
+                             ^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/mastery.py", line 38, in accept
+    raise ValueError(f"Unknown choice {choice!r}")
+ValueError: Unknown choice True
+During task with name 'await_choice' and id '8283c934-b167-0855-7297-ae1758c92b71'
+B2G Q2 retry run nodes: {'await_choice': 'done'} | lesson stage: failed route: mastery | status: failed
+.B2G P7 seconds for a digit run ending in '-': {1000: 0.041, 3000: 0.35, 6000: 1.403}
+F
+=================================== FAILURES ===================================
+________ test_B2G_P2_fail_overwrites_a_lesson_the_worker_just_finished _________
+
+make_lesson = <function make_lesson.<locals>._make at 0x7f86d54a2f20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f86d5cfac00>
+
+    @pytest.mark.django_db
+    def test_B2G_P2_fail_overwrites_a_lesson_the_worker_just_finished(make_lesson, monkeypatch):
+        lesson = make_lesson(stage=Stage.GENERATING_LESSON)
+    
+        class WorkerFinishesInTheWindow(StageTransitions):
+            def allowed(self, source, target):
+                verdict = super().allowed(source, target)
+                Lesson.objects.filter(pk=lesson.pk).update(stage=Stage.READY)  # the worker's write lands here
+                return verdict
+    
+        monkeypatch.setattr("lessons.models.StageTransitions", WorkerFinishesInTheWindow)
+        lesson.fail("Cancelled. Press Retry to continue where it stopped.")
+        stored = Lesson.objects.get(pk=lesson.pk).stage
+        print("B2G P2 stored stage after Stop raced the worker:", stored)
+>       assert stored == Stage.READY  # a finished lesson must not become failed
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'failed' == Stage.READY
+E         
+E         - ready
+E         + failed
+
+/tests/lessons/test_b2g_proofs.py:75: AssertionError
+_______________ test_B2G_P2b_advance_overwrites_a_failed_lesson ________________
+
+make_lesson = <function make_lesson.<locals>._make at 0x7f86d5239ee0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f86d5219820>
+
+    @pytest.mark.django_db
+    def test_B2G_P2b_advance_overwrites_a_failed_lesson(make_lesson, monkeypatch):
+        lesson = make_lesson(stage=Stage.GENERATING_LESSON)
+    
+        class StopLandsInTheWindow(StageTransitions):
+            def allowed(self, source, target):
+                verdict = super().allowed(source, target)
+                Lesson.objects.filter(pk=lesson.pk).update(stage=Stage.FAILED, error="Cancelled")
+                return verdict
+    
+        monkeypatch.setattr("lessons.models.StageTransitions", StopLandsInTheWindow)
+        lesson.advance_to(Stage.READY)
+        stored = Lesson.objects.get(pk=lesson.pk)
+        print("B2G P2b stored stage after the worker raced a Stop:", stored.stage, repr(stored.error))
+>       assert stored.stage == Stage.FAILED  # the stop was recorded first and READY wins anyway
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 'ready' == Stage.FAILED
+E         
+E         - failed
+E         + ready
+
+/tests/lessons/test_b2g_proofs.py:92: AssertionError
+________________ test_B2G_P5_what_the_api_sends_for_a_followup _________________
+
+user = <User: ada@example.com>
+make_lesson = <function make_lesson.<locals>._make at 0x7f86d52c5620>
+queue = <support.fixtures.RecordingQueue object at 0x7f86d5d1fda0>
+bound_registry = <LLMModel: fake/fake-model>
+
+    @pytest.mark.django_db
+    def test_B2G_P5_what_the_api_sends_for_a_followup(user, make_lesson, queue, bound_registry):
+        from lessons.followups import FollowupService
+    
+        parent = ready(make_lesson, topic="Binary search")
+        lesson, run = FollowupService(queue=queue, gate=CountingGate()).create(parent, "foundation")
+        detail = LessonDetailSerializer(Lesson.objects.get(pk=lesson.pk)).data
+        keys = ("stage", "route", "entry", "origin", "level_source", "intent", "followup_level", "assessment", "results")
+        print("B2G P5 follow-up detail at creation:", {k: detail[k] for k in keys})
+        assessment = FollowupSource().assess(AssessmentRequest(followup_level="foundation"))
+        shown = AssessmentSerializer(LevelScheme.upgraded(assessment)).data
+        print("B2G P5 assessment.source sent for a follow-up:", shown["source"], "| allowed by the schema enum:", sorted(LevelSource.values))
+        quiz_run = GraphRun.objects.filter(lesson=lesson).values_list("graph", "trigger")
+        print("B2G P5 runs:", list(quiz_run))
+>       assert shown["source"] in LevelSource.values
+E       AssertionError: assert 'followup' in ['diagnostic', 'self_rating', 'test_score', 'quiz_result']
+E        +  where ['diagnostic', 'self_rating', 'test_score', 'quiz_result'] = LevelSource.values
+
+/tests/lessons/test_b2g_proofs.py:136: AssertionError
+_____________ test_B2G_P6_a_huge_integer_answer_blocks_the_attempt _____________
+
+make_lesson = <function make_lesson.<locals>._make at 0x7f86d52c6340>
+queue = <support.fixtures.RecordingQueue object at 0x7f86d52f8050>
+
+    @pytest.mark.django_db
+    def test_B2G_P6_a_huge_integer_answer_blocks_the_attempt(make_lesson, queue):
+        lesson = ready(make_lesson)
+        service = AttemptService(queue=queue, gate=CountingGate())
+        attempt = service.start(lesson).attempt
+        numerical = next(q for q in attempt.questions if q["type"] == "numerical")
+        service.save_answer(lesson, attempt.pk, numerical["id"], 10**400)
+        try:
+            service.submit(lesson, attempt.pk)
+            outcome = "submitted"
+        except Exception as exc:
+            outcome = type(exc).__name__
+        attempt.refresh_from_db()
+        print("B2G P6 submit with a 400-digit integer answer ->", outcome, "| attempt status:", attempt.status)
+>       assert outcome == "submitted"
+E       AssertionError: assert 'OverflowError' == 'submitted'
+E         
+E         - submitted
+E         + OverflowError
+
+/tests/lessons/test_b2g_proofs.py:156: AssertionError
+_______________________ test_B2G_P1_two_retries_at_once ________________________
+
+make_lesson = <function make_lesson.<locals>._make at 0x7f86d4e2bec0>
+queue = <support.fixtures.RecordingQueue object at 0x7f86d4f72690>
+
+    @pytest.mark.django_db(transaction=True)
+    def test_B2G_P1_two_retries_at_once(make_lesson, queue):
+        lesson = make_lesson(stage=Stage.FAILED, error="boom")
+        GraphRun.objects.create(lesson=lesson, graph="flow", trigger="start", status="failed")
+        gate = CountingGate()
+    
+        def retry():
+            return LessonService(queue=queue, gate=gate).retry(Lesson.objects.get(pk=lesson.pk))
+    
+        outcomes = together([retry, retry])
+        runs = GraphRun.objects.filter(lesson=lesson, trigger="retry")
+        print("B2G P1 outcomes:", [type(o).__name__ for o in outcomes], "retry runs:", runs.count(), "queued:", len(queue.runs))
+>       assert runs.count() == 1  # the rule: a second Retry while one is queued is refused (RunInProgress)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+E       assert 2 == 1
+E        +  where 2 = count()
+E        +    where count = <GraphRunQuerySet [<GraphRun: Lesson flow · Retry · queued>, <GraphRun: Lesson flow · Retry · queued>]>.count
+
+/tests/lessons/test_b2g_proofs.py:55: AssertionError
+___________ test_B2G_PROOF_answer_while_the_queue_is_down_then_retry ___________
+
+make_runner = <function make_runner.<locals>._make at 0x7f86d448d940>
+prepared = <Lesson: Binary search (Preparing the diagnostic)>
+gateway = <support.fakes.FakeGateway object at 0x7f86d44a29c0>
+publisher = <tests.lessons.test_b2g_runner_proof.ListPublisher object at 0x7f86d44a2f00>
+valid_bundle = {'diagnostic': [{'id': 'q1', 'band': 'basic', 'concept': 'concept basic 0', 'question': 'What is true about concept ba...': ['prerequisite 5 choice A', 'prerequisite 5 choice B', 'prerequisite 5 choice C', 'prerequisite 5 choice D'], ...}]}
+queue = <support.fixtures.RecordingQueue object at 0x7f86d440f290>
+
+    def test_B2G_PROOF_answer_while_the_queue_is_down_then_retry(make_runner, prepared, gateway, publisher, valid_bundle, queue):
+        from lessons.errors import QueueUnavailable
+        from lessons.services import QuizService
+    
+        gateway.script("diagnostic.generate", valid_bundle).script("learner.assess", ASSESSMENT)
+        make_runner().execute(new_run(prepared).id)  # the Quick check is served; the thread waits at its question
+        quiz = Quiz.objects.get(lesson=prepared, kind="diagnostic")
+        answers = {q["id"]: q["correct_index"] if n < 5 else (q["correct_index"] + 1) % 4 for n, q in enumerate(quiz.questions)}
+    
+        with pytest.raises(QueueUnavailable):
+            QuizService(queue=DownQueue()).submit(Lesson.objects.get(pk=prepared.pk), "diagnostic", answers)
+        lesson = Lesson.objects.get(pk=prepared.pk)
+        print("B2G Q1 after the 503: stage", lesson.stage, "| attempt stored:", QuizAttempt.objects.filter(quiz=quiz).exists())
+    
+        retry_run = LessonService(queue=queue).retry(lesson)  # the queue is back
+        print("B2G Q1 retry payload keys:", sorted(retry_run.payload))
+        make_runner().execute(retry_run.id)
+        retry_run.refresh_from_db()
+        lesson.refresh_from_db()
+        print("B2G Q1 retry run:", retry_run.status, "|", retry_run.error[:120], "| lesson:", lesson.stage, lesson.route)
+>       assert retry_run.status != GraphRun.Status.FAILED
+E       AssertionError: assert 'failed' != GraphRun.Status.FAILED
+E        +  where 'failed' = <GraphRun: Lesson flow · Retry · failed>.status
+E        +  and   GraphRun.Status.FAILED = <enum 'Status'>.FAILED
+E        +    where <enum 'Status'> = GraphRun.Status
+
+/tests/lessons/test_b2g_runner_proof.py:902: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    lessons.runner:runner.py:162 Run 1f806851-9dfe-4310-8a53-ec6ae17c396a failed
+Traceback (most recent call last):
+  File "/app/lessons/runner.py", line 156, in _execute
+    interrupt = self._stream(run)
+                ^^^^^^^^^^^^^^^^^
+  File "/app/lessons/runner.py", line 196, in _stream
+    for mode, chunk in graph.stream(payload, config, context=context, stream_mode=["updates", "custom"]):
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/main.py", line 2967, in stream
+    for _ in runner.tick(
+             ^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 344, in tick
+    _panic_or_proceed(
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_runner.py", line 687, in _panic_or_proceed
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_executor.py", line 80, in done
+    task.result()
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/usr/local/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/pregel/_retry.py", line 617, in run_with_retry
+    return task.proc.invoke(task.input, config)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 707, in invoke
+    input = context.run(step.invoke, input, config, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 447, in invoke
+    ret = self.func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/base.py", line 43, in __call__
+    return self.run(state, ctx)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/app/graph/nodes/diagnose.py", line 143, in run
+    attempt = QuizAttempt.objects.get(pk=state["diagnostic_attempt_id"])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/models/query.py", line 635, in get
+    raise self.model.DoesNotExist(
+lessons.models.QuizAttempt.DoesNotExist: QuizAttempt matching query does not exist.
+During task with name 'grade_diagnostic' and id 'fa790e86-d7a5-29ae-3aae-78c483e606b6'
+__________________ test_B2G_P7_the_number_regex_is_quadratic ___________________
+
+    def test_B2G_P7_the_number_regex_is_quadratic():
+        from graph.questions.types import NumericalType
+    
+        timings = {}
+        for n in (1000, 3000, 6000):
+            started = time.perf_counter()
+            NumericalType.NUMBER.match("1" * n + "-")
+            timings[n] = round(time.perf_counter() - started, 3)
+        print("B2G P7 seconds for a digit run ending in '-':", timings)
+>       assert timings[6000] < 0.2
+E       assert 1.403 < 0.2
+
+/tests/lessons/test_b2g_proofs.py:184: AssertionError
+=========================== short test summary info ============================
+FAILED ::test_B2G_P2_fail_overwrites_a_lesson_the_worker_just_finished - Asse...
+FAILED ::test_B2G_P2b_advance_overwrites_a_failed_lesson - AssertionError: as...
+FAILED ::test_B2G_P5_what_the_api_sends_for_a_followup - AssertionError: asse...
+FAILED ::test_B2G_P6_a_huge_integer_answer_blocks_the_attempt - AssertionErro...
+FAILED ::test_B2G_P1_two_retries_at_once - assert 2 == 1
+FAILED ::test_B2G_PROOF_answer_while_the_queue_is_down_then_retry - Assertion...
+FAILED ::test_B2G_P7_the_number_regex_is_quadratic - assert 1.403 < 0.2
+

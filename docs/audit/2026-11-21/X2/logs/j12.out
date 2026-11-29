@@ -1,0 +1,51 @@
+  offline hand-in: toasts:  | text: My lessons Fractions Fractions Mastery Diagnose (done) Mastered (done) 3 Pick a sheet (you are here) 4 Study 10 out of 10. You already know this! No need for a full lesson. Pick a sheet to keep it sha
+  back online: lesson stage awaiting_choice ledger bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+  dialog still open: 0 buttons: |AL Asha Learner|Start my Expert lesson|Review answers
+PASS offline hand-in: after going online the learner can hand in again and the lesson moves on stage awaiting_choice bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+  offline 25 s during build: text: My lessons Binary search Binary search Foundation level Rate yourself (done) Your level (done) 3 Learn (you are here) 4 Test 5 Revisit BUILDING YOUR LESSON All done You can leave this page; we'll keep going. 100% Set your starting point Planned the l | toasts: 
+  after online: stage ready | page: My lessons Binary search Binary search Foundation level Rate yourself (done) Your level (done) 3 Learn (you are here) 4 Test 5 Revisit Lesson Test To do Study sheets PAGE 1 OF 3 · INTRODUCTION Binary 
+PASS offline during a build: the page catches up by itself when the network returns (no reload needed) My lessons Binary search Binary search Foundation level Rate yourself (done) Your level (done) 3 Learn (you are here) 4 Test 5 Revisit Lesson Test To do Study s
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator('form button[type=submit]')
+    - locator resolved to <button disabled tabindex="0" type="submit" data-disabled="" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding font-extrabold whitespace-nowrap outline-none select-none motion-safe:transition-[transform,box-shadow,background-color,color] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-dest…>Start my quick check</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    19 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+    at /home/satyamkumarjha/WebDev/Lesson Crafter/docs/audit/2026-11-21/X2/scripts/j12-network.mjs:61:50 {
+  log: [
+    "  - waiting for locator('form button[type=submit]')",
+    '    - locator resolved to <button disabled tabindex="0" type="submit" data-disabled="" data-slot="button" class="group/button inline-flex shrink-0 items-center justify-center rounded-xl border border-transparent bg-clip-padding font-extrabold whitespace-nowrap outline-none select-none motion-safe:transition-[transform,box-shadow,background-color,color] focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-dest…>Start my quick check</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    19 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2

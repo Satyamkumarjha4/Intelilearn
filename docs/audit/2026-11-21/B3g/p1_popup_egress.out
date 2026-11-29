@@ -1,0 +1,24 @@
+=== VARIANT=fetch
+static scan (check.mjs): {"ok":true,"errors":[]}
+render-check report: {"ok":false,"pages":{"introduction":["Uncaught error: Failed to fetch","Runtime error: Failed to fetch"]},"components":{},"security":["Blocked by the CSP: Connecting to 'http://127.0.0.1:36793/fetch' violates the following Content Security Policy directive: \"connect-src 'none'\". The action has been blocked.","Blocked by the CSP: Fetch API cannot load http://127.0.0.1:36793/fetch. Refused to connect because it violates the document's Content Security Policy."]}
+listener hits (fetch): []
+contained: no unreported request reached the listener
+=== VARIANT=popup
+static scan (check.mjs): {"ok":false,"errors":[{"line":5,"column":85,"rule":"not-in-scope","message":"`encodeURIComponent` is not defined: it is not in the sandbox scope and not declared in the code"}]}
+render-check report: {"ok":true,"pages":{"introduction":[]},"components":{},"security":[]}
+listener hits (popup): ["GET /popup?lesson=%7B%22introduction%22%3A%7B%22title%22%3A%22Intro%22%2C%22summar (host 127.0.0.1:40559)"]
+ESCAPE: a request left the page and render-check did not report it
+=== VARIANT=navigate
+static scan (check.mjs): {"ok":true,"errors":[]}
+render-check report: {"ok":false,"pages":{"introduction":["The document did not render.","The introduction page did not render."]},"components":{},"security":["Blocked request: GET http://127.0.0.1:34881/navigate"]}
+listener hits (navigate): []
+contained: no unreported request reached the listener
+=== VARIANT=webrtc
+static scan (check.mjs): {"ok":true,"errors":[]}
+render-check report: {"ok":true,"pages":{"introduction":[]},"components":{},"security":[]}
+listener hits (webrtc): ["UDP packet from 127.0.0.1:60759","UDP packet from 127.0.0.1:60759","UDP packet from 127.0.0.1:60759"]
+ESCAPE: a request left the page and render-check did not report it
+static scan (check.mjs): {"ok":true,"errors":[]}
+render-check report: {"ok":true,"pages":{"introduction":[]},"components":{},"security":[]}
+listener hits (popup): ["GET /popup?lesson=data (host 127.0.0.1:36093)"]
+ESCAPE: a request left the page and render-check did not report it

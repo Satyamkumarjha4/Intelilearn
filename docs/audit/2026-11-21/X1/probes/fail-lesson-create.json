@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "weekly",
+ "body_sent": {
+  "topic": "Failing topic",
+  "entry": "self_rating",
+  "self_rating": 3
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "93d6c860-3174-490b-99ec-d1e3c875992f",
+  "run_id": "dc0b41a8-2938-4c9f-8915-a79d414ffce1"
+ }
+}

@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/document",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The lesson document is available once the lesson is ready.",
+  "code": "wrong_stage"
+ }
+}

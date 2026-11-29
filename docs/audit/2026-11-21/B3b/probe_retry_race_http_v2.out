@@ -1,0 +1,17 @@
+start balance/reserved: (530, 0)
+create: 202
+cancel first run: 202 balance: (530, 0)
+stage after Stop: failed
+retry statuses: [202, 202, 202, 202, 202, 202, 202, 202, 202, 202] | runs made: 10 | balance: (520, 10)
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+cancel duplicate: 202
+after cancelling duplicates: (530, 0)
+final stage: failed | balance/reserved: (530, 0) | started at: (530, 0)
+history (types, amounts): [('returned', 10), ('reserved', -10), ('returned', 10), ('reserved', -10), ('returned', 10), ('reserved', -10), ('returned', 10), ('reserved', -10)]

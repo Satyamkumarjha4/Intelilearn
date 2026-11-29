@@ -1,0 +1,92 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/materials/cheat_sheet",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "kind": "cheat_sheet",
+  "content": {
+   "title": "Binary search: cheat sheet",
+   "summary": "The essentials of Binary search.",
+   "sections": [
+    {
+     "items": [
+      {
+       "kind": "formula",
+       "label": "What Binary search is (0)",
+       "content": "Remember: What Binary search is works like this in Binary search.",
+       "formula": "T(n) = O(\\log n)",
+       "variables": [
+        {
+         "symbol": "n",
+         "meaning": "size of the input"
+        }
+       ],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Why Binary search matters (1)",
+       "content": "Remember: Why Binary search matters works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The vocabulary of Binary search (2)",
+       "content": "Remember: The vocabulary of Binary search works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The main idea of Binary search (3)",
+       "content": "Remember: The main idea of Binary search works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Key ideas"
+    },
+    {
+     "items": [
+      {
+       "kind": "rule",
+       "label": "A worked example of Binary search (4)",
+       "content": "Remember: A worked example of Binary search works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The usual steps of Binary search (5)",
+       "content": "Remember: The usual steps of Binary search works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Limits of Binary search (6)",
+       "content": "Remember: Limits of Binary search works like this in Binary search.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Watch out for"
+    }
+   ]
+  },
+  "solutions": {}
+ }
+}

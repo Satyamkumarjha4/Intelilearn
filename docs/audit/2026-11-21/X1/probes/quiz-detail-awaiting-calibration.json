@@ -1,0 +1,57 @@
+{
+ "request": "GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "1bfb09af-3a4b-4874-bc15-5fb1aee19aea",
+  "topic": "Photosynthesis",
+  "source_type": "topic",
+  "stage": "awaiting_calibration",
+  "error": "",
+  "level": "",
+  "level_source": "",
+  "config": {
+   "num_questions": 10,
+   "types": [
+    "mcq",
+    "msq",
+    "short_answer"
+   ],
+   "level_mode": "calibration",
+   "self_rating": null
+  },
+  "sources": [],
+  "attempts": [
+   {
+    "id": "800fd7fd-7ba4-43e4-bea5-57eff4203cc1",
+    "attempt_no": 1,
+    "status": "generating",
+    "awarded": null,
+    "available": null,
+    "percent": null,
+    "band": "",
+    "duration_s": null,
+    "submitted_at": null
+   }
+  ],
+  "trend": {
+   "series": [],
+   "best_attempt_no": null
+  },
+  "open_attempt": {
+   "id": "800fd7fd-7ba4-43e4-bea5-57eff4203cc1",
+   "attempt_no": 1,
+   "status": "generating"
+  },
+  "run_id": null,
+  "can_create_lesson": false,
+  "created_at": "2026-11-28T15:42:40.616501Z",
+  "updated_at": "2026-11-28T15:42:40.843078Z"
+ }
+}

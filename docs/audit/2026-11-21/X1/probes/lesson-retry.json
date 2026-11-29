@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f/retry",
+ "persona": "weekly",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Only a failed lesson can be retried.",
+  "code": "wrong_stage"
+ }
+}

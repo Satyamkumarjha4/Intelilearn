@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Socra manual checks (audit 2026-11-21)</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--fg:#1c2421;--muted:#5d6a65;--line:#d8ded9;--brand:#0f766e;--brand-soft:#d7efec;--ok:#15803d;--okbg:#dcf3e3;--bad:#b91c1c;--badbg:#fbe0e0;--warn:#92400e;--warnbg:#fdf0d3;--blk:#6d28d9;--blkbg:#ebe1fb;--nr:#475569;--nrbg:#e8ecf0}
+@media (prefers-color-scheme:dark){:root{--bg:#121816;--card:#1b2420;--fg:#e8eeeb;--muted:#9aa8a2;--line:#2f3b36;--brand:#4fd1c5;--brand-soft:#15332f;--ok:#6ee79a;--okbg:#133421;--bad:#ff8f8f;--badbg:#3b1a1a;--warn:#f5c26b;--warnbg:#3a2c12;--blk:#c4a8ff;--blkbg:#2a1f45;--nr:#b4c0cb;--nrbg:#242d35}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2rem 0 .4rem}
+h2{font-size:1.1rem;margin:1.6rem 0 .6rem}
+.warn{background:var(--warnbg);color:var(--warn);border:2px solid var(--warn);border-radius:10px;padding:12px 14px;font-weight:600;margin:10px 0}
+.muted{color:var(--muted);font-size:.92rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0;border-bottom:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}
+.chip{border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.chip.pass{background:var(--okbg);color:var(--ok)}.chip.fail{background:var(--badbg);color:var(--bad)}.chip.blocked{background:var(--blkbg);color:var(--blk)}.chip.notrun{background:var(--nrbg);color:var(--nr)}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button,.btn{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer;font-weight:600}
+button.alt,.btn.alt{background:transparent;color:var(--brand)}
+button.danger{border-color:var(--bad);background:var(--bad);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+details.check{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:10px 0}
+details.check>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:48px}
+details.check>summary::-webkit-details-marker{display:none}
+.cid{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;color:var(--brand)}
+.ctitle{flex:1 1 200px;font-weight:600}
+.body{padding:0 14px 14px}
+.kv{margin:.5rem 0}.kv b{display:block;font-size:.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+ol,ul{margin:.3rem 0 .3rem 1.2rem;padding:0}li{margin:.25rem 0}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:var(--brand-soft);padding:1px 5px;border-radius:5px;word-break:break-word}
+.form{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);display:grid;gap:10px}
+label{display:block;font-weight:600;font-size:.92rem}
+input[type=text],input[type=date],select,textarea{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);min-height:44px}
+textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:620px){.row2{grid-template-columns:1fr 1fr}}
+.rel{display:flex;flex-wrap:wrap;gap:5px}.rel span{background:var(--nrbg);color:var(--nr);border-radius:6px;padding:1px 7px;font-size:.82rem;font-family:ui-monospace,Menlo,monospace}
+.res{font-weight:700;border-radius:999px;padding:2px 10px;font-size:.82rem}
+.res.pass{background:var(--okbg);color:var(--ok)}.res.fail{background:var(--badbg);color:var(--bad)}.res.blocked{background:var(--blkbg);color:var(--blk)}.res.notrun{background:var(--nrbg);color:var(--nr)}
+#status{font-size:.88rem;color:var(--muted);min-height:1.3em}
+@media(max-width:620px){.bar{position:static}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Socra manual checks <span class="muted">(audit run 2026-11-21)</span></h1>
+<div class="warn" role="alert">Never type passwords, codes, keys or real personal data here.</div>
+<p class="muted">These are the checks the audit could not run itself (FINAL-REPORT §7 and §8, from X2 §8 and D1). Work through them, set a result, write what you saw, then press <b>Export</b> and hand back the two files. Your answers are saved in this browser as you type. Steps for starting each stack are in <code>MANUAL-CHECKS.md</code>. This page makes no network requests.</p>
+
+<div class="bar">
+  <div class="chips" id="chips" aria-live="polite"></div>
+  <div class="muted" id="notrun"></div>
+  <div class="toolbar">
+    <button id="exportBtn" type="button">Export (.md + .json)</button>
+    <label class="btn alt" for="importFile" style="margin:0;display:inline-flex;align-items:center">Import JSON</label>
+    <input id="importFile" type="file" accept="application/json,.json" hidden>
+    <button id="clearBtn" type="button" class="alt">Clear all</button>
+    <span id="clearConfirm" hidden>
+      <button id="clearYes" type="button" class="danger">Yes, erase everything</button>
+      <button id="clearNo" type="button" class="alt">Cancel</button>
+    </span>
+  </div>
+  <div id="status" role="status"></div>
+</div>
+
+<h2>A. Checks from the X2 click-through (1 to 11)</h2>
+<div id="groupA"></div>
+<h2>B. Owner tasks from the deployment review (12 to 21)</h2>
+<p class="muted">These are not tests of the app but things only the owner can do before launch. Mark them Pass when done.</p>
+<div id="groupB"></div>
+</div>
+
+<script>
+"use strict";
+var RUN = "2026-11-21";
+var STORE = "socra-manual-checks-" + RUN;
+var MOCK = "Mock stack: <code>make audit-up MODE=mock</code> (site at http://localhost:7200, API at http://localhost:7210). Personas are <code>audit-&lt;name&gt;@example.test</code>; the shared password is in <code>docs/audit/2026-11-21/personas.local</code> (git-ignored: open it on your machine, never paste it here). Stop with <code>make audit-down</code> when finished.";
+var DEV = "Your own dev stack: <code>make up</code> (site at http://localhost:3000, API at http://localhost:8000) with the test keys in your root <code>.env</code> (never paste them anywhere). Stop with <code>make down</code>.";
+
+var CHECKS = [
+ {id:"1",group:"A",title:"Real Google sign-in",
+  why:"The audit stack uses a stand-in Google provider; the real one needs your Google client and a real account.",
+  prereq:[DEV,"Google client id and secret set in <code>.env</code> (production-like redirect URI for localhost). A real Google account you own (use one made for testing)."],
+  steps:["Run <code>make up</code>, open /auth, press \"Continue with Google\" and choose the account.","Note the page you land on and the credit balance.","Sign out, then sign in with Google again with the same account.","If you can, register a password account with the same email first and then sign in with Google."],
+  expected:"A new address lands on /auth/finish with 30 credits, once. Signing in again changes nothing (no second grant). A password account with the same email is linked, not duplicated.",
+  related:["J3 (X2)","B3a-001","B3a-*"]},
+ {id:"2",group:"A",title:"Real Razorpay test payment",
+  why:"The audit stack pays through a fake gateway; the real window, signature and webhook were never exercised.",
+  prereq:[DEV,"Razorpay TEST keys in <code>.env</code> and <code>PAYMENT_GATEWAYS_ENABLED=razorpay</code>. Never set <code>PAYMENTS_LIVE_MODE</code>."],
+  steps:["Open /buy and press \"Buy for 200\".","Pay in the Razorpay window with the test card 4111 1111 1111 1111, any future date, any CVV, and the test OTP the window offers.","Check the credit history for one grant of +100.","Start another purchase but close the window instead of paying; reopen /buy."],
+  expected:"\"100 credits were added\" and exactly one <code>grant +100</code> row. Closing the window leaves the order pending (the abandoned-checkout case); /buy explains it clearly.",
+  related:["F2f-007","B2b-002","B2b-001","B3c-*"]},
+ {id:"3",group:"A",title:"Real Stripe test payment",
+  why:"Stripe's Checkout page and webhook were not exercised with real test keys.",
+  prereq:[DEV,"Stripe TEST keys in <code>.env</code> and <code>PAYMENT_GATEWAYS_ENABLED=stripe</code>. Never set <code>PAYMENTS_LIVE_MODE</code>."],
+  steps:["Open /buy and start a Stripe purchase with the test card 4242 4242 4242 4242.","Start a second purchase and press the browser Back button from Stripe Checkout (do this three times without paying).","Return to /buy and read the message; then pay once successfully."],
+  expected:"After three abandoned tries the buy page explains that pending orders must finish or expire (it should not blame payments \"being confirmed\"); the successful payment grants the credits once. Buttons are usable after Back.",
+  related:["F2f-007","B2b-002","F2f-008"]},
+ {id:"4",group:"A",title:"A real bank OTP",
+  why:"A bank OTP is only asked in live payment mode.",
+  prereq:["Nothing to run on a test stack."],
+  steps:["Nothing to do on a test stack. Set the result to \"Not run\" until a live-mode rehearsal (check 18)."],
+  expected:"Not applicable on test keys. Record Pass only after the live ₹20 round trip in check 18.",
+  related:["18"]},
+ {id:"5",group:"A",title:"Turnstile on the password-reset flow",
+  why:"The audit stack has no Turnstile keys and the console switch refuses without them.",
+  prereq:[DEV,"Cloudflare's TEST site and secret keys in <code>.env</code> (Cloudflare documents always-pass test keys), then turn the sign-up check on in /console/abuse with a staff account."],
+  steps:["Open /auth/forgot and enter a test address.","Continue to /auth/reset.","Press \"Send a new code\" and watch for an error."],
+  expected:"The finding F2a-002 predicts \"Send a new code\" fails because it sends no captcha token. If it works, record Pass and say so (the finding would then be wrong).",
+  related:["F2a-002","X2-006"]},
+ {id:"6",group:"A",title:"B2g-001: answer while only the queue is down",
+  why:"A dispatch-only failure (broker down, cache up) cannot be reproduced through a Redis outage.",
+  prereq:[DEV,"Edit <code>CELERY_BROKER_URL</code> in <code>.env</code> to point at a closed port (for example redis://localhost:6399/0) while the cache still works, then restart only the backend. Restore it afterwards."],
+  steps:["Create a lesson that waits for a Quick check (a self-rated lesson).","Answer the Quick check while the broker is unreachable; note the message.","Restore <code>CELERY_BROKER_URL</code>, restart the backend, and press Retry on the failed lesson."],
+  expected:"The finding says the answer is stored, Retry then resumes with a bare True and the lesson stays failed for good. Record whether the lesson recovers (Pass = no bug) or stays failed (Fail = finding confirmed).",
+  related:["B2g-001"]},
+ {id:"7",group:"A",title:"Stop within a second on a cold worker",
+  why:"With a warm worker the stuck-lesson case did not happen in 19 tries; a cold worker may behave differently.",
+  prereq:[MOCK+" Restart the worker right before the test: <code>docker compose -p socra-audit restart worker</code>.","Sign in as <code>audit-history@example.test</code>."],
+  steps:["Right after the worker restarts, start a Quick check lesson.","Press Stop as soon as the card appears (within a second).","If the lesson stays on \"preparing\", press Retry and note the answer."],
+  expected:"Stop ends the lesson cleanly and credits come back; Retry works. Fail if the lesson sits on \"preparing\" and Retry answers wrong_stage.",
+  related:["B3b-001","B3d-001","B2g-*"]},
+ {id:"8",group:"A",title:"The \"Fixing a glitch\" overlay with a real model",
+  why:"The mock repair finished before the overlay appeared, so its lack of an exit was not seen.",
+  prereq:[DEV,"A real model key in <code>.env</code> (your own test key; a cheap model). Use a synthetic topic only. Set a spend cap at the provider first."],
+  steps:["Open a lesson whose interactive page crashes (or force a crash with a topic that produces broken code).","Watch the \"Fixing a glitch\" cover for a minute.","Try to reach the buttons behind it with the keyboard (Tab)."],
+  expected:"The cover goes away on its own (success or a clear failure message), and the keyboard cannot reach hidden buttons behind it. Fail if it never goes away or focus escapes behind it.",
+  related:["F2b-006","F2b-005"]},
+ {id:"9",group:"A",title:"Slow phone: type the topic early",
+  why:"Browser throttling and scripts loading late were only simulated.",
+  prereq:[MOCK+" Open http://&lt;your computer's LAN address&gt;:7200 from the phone on the same Wi-Fi (allow the port in your firewall), or use the phone's browser dev tools throttling.","A real phone with throttled data (airplane mode plus slow 3G if you can)."],
+  steps:["Open /lessons/new on the phone.","As soon as the topic box appears, type the topic quickly.","Check the counter and the Start button."],
+  expected:"The counter shows the length you typed and Start works. Fail if it reads \"0 / 200\" and Start stays disabled until you press another key.",
+  related:["X2-001"]},
+ {id:"10",group:"A",title:"PDF and print for a cheat sheet and a revision sheet",
+  why:"The sweep did not click these buttons.",
+  prereq:[MOCK+" Sign in as <code>audit-history@example.test</code> (has sheets).","A Hindi sheet: sign in as <code>audit-hindi@example.test</code>."],
+  steps:["Open a cheat sheet and press \"PDF\" then \"Print this sheet\"; open the file.","Repeat for a revision sheet.","Repeat both in Hindi.","Look for fractions, maths symbols, Hindi letters and page breaks."],
+  expected:"Readable PDFs with correct fractions and symbols and proper Hindi text. Fail if \\frac{1}{2} prints as 12, symbols disappear, or Hindi prints as boxes or garbage.",
+  related:["F2f-004","F2a-005"]},
+ {id:"11",group:"A",title:"Email delivery (Brevo) and inbox placement",
+  why:"The audit stack uses the outbox mailer; real delivery was never tested.",
+  prereq:[DEV,"Brevo account and sender set up in <code>.env</code> (<code>MAIL_BACKEND</code> and the Brevo key; never paste it). A Gmail address, an Outlook address and an .ac.in address you can read."],
+  steps:["Sign up with each address and note whether the 6-digit code arrives, how fast, and in which folder.","Trigger a notice email (for example a plan or purchase notice).","In the raw message headers check that SPF, DKIM and DMARC say pass."],
+  expected:"Codes arrive in the inbox within a minute in all three; SPF, DKIM and DMARC pass. Fail if any lands in spam or is missing.",
+  related:["D1 §6.8","B4-*"]},
+
+ {id:"12",group:"B",title:"Roll the Stripe key that appeared in a chat",
+  why:"A secret that has been shown anywhere must be treated as exposed.",prereq:["Stripe dashboard access."],
+  steps:["Roll the secret key (test or live) in the Stripe dashboard and any other key ever shown anywhere.","Put the new key in your <code>.env</code> only.","Check that the old key is refused (a 401 from Stripe's balance endpoint)."],
+  expected:"Old key refused; new key works; no key appears in any file you commit.",related:["D1-012","D1 §6.6"]},
+ {id:"13",group:"B",title:"chmod 600 token",
+  why:"The repo-root <code>token</code> file is readable by every user on the machine.",prereq:["A terminal in the repo."],
+  steps:["Run <code>chmod 600 token</code> at the repo root.","If it is a GitHub token, narrow its scope, set an expiry and add it to your rotation list."],
+  expected:"<code>ls -l token</code> shows -rw-------.",related:["D1-012"]},
+ {id:"14",group:"B",title:"Groq billing and provider spend caps",
+  why:"The free Groq tier is 200,000 tokens a day and 8,000 a minute per organisation and cannot serve launch traffic; credits do not bound model spend.",prereq:["Groq, Google Cloud and any other provider consoles."],
+  steps:["Decide: Groq Dev tier, or a Gemini-led paid chain.","Set hard monthly spend caps and 50/80/100% alerts at Groq, on the Google Cloud project that owns the Gemini key, and at any other provider.","Use a paid-tier Gemini key (never the free tier with real learners)."],
+  expected:"A written decision, caps in place and alerts received once.",related:["B4-008","L1a-019","R26"]},
+ {id:"15",group:"B",title:"Domain, DNS, Brevo sender domain, Google OAuth client",
+  why:"None of these exist yet.",prereq:["Registrar, DNS and Google Cloud access."],
+  steps:["Buy the domain.","Set DNS, including <code>sandbox.&lt;domain&gt;</code> for the lesson sandbox origin.","Set up the Brevo sender domain with SPF, DKIM and DMARC.","Create the production Google OAuth client with the exact redirect URI."],
+  expected:"All records resolve; a test email passes SPF, DKIM, DMARC; Google sign-in works on the real domain.",related:["D1-011","F3-002"]},
+ {id:"16",group:"B",title:"Lawyer review of Terms and Privacy Policy",
+  why:"The policy omits sub-processors and relies on parental consent that has no mechanism.",prereq:["A lawyer."],
+  steps:["Have the Terms and Privacy Policy reviewed, including a parental-consent mechanism for under-18 learners, testimonial consent and the sub-processor list (Brevo, Google, Cloudflare Turnstile, LLM providers)."],
+  expected:"Reviewed text published; the product matches what it says.",related:["F2f-001","F2f-003","B3e-006"]},
+ {id:"17",group:"B",title:"GST registration and invoicing",
+  why:"The site says prices include tax.",prereq:["An accountant."],
+  steps:["Register and set up invoicing, or keep buying closed and reword \"prices include tax\"."],
+  expected:"A decision recorded.",related:["F2f-010"]},
+ {id:"18",group:"B",title:"Razorpay and Stripe live-mode steps",
+  why:"Live payments need account approvals and a rehearsal.",prereq:["Razorpay and Stripe live accounts."],
+  steps:["Complete KYC and settlement; re-check Stripe India and RBI rules; decide the default gateway.","Create live webhook endpoints with fresh secrets.","Run <code>check --deploy</code> and confirm no payments.E005.","Make one real ₹20 purchase and refund and confirm <code>credits_audit</code> is clean.","Only then set <code>PAYMENTS_LIVE_MODE</code>."],
+  expected:"Round trip clean; ledger audit clean.",related:["D1 §6.6","D1 §6.11","B3c-*"]},
+ {id:"19",group:"B",title:"Host hardening, memory measurement, alerts, rollback and restore rehearsals",
+  why:"The nginx and compose drafts are untested and the memory figures are estimates.",prereq:["A staging VPS."],
+  steps:["Verify host hardening R5 to R12.","Write down the R24 memory measurement during a real lesson build.","Trigger each alert in D1 §6.10 once.","Do one rehearsal rollback and one restore drill (R29)."],
+  expected:"Each step done and recorded.",related:["D1-001","D1-005","B4-005"]},
+ {id:"20",group:"B",title:"The last look before launch",
+  why:"Final data and abuse checks.",prereq:["The production database."],
+  steps:["Run <code>require_reverification --keep-staff</code> (dry run first) if the database inherited accounts.","Run <code>grant_signup_credits --dry-run</code>.","Check the abuse board is empty and you understand the Turnstile switch.","Confirm only one staff account exists until two-factor is built."],
+  expected:"Dry runs clean; one staff account.",related:["B3a-001","B3f-001"]},
+ {id:"21",group:"B",title:"Support address and landing-page copy",
+  why:"The only support address is a personal Gmail account, and a first-person quote on the landing page came from mockup draft words.",prereq:["Your decision."],
+  steps:["Decide whether to keep the Gmail address as the support and grievance address or use a domain mailbox once the domain exists.","Make sure the landing page has no invented testimonials, ratings or user counts."],
+  expected:"A recorded decision; no invented content.",related:["F1-029","F2f-011"]}
+];
+
+var RESULTS = ["Not run","Pass","Fail","Blocked"];
+var data = {};
+var memoryOnly = false;
+
+function blank(){return {result:"Not run",observed:"",device:"",browser:"",date:today(),shots:"",notes:""};}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function setStatus(t){document.getElementById("status").textContent=t||"";}
+
+function load(){
+  try{var raw=localStorage.getItem(STORE);if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object")data=o.checks||{};}}
+  catch(e){memoryOnly=true;setStatus("Saving in this browser is not available; use Export before you close the page.");}
+  CHECKS.forEach(function(c){if(!data[c.id])data[c.id]=blank();});
+}
+function save(){
+  if(memoryOnly)return;
+  try{localStorage.setItem(STORE,JSON.stringify({run:RUN,saved:new Date().toISOString(),checks:data}));setStatus("Saved in this browser at "+new Date().toLocaleTimeString()+".");}
+  catch(e){memoryOnly=true;setStatus("Could not save in this browser; use Export before you close the page.");}
+}
+
+function el(tag,attrs,html){var e=document.createElement(tag);if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);if(html!=null)e.innerHTML=html;return e;}
+function cls(r){return r==="Pass"?"pass":r==="Fail"?"fail":r==="Blocked"?"blocked":"notrun";}
+
+function field(c,key,label,kind,ph){
+  var wrap=el("div");var id="f-"+c.id+"-"+key;
+  var lab=el("label",{"for":id});lab.textContent=label;wrap.appendChild(lab);
+  var inp;
+  if(kind==="select"){inp=el("select",{id:id});RESULTS.forEach(function(r){var o=el("option");o.value=r;o.textContent=r;inp.appendChild(o);});}
+  else if(kind==="textarea"){inp=el("textarea",{id:id});}
+  else{inp=el("input",{id:id,type:kind||"text"});}
+  if(ph)inp.setAttribute("placeholder",ph);
+  inp.value=data[c.id][key]||"";
+  inp.addEventListener("input",function(){data[c.id][key]=inp.value;save();refresh(c);});
+  inp.addEventListener("change",function(){data[c.id][key]=inp.value;save();refresh(c);});
+  wrap.appendChild(inp);return wrap;
+}
+
+var cardRefs={};
+function build(){
+  CHECKS.forEach(function(c){
+    var d=el("details",{"class":"check",id:"check-"+c.id});
+    var s=el("summary");
+    s.appendChild(el("span",{"class":"cid"},"Check "+c.id));
+    var t=el("span",{"class":"ctitle"});t.textContent=c.title;s.appendChild(t);
+    var chip=el("span",{"class":"res notrun"});chip.textContent="Not run";s.appendChild(chip);
+    d.appendChild(s);
+    var b=el("div",{"class":"body"});
+    function kv(label,html){var k=el("div",{"class":"kv"});k.appendChild(el("b",null,label));k.appendChild(el("div",null,html));b.appendChild(k);}
+    kv("Why it is manual",c.why);
+    var pre=el("div",{"class":"kv"});pre.appendChild(el("b",null,"Prerequisites"));
+    var ul=el("ul");c.prereq.forEach(function(p){ul.appendChild(el("li",null,p));});pre.appendChild(ul);b.appendChild(pre);
+    var st=el("div",{"class":"kv"});st.appendChild(el("b",null,"Steps"));
+    var ol=el("ol");c.steps.forEach(function(p){ol.appendChild(el("li",null,p));});st.appendChild(ol);b.appendChild(st);
+    kv("Expected result",c.expected);
+    var rel=el("div",{"class":"kv"});rel.appendChild(el("b",null,"Related finding IDs"));
+    var rr=el("div",{"class":"rel"});c.related.forEach(function(r){var sp=el("span");sp.textContent=r;rr.appendChild(sp);});rel.appendChild(rr);b.appendChild(rel);
+    var f=el("div",{"class":"form"});
+    f.appendChild(field(c,"result","Result","select"));
+    f.appendChild(field(c,"observed","What I observed","textarea","What happened, in your own words. No passwords, codes, keys or personal data."));
+    var r2=el("div",{"class":"row2"});
+    r2.appendChild(field(c,"device","Device","text","e.g. Pixel 7, MacBook"));
+    r2.appendChild(field(c,"browser","Browser","text","e.g. Chrome 131"));
+    f.appendChild(r2);
+    var r3=el("div",{"class":"row2"});
+    r3.appendChild(field(c,"date","Date","date"));
+    r3.appendChild(field(c,"shots","Screenshot file name(s)","text","comma separated; keep the files, do not paste them here"));
+    f.appendChild(r3);
+    f.appendChild(field(c,"notes","Notes","textarea"));
+    b.appendChild(f);d.appendChild(b);
+    document.getElementById(c.group==="A"?"groupA":"groupB").appendChild(d);
+    cardRefs[c.id]={chip:chip,details:d};
+  });
+}
+function refresh(c){
+  var r=data[c.id].result;var ch=cardRefs[c.id].chip;ch.className="res "+cls(r);ch.textContent=r;summary();
+}
+function summary(){
+  var counts={"Not run":0,"Pass":0,"Fail":0,"Blocked":0};
+  CHECKS.forEach(function(c){counts[data[c.id].result]=(counts[data[c.id].result]||0)+1;});
+  var chips=document.getElementById("chips");chips.innerHTML="";
+  RESULTS.forEach(function(r){var s=el("span",{"class":"chip "+cls(r)});s.textContent=r+": "+counts[r];chips.appendChild(s);});
+  var t=el("span",{"class":"chip"});t.textContent="Total: "+CHECKS.length;chips.appendChild(t);
+  var nr=CHECKS.filter(function(c){return data[c.id].result==="Not run";}).map(function(c){return c.id;});
+  document.getElementById("notrun").textContent=nr.length?("Still Not run: "+nr.join(", ")):"Every check has a result.";
+}
+function refreshAll(){
+  CHECKS.forEach(function(c){
+    ["result","observed","device","browser","date","shots","notes"].forEach(function(k){var e=document.getElementById("f-"+c.id+"-"+k);if(e)e.value=data[c.id][k]||"";});
+    refresh(c);
+  });summary();
+}
+
+function mdCell(s){return String(s||"").replace(/\|/g,"\\|").replace(/\r?\n/g," ");}
+function toJSON(){
+  return {run:RUN,exported:new Date().toISOString(),checks:CHECKS.map(function(c){var d=data[c.id];return {id:c.id,group:c.group,title:c.title,related:c.related,result:d.result,observed:d.observed,device:d.device,browser:d.browser,date:d.date,screenshots:d.shots,notes:d.notes};})};
+}
+function toMarkdown(){
+  var j=toJSON();var L=[];
+  L.push("# Manual checks results, audit run "+RUN);L.push("");L.push("Exported "+j.exported+". Generated by manual-checks.html.");L.push("");
+  L.push("| ID | Check | Result | Device | Browser | Date | Screenshots |");L.push("|---|---|---|---|---|---|---|");
+  j.checks.forEach(function(c){L.push("| "+c.id+" | "+mdCell(c.title)+" | "+c.result+" | "+mdCell(c.device)+" | "+mdCell(c.browser)+" | "+mdCell(c.date)+" | "+mdCell(c.screenshots)+" |");});
+  L.push("");
+  var n=0;
+  j.checks.forEach(function(c){
+    L.push("## Check "+c.id+": "+c.title);L.push("");
+    L.push("- Result: "+c.result);L.push("- Device / browser: "+(c.device||"-")+" / "+(c.browser||"-"));L.push("- Date: "+(c.date||"-"));L.push("- Screenshots: "+(c.screenshots||"-"));L.push("- Related: "+c.related.join(", "));
+    L.push("");L.push("What I observed:");L.push("");L.push(c.observed||"(nothing written)");
+    if(c.notes){L.push("");L.push("Notes:");L.push("");L.push(c.notes);}
+    L.push("");
+    if(c.result==="Fail"){
+      n++;var id="MC-"+String(n).padStart(3,"0");
+      L.push("### "+id+" — "+c.title+" (manual check "+c.id+")");
+      L.push("- Severity: (to be rated by the orchestrator)");
+      L.push("- Confidence: Confirmed (reproduced by the owner by hand)");
+      L.push("- Category: (to be set)");
+      L.push("- Where: manual check "+c.id+" on "+(c.device||"unknown device")+", "+(c.browser||"unknown browser")+", "+(c.date||""));
+      L.push("- Evidence: "+(c.observed||"(none written)").replace(/\r?\n/g," ")+(c.screenshots?" Screenshots: "+c.screenshots:""));
+      L.push("- Impact: (to be written by the orchestrator)");
+      L.push("- Recommended fix: (to be written by the orchestrator)");
+      L.push("- Fix size: (to be set)");
+      L.push("- Related: "+c.related.join(", "));
+      L.push("");
+    }
+  });
+  return L.join("\n");
+}
+function download(name,type,text){
+  var blob=new Blob([text],{type:type});var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+}
+
+function init(){
+  load();build();refreshAll();
+  document.getElementById("exportBtn").addEventListener("click",function(){
+    download("manual-checks-results.md","text/markdown",toMarkdown());
+    setTimeout(function(){download("manual-checks-results.json","application/json",JSON.stringify(toJSON(),null,2));},400);
+    setStatus("Exported manual-checks-results.md and manual-checks-results.json. Give both files back.");
+  });
+  document.getElementById("importFile").addEventListener("change",function(ev){
+    var f=ev.target.files&&ev.target.files[0];if(!f)return;
+    var rd=new FileReader();
+    rd.onload=function(){
+      try{
+        var o=JSON.parse(rd.result);if(!o||!Array.isArray(o.checks))throw new Error("not a results file");
+        var n=0;
+        o.checks.forEach(function(c){
+          if(!data[c.id])return;
+          var r=RESULTS.indexOf(c.result)>=0?c.result:"Not run";
+          data[c.id]={result:r,observed:String(c.observed||""),device:String(c.device||""),browser:String(c.browser||""),date:String(c.date||today()),shots:String(c.screenshots||c.shots||""),notes:String(c.notes||"")};n++;
+        });
+        save();refreshAll();setStatus("Imported "+n+" checks.");
+      }catch(e){setStatus("That file could not be imported: "+e.message);}
+      ev.target.value="";
+    };
+    rd.readAsText(f);
+  });
+  var cb=document.getElementById("clearBtn"),cc=document.getElementById("clearConfirm");
+  cb.addEventListener("click",function(){cb.hidden=true;cc.hidden=false;});
+  document.getElementById("clearNo").addEventListener("click",function(){cc.hidden=true;cb.hidden=false;});
+  document.getElementById("clearYes").addEventListener("click",function(){
+    data={};CHECKS.forEach(function(c){data[c.id]=blank();});
+    try{localStorage.removeItem(STORE);}catch(e){}
+    refreshAll();cc.hidden=true;cb.hidden=false;setStatus("All answers cleared.");
+  });
+}
+init();
+</script>
+</body>
+</html>

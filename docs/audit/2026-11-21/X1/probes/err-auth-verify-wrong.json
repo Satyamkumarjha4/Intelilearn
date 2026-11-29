@@ -1,0 +1,9 @@
+{
+ "request": "POST /api/auth/verify",
+ "status": 400,
+ "set_cookie": [],
+ "response": {
+  "detail": "That code didn't work. Check it, or ask for a new one.",
+  "code": "invalid_code"
+ }
+}

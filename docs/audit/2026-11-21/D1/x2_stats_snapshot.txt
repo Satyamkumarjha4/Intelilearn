@@ -1,0 +1,84 @@
+20:12:41
+socra-x2-backend-1	1.56%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.19%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.07%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.25%	99.44MiB / 512MiB	35
+socra-x2-redis-1	1.98%	4.551MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:12:43
+socra-x2-backend-1	0.87%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.12%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.03%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.44%	96.22MiB / 512MiB	33
+socra-x2-redis-1	0.35%	4.207MiB / 128MiB	6
+socra-x2-fake-llm-1	0.00%	40.15MiB / 192MiB	4
+20:12:45
+socra-x2-backend-1	1.34%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.10%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.03%	142.8MiB / 256MiB	3
+socra-x2-db-1	2.71%	99.51MiB / 512MiB	34
+socra-x2-redis-1	0.38%	3.973MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:12:47
+socra-x2-backend-1	0.15%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.14%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.03%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.00%	97.84MiB / 512MiB	34
+socra-x2-redis-1	1.99%	4.215MiB / 128MiB	6
+socra-x2-fake-llm-1	0.00%	40.15MiB / 192MiB	4
+20:12:49
+socra-x2-backend-1	0.17%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.15%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.04%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.46%	97.76MiB / 512MiB	34
+socra-x2-redis-1	0.39%	3.969MiB / 128MiB	6
+socra-x2-fake-llm-1	0.00%	40.15MiB / 192MiB	4
+20:12:51
+socra-x2-backend-1	1.66%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.17%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.05%	142.8MiB / 256MiB	3
+socra-x2-db-1	1.10%	100.9MiB / 512MiB	40
+socra-x2-redis-1	0.43%	3.98MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:12:53
+socra-x2-backend-1	0.12%	195.9MiB / 1GiB	10
+socra-x2-worker-1	0.15%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.03%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.00%	97.75MiB / 512MiB	34
+socra-x2-redis-1	1.92%	4.117MiB / 128MiB	6
+socra-x2-fake-llm-1	0.00%	40.15MiB / 192MiB	4
+20:12:55
+socra-x2-backend-1	0.13%	196MiB / 1GiB	10
+socra-x2-worker-1	0.11%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.04%	142.8MiB / 256MiB	3
+socra-x2-db-1	2.07%	97.77MiB / 512MiB	34
+socra-x2-redis-1	0.32%	4.496MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:12:57
+socra-x2-backend-1	1.61%	196MiB / 1GiB	10
+socra-x2-worker-1	0.17%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.04%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.63%	97.76MiB / 512MiB	34
+socra-x2-redis-1	0.40%	4.262MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:12:59
+socra-x2-backend-1	1.59%	196MiB / 1GiB	10
+socra-x2-worker-1	0.12%	412.8MiB / 1GiB	93
+socra-x2-beat-1	0.03%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.74%	97.79MiB / 512MiB	34
+socra-x2-redis-1	2.03%	4.484MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4
+20:13:01
+socra-x2-backend-1	0.96%	196.5MiB / 1GiB	10
+socra-x2-worker-1	0.21%	413MiB / 1GiB	93
+socra-x2-beat-1	0.09%	142.8MiB / 256MiB	3
+socra-x2-db-1	2.49%	96.15MiB / 512MiB	33
+socra-x2-redis-1	0.34%	4.277MiB / 128MiB	6
+socra-x2-fake-llm-1	0.00%	40.15MiB / 192MiB	4
+20:13:03
+socra-x2-backend-1	0.11%	196MiB / 1GiB	10
+socra-x2-worker-1	0.11%	413.3MiB / 1GiB	93
+socra-x2-beat-1	0.05%	142.8MiB / 256MiB	3
+socra-x2-db-1	0.00%	96.14MiB / 512MiB	33
+socra-x2-redis-1	0.31%	4.789MiB / 128MiB	6
+socra-x2-fake-llm-1	0.01%	40.15MiB / 192MiB	4

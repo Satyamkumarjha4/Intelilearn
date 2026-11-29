@@ -1,0 +1,21 @@
+row 18 original error ''
+'=1+1'                       -> cell "'=1+1"                        starts-with-trigger=False
+'+1+1'                       -> cell "'+1+1"                        starts-with-trigger=False
+'-1+1'                       -> cell "'-1+1"                        starts-with-trigger=False
+'@SUM(A1)'                   -> cell "'@SUM(A1)"                    starts-with-trigger=False
+'\t=1+1'                     -> cell "'\t=1+1"                      starts-with-trigger=False
+'\r=1+1'                     -> cell "'\r=1+1"                      starts-with-trigger=False
+' =1+1'                      -> cell ' =1+1'                        starts-with-trigger=False
+'\n=1+1'                     -> cell '\n=1+1'                       starts-with-trigger=False
+"'=1+1"                      -> cell "'=1+1"                        starts-with-trigger=False
+'＝1+1'                       -> cell '＝1+1'                         starts-with-trigger=False
+'−=1+1'                      -> cell '−=1+1'                        starts-with-trigger=False
+"=cmd|' /C calc'!A0"         -> cell "'=cmd|' /C calc'!A0"          starts-with-trigger=False
+'x"\n=1+1'                   -> cell 'x"\n=1+1'                     starts-with-trigger=False
+'ok=1'                       -> cell 'ok=1'                         starts-with-trigger=False
+'0x=1'                       -> cell '0x=1'                         starts-with-trigger=False
+'|=1+1'                      -> cell '|=1+1'                        starts-with-trigger=False
+'%=1'                        -> cell '%=1'                          starts-with-trigger=False
+headers: {'content-type': 'text/csv; charset=utf-8', 'content-disposition': 'attachment; filename="socra-usage-30d-2026-11-25.csv"', 'cache-control': 'no-store'}
+columns: ['created_at', 'node', 'provider', 'model', 'attempt', 'fallback_index', 'status', 'outcome', 'latency_ms', 'rate_limit_wait_ms', 'tokens_in', 'tokens_out', 'reasoning_tokens', 'tool_calls', 'cost', 'lesson_id', 'quiz_id', 'run_id', 'error']
+custom range of 366 days allowed: 200 | 367: 400

@@ -1,0 +1,2 @@
+100 of 120 streams were open after 12 s (check redis connected_clients now)
+GET /api/health while they are open: 503

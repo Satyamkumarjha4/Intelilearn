@@ -1,0 +1,50 @@
+{
+ "request": "POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund",
+ "persona": "staff",
+ "body_sent": {
+  "token": "66666666-6666-4666-8666-666666666666",
+  "amount": "10.00"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "kind": "asked",
+  "amount_paise": 1000,
+  "message": "a refund of 10.00 rupees was asked for. The credits come back when the provider confirms it.",
+  "order": {
+   "id": "ea6d79c2-1cfa-4a27-a763-e0d3da01638e",
+   "learner": {
+    "id": "c70a7541-3d03-4c2b-973c-95b4a1125813",
+    "name": "Wren Weekly",
+    "email": "audit-weekly@example.test"
+   },
+   "gateway": "fake",
+   "plan": "Weekly Pro",
+   "amount_paise": 14700,
+   "refunded_paise": 0,
+   "currency": "INR",
+   "status": "fulfilled",
+   "provider_ref": "fake_ea6d79c2-1cfa-4a27-a763-e0d3da01638e",
+   "payment_ref": "pay_ea6d79c2",
+   "created_at": "2026-11-28T15:27:25.094535Z",
+   "paid_at": "2026-11-28T15:27:25.115063Z",
+   "shortfall_credits": 0,
+   "refunds": [
+    {
+     "id": 1,
+     "amount_paise": 1000,
+     "refund_ref": "fake_refund_pay_ea6d79c2",
+     "state": "pending",
+     "created_at": "2026-11-28T15:42:32.754673Z",
+     "resolved_at": null,
+     "can_mark_failed": true
+    }
+   ]
+  }
+ }
+}

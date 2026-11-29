@@ -1,0 +1,31 @@
+paid: {'received': 1} balance 30 -> 130
+learner GET   /api/console/payments                                        404
+learner GET   /api/console/payments/shortfalls                             404
+learner GET   /api/console/revenue                                         404
+learner POST  /api/console/payments/398054cc-b9ef-4f54-a28f-768b961b01c6/r 404
+learner POST  /api/console/refunds/1/mark-failed                           404
+learner GET   /api/console/credits                                         404
+learner PATCH /api/console/credits/prices/lesson.check                     404
+learner PATCH /api/console/credits/plans/one_time                          404
+learner PATCH /api/console/credits/settings                                404
+learner GET   /api/console/learners/e970e179-8e2e-48d1-944d-1357f6845757/w 404
+learner POST  /api/console/learners/e970e179-8e2e-48d1-944d-1357f6845757/w 404
+learner GET   /api/console/learners/e970e179-8e2e-48d1-944d-1357f6845757/e 404
+10 parallel refunds, distinct tokens: Counter({(409, 'all_asked'): 9, (200, 'asked'): 1})
+5 parallel refunds, one token: Counter({(409, 'all_asked'): 5})
+attempts: [(20000, 'pending')] refunded_paise 0
+amount '-5'                     -> 400 invalid
+amount '0'                      -> 400 invalid
+amount '1e3'                    -> 409 all_asked
+amount 'NaN'                    -> 400 invalid
+amount 'sNaN'                   -> 500 <!DOCTYPE html>
+<html lang="en">
+<head>
+
+amount '0.001'                  -> 400 invalid
+amount '99999999999999999999'   -> 409 all_asked
+credits before the provider's refund event: 130
+provider refund event: {'received': 1} balance 30
+staff gives itself 1,000,000: 200 30 -> 1000030
+staff exempts itself: 200 True
+undo: 200 30

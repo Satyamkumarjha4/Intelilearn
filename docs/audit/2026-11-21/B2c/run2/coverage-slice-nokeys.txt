@@ -1,0 +1,49 @@
+ Container lessoncrafter-redis-1 Running 
+ Container lessoncrafter-db-1 Running 
+ Container lessoncrafter-sandbox-build-1 Starting 
+ Container lessoncrafter-sandbox-build-1 Started 
+ Container lessoncrafter-db-1 Waiting 
+ Container lessoncrafter-redis-1 Waiting 
+ Container lessoncrafter-sandbox-build-1 Waiting 
+ Container lessoncrafter-redis-1 Healthy 
+ Container lessoncrafter-db-1 Healthy 
+ Container lessoncrafter-sandbox-build-1 Exited 
+ Container lessoncrafter-backend-run-81f16b9592bc Creating 
+ Container lessoncrafter-backend-run-81f16b9592bc Created 
+........................................................................ [ 13%]
+........................................................................ [ 27%]
+........................................................................ [ 41%]
+........................................................................ [ 55%]
+........................................................................ [ 69%]
+........................................................................ [ 82%]
+........................................................................ [ 96%]
+.................                                                        [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                  Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------
+graph/context.py                                         58     11      6      0    83%   58-62, 125-126, 131-136
+graph/schemas/nullable.py                                19      1      6      1    92%   29
+llm_registry/admin.py                                   128      6     14      2    92%   81-84, 126, 186
+llm_registry/checks.py                                  100      4     30      2    95%   15-16, 25, 36
+llm_registry/gateway.py                                 135      1     24      1    99%   208
+llm_registry/management/commands/export_registry.py      14      1      2      1    88%   21
+llm_registry/management/commands/probe_models.py         60      7     18      3    87%   52, 66-67, 77-79, 81
+llm_registry/management/commands/seed_registry.py        49      3     20      1    94%   56, 80-81
+llm_registry/models.py                                  268      6     54      6    96%   89, 190, 309, 313, 369, 386->388, 443
+llm_registry/outputs.py                                  66      2     10      2    95%   49, 51
+llm_registry/prices.py                                   68      1      6      0    99%   46
+llm_registry/probes.py                                  118      2      4      1    98%   92, 103
+llm_registry/profiles.py                                182      4     44      1    98%   158, 286, 290, 316
+llm_registry/ratelimit.py                                38      3     10      0    94%   60-62
+llm_registry/rejections.py                               28      3      2      0    90%   37-39
+llm_registry/resolver.py                                105      1     16      0    99%   87
+llm_registry/retry.py                                    49      2     16      0    97%   72-73
+llm_registry/serialization.py                            94      6     26      2    93%   67, 92-93, 97->89, 126-128
+llm_registry/strict_schema.py                            84      0     38      1    99%   123->122
+-------------------------------------------------------------------------------------------------
+TOTAL                                                  2160     64    394     24    96%
+
+26 files skipped due to complete coverage.
+521 passed, 14 deselected in 57.99s

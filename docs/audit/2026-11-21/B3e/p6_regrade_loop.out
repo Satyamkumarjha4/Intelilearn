@@ -1,0 +1,5 @@
+create quiz: 202 {"quiz_id":"4b5ae0da-ba85-4b91-b49d-23a530349d6a","run_id":"fa3092aa-9c27-413c-95f0-92b1837d874e"}
+submit: 202
+regrade statuses: [202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202, 202]
+balance before: {'balance': 281, 'reserved': 0, 'notices': 0} after: {'balance': 281, 'reserved': 0, 'notices': 0}
+failure rule reset. Count the runs: GraphRun with graph='grade_quiz' for this quiz, and ModelCall rows with node_key='test.grade' (docker compose -p socra-audit exec backend python manage.py shell).

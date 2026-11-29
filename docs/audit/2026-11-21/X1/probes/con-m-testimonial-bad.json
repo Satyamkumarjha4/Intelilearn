@@ -1,0 +1,23 @@
+{
+ "request": "PATCH /api/console/testimonials/1",
+ "persona": "staff",
+ "body_sent": {
+  "rating": 9
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "rating": [
+    "Ensure this value is less than or equal to 5."
+   ]
+  }
+ }
+}

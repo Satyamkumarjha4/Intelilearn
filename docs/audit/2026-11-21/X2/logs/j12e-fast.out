@@ -1,0 +1,11 @@
+fast3g STILL DISABLED after 61 s
+2s > GET /api/session
+2s > POST /api/credits/quote
+2s < 200 /api/session
+2s > GET /api/auth/me
+2s < 200 /api/credits/quote
+3s < 200 /api/auth/me
+3s > GET /api/credits/balance
+3s < 200 /api/credits/balance
+console warning: The resource http://localhost:7400/_next/static/css/b13113d82c63d743.css was preloaded using link preload but not used w
+What do you want to learn? Tell us a topic. We'll start with a short quick check to find out what you already know, then write a lesson that starts in the right place. Topic 0 / 200 Not sure? Try one of these Binary search Photosynthesis Quadratic equations The French Revolution Newton's laws Python

@@ -1,0 +1,23 @@
+# manage.py check --deploy on the baseline tag (git worktree, no .env), env -i, network namespace with no network,
+# dummy placeholder values only. Base = DEBUG false, a 70-char random-looking dummy key, https hosts, cookies secure,
+# TRUSTED_PROXY_COUNT=2, MAIL_BACKEND=brevo with a dummy key. Each row changes ONE thing. Shown: issue ids + exit code.
+# Names of variables only; every value is a dummy.
+base (production-like)                                         exit=0  (only the two edge warnings W004/W008)
+DJANGO_SECRET_KEY unset                                        exit=1  core.E001 security.W009 
+DJANGO_SECRET_KEY = .env.example placeholder                   exit=0  security.W009 
+DJANGO_SECRET_KEY = 5 characters                               exit=0  security.W009 
+DJANGO_DEBUG=true                                              exit=0  security.W018 
+AUTH_COOKIE_SECURE=false                                       exit=0  security.W012 security.W016 
+TRUSTED_PROXY_COUNT unset                                      exit=1  core.E002 
+MAIL_BACKEND unset (console)                                   exit=1  accounts.E001 
+MAIL_BACKEND=brevo, BREVO_API_KEY unset                        exit=1  accounts.E004 
+MAIL_ALLOW_OUTBOX=true                                         exit=1  accounts.E003 
+PAYMENT_ALLOW_FAKE_GATEWAY=true                                exit=1  payments.E004 
+AUTH_ALLOW_FAKE_PROVIDER=true                                  exit=1  accounts.E006 
+FAKE_LLM_API_KEY set                                           exit=1  llm_registry.E002 
+live-prefixed Stripe key, PAYMENTS_LIVE_MODE unset             exit=1  payments.E005 
+LLM_TRACING=langsmith (no key)                                 exit=0  llm_registry.W011 
+ACTION_GATE=lessons.metering.OpenGate (credits off)            exit=0  (only the two edge warnings W004/W008)
+MEDIA_ALLOW_PRIVATE_HOSTS=true                                 exit=0  (only the two edge warnings W004/W008)
+SYNC_LOCAL_TO_SUPABASE etc. irrelevant; hosts/CSRF/DB/Redis/URLs unset exit=0  (only the two edge warnings W004/W008)
+same, and AUTH_COOKIE_SECURE unset too                         exit=0  security.W012 security.W016 

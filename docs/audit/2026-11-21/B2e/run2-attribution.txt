@@ -1,0 +1,121 @@
+# Tests that read the environment: failing under the perturbed .env (run 2), attributed to the variable group that breaks them alone.
+# A test listed under two groups fails with either. 87 distinct tests; 93 attributions.
+
+## A_AUTH_CODE_DIGITS: 62
+  accounts.test_views  ::  test_the_right_code_makes_the_account_and_signs_in_with_httponly_cookies
+  accounts.test_views  ::  test_the_terms_the_person_agreed_to_are_kept_with_the_sign_up_and_then_the_account
+  accounts.test_views  ::  test_the_consent_is_not_part_of_what_the_api_says_about_a_person
+  accounts.test_views_oauth  ::  test_an_account_whose_email_was_proved_by_a_code_is_linked_with_no_second_account_or_grant
+  accounts.test_views_oauth  ::  test_no_takeover_notice_for_a_new_person_a_link_or_a_refusal
+  accounts.test_views_reset  ::  test_a_reset_signs_in_with_the_new_password_and_the_old_one_stops_working
+  accounts.test_views_reset  ::  test_every_older_refresh_token_is_refused_after_a_reset_and_the_new_session_renews
+  accounts.test_views_reset  ::  test_a_reset_proves_the_inbox_for_a_legacy_account_and_gives_the_credits_it_never_had
+  accounts.test_views_reset  ::  test_a_reset_verifies_an_account_that_never_proved_its_email
+  accounts.test_views_reset  ::  test_an_account_already_proved_by_code_is_left_as_it_was
+  accounts.test_views_reset  ::  test_a_staff_approved_account_with_no_password_gets_its_first_password_by_a_reset
+  accounts.test_views_reset  ::  test_unknown_pending_only_closed_and_known_addresses_get_the_same_reply
+  accounts.test_views_reset  ::  test_a_reset_for_a_pending_only_address_is_the_plain_no_and_creates_nothing
+  accounts.test_views_reset  ::  test_a_weak_password_is_refused_with_field_errors_and_spends_no_try
+  accounts.test_views_reset  ::  test_the_code_works_once_and_every_failure_is_the_same_invalid_code
+  accounts.test_views_reset  ::  test_five_wrong_tries_kill_the_code_even_for_the_right_one   (also B_code_and_signup_rules)
+  accounts.test_views_reset  ::  test_a_reset_code_is_not_a_sign_up_or_sign_in_code_and_the_reverse
+  accounts.test_views_reset  ::  test_a_new_forgot_cancels_the_old_code
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_the_browsers_zone_is_stored_without_starting_the_lock
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_no_zone_leaves_it_unset
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_a_zone_nobody_knows_does_not_stop_the_account_being_made[Mars/Olympus]
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_a_zone_nobody_knows_does_not_stop_the_account_being_made[]
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_a_zone_nobody_knows_does_not_stop_the_account_being_made[IST]
+  accounts.test_views_timezone.TestRegistrationZone  ::  test_a_zone_nobody_knows_does_not_stop_the_account_being_made[../x]
+  accounts.test_views_timezone.TestAccountReady  ::  test_the_code_check_sends_it_once_with_the_new_user
+  accounts.test_views_timezone.TestAccountReady  ::  test_the_receiver_sees_the_zone_already_stored
+  accounts.test_views_timezone.TestAccountReady  ::  test_a_receiver_that_raises_does_not_undo_the_account
+  accounts.test_views_verify  ::  test_every_kind_of_failed_check_gives_the_identical_answer
+  accounts.test_views_verify  ::  test_a_used_an_expired_and_a_killed_code_give_the_same_answer_too   (also B_code_and_signup_rules)
+  accounts.test_views_verify  ::  test_the_ticket_is_spent_with_the_account_and_cannot_be_used_again
+  accounts.test_views_verify  ::  test_five_wrong_guesses_kill_the_code_even_for_the_right_one_after_them   (also B_code_and_signup_rules)
+  accounts.test_views_verify  ::  test_an_attacker_who_re_registers_the_victims_address_cannot_plant_their_password
+  accounts.test_views_verify  ::  test_the_attacker_cannot_finish_the_victims_sign_up_without_the_code_and_the_victim_cannot_with_a_dead_ticket
+  accounts.test_views_verify  ::  test_a_stranger_who_sends_resends_cannot_cancel_the_live_code
+  accounts.test_views_verify  ::  test_a_resend_with_the_ticket_sends_a_new_code_and_kills_the_old_one
+  accounts.test_views_verify  ::  test_two_sign_ups_for_aliases_of_one_inbox_make_one_account
+  accounts.test_views_verify  ::  test_entering_the_login_code_verifies_the_account_and_signs_in
+  accounts.test_views_verify  ::  test_the_login_code_works_only_for_an_unverified_account_and_not_as_a_sign_up_code
+  console.test_learner_verification  ::  test_the_panel_lists_the_last_codes_mails_lock_and_signup_record_without_any_code   (also B_code_and_signup_rules)
+  console.test_learner_verification  ::  test_unlock_clears_the_lock_and_the_live_codes_so_the_email_can_check_again   (also B_code_and_signup_rules)
+  accounts.verification.test_account_ready  ::  test_a_receiver_that_raises_does_not_remove_the_account_and_the_others_still_run
+  accounts.verification.test_account_ready  ::  test_a_receiver_that_makes_the_database_fail_inside_the_callers_transaction_does_not_roll_the_account_back
+  accounts.verification.test_account_ready  ::  test_when_the_callers_transaction_rolls_back_there_is_no_account_no_grant_and_no_receiver_call
+  accounts.verification.test_account_ready  ::  test_the_receiver_runs_once_after_the_commit_and_sees_the_committed_account
+  accounts.verification.test_account_ready  ::  test_the_login_code_check_announces_the_same_way
+  accounts.verification.test_concurrency  ::  test_simultaneous_correct_verifies_make_one_account_and_one_grant[0]
+  accounts.verification.test_concurrency  ::  test_simultaneous_correct_verifies_make_one_account_and_one_grant[1]
+  accounts.verification.test_concurrency  ::  test_simultaneous_correct_verifies_make_one_account_and_one_grant[2]
+  accounts.verification.test_concurrency  ::  test_two_simultaneous_registers_for_one_address_leave_one_row_one_code_and_one_matching_ticket
+  accounts.verification.test_concurrency  ::  test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[0]
+  accounts.verification.test_concurrency  ::  test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[1]
+  accounts.verification.test_concurrency  ::  test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[2]
+  accounts.verification.test_concurrency  ::  test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[3]
+  accounts.verification.test_concurrency  ::  test_two_sign_ups_for_aliases_of_one_inbox_leave_one_row_and_make_one_account
+  accounts.verification.test_concurrency  ::  test_an_account_that_took_the_address_after_the_code_was_asked_for_gives_the_plain_no_not_an_error
+  console.test_signups  ::  test_the_list_shows_who_is_waiting_with_their_code_and_lock_and_never_a_secret   (also B_code_and_signup_rules)
+  console.test_signups  ::  test_the_approved_person_cannot_sign_in_with_what_they_typed_but_can_choose_a_password_by_reset
+  credits.test_signup_grant.TestOnAccountReady  ::  test_no_credits_until_the_code_is_entered_and_exactly_30_after
+  credits.test_signup_grant.TestOnAccountReady  ::  test_the_signal_sent_again_changes_nothing
+  credits.test_signup_grant.TestOnAccountReady  ::  test_the_amount_comes_from_the_settings
+  credits.test_signup_grant.TestOnAccountReady  ::  test_a_grant_that_fails_does_not_undo_the_account_and_the_backfill_gives_it_later
+  credits.test_signup_grant.TestTheBackfill  ::  test_an_account_that_proves_its_email_later_gets_the_credits_then
+
+## B_code_and_signup_rules: 9
+  accounts.test_views  ::  test_register_starts_a_signup_and_makes_no_account_session_or_credits
+  accounts.test_views_reset  ::  test_five_wrong_tries_kill_the_code_even_for_the_right_one   (also A_AUTH_CODE_DIGITS)
+  accounts.test_views_verify  ::  test_a_used_an_expired_and_a_killed_code_give_the_same_answer_too   (also A_AUTH_CODE_DIGITS)
+  accounts.test_views_verify  ::  test_five_wrong_guesses_kill_the_code_even_for_the_right_one_after_them   (also A_AUTH_CODE_DIGITS)
+  console.test_learner_verification  ::  test_the_panel_lists_the_last_codes_mails_lock_and_signup_record_without_any_code   (also A_AUTH_CODE_DIGITS)
+  console.test_learner_verification  ::  test_unlock_clears_the_lock_and_the_live_codes_so_the_email_can_check_again   (also A_AUTH_CODE_DIGITS)
+  accounts.verification.test_concurrency  ::  test_five_simultaneous_wrong_guesses_spend_five_tries_and_kill_the_code
+  console.test_signups  ::  test_the_list_shows_who_is_waiting_with_their_code_and_lock_and_never_a_secret   (also A_AUTH_CODE_DIGITS)
+  console.test_signups  ::  test_unlock_clears_the_lock_and_the_live_code_and_is_audited
+
+## C_oauth_cookie_minutes: 2
+  accounts.test_views_oauth  ::  test_start_redirects_with_the_signed_httponly_cookie_scoped_to_the_sign_in_path
+  accounts.test_views_oauth  ::  test_a_new_person_has_no_account_and_no_credits_until_the_last_step
+
+## D_code_send_check_rates: 3
+  accounts.test_views_reset  ::  test_the_cooldown_refuses_a_second_forgot_within_a_minute_with_retry_after
+  accounts.test_views_verify  ::  test_the_cooldown_refuses_a_second_code_within_a_minute_with_retry_after
+  accounts.test_views_verify  ::  test_the_limits_count_by_the_canonical_email_so_an_alias_shares_the_budget
+
+## E_other_throttle_rates: 6
+  console.test_access  ::  test_the_limit_is_120_a_minute_unless_the_environment_says_otherwise
+  onboarding.test_views  ::  test_the_default_limit_is_thirty_a_minute
+  config.test_credits_settings  ::  test_the_new_throttle_scopes_have_their_planned_rates[credits_quote-120/min]
+  config.test_credits_settings  ::  test_the_new_throttle_scopes_have_their_planned_rates[payment_order-10/hour]
+  config.test_credits_settings  ::  test_the_new_throttle_scopes_have_their_planned_rates[payment_status-60/min]
+  config.test_credits_settings  ::  test_the_new_throttle_scopes_have_their_planned_rates[payment_webhook-600/min]
+
+## F_llm_reasoning_budgets: 3
+  llm_registry.test_resolver  ::  test_reasoning_precedence_and_translation
+  llm_registry.test_profiles  ::  test_translation_per_provider[anthropic-budget_tokens-low-expected4]
+  llm_registry.test_profiles  ::  test_translation_per_provider[google_genai-budget_tokens-medium-expected5]
+
+## G_contact_and_mail: 1
+  accounts.test_views_oauth  ::  test_a_takeover_tells_the_address_the_account_has_and_only_a_takeover_does
+
+## H_retention_days: 2
+  accounts.test_purge  ::  test_a_refused_output_is_emptied_after_14_days_and_the_call_stays
+  accounts.test_purge  ::  test_the_default_retention_of_refused_outputs_is_14_days
+
+## I_console_budget_and_fx: 3
+  console.test_overview  ::  test_spend_is_zero_and_not_missing_when_nothing_was_called
+  console.test_usage  ::  test_kpis_total_the_calls_and_time_only_the_ones_that_worked
+  console.test_usage  ::  test_by_step_gives_each_steps_reliability_tokens_and_cost
+
+## J_payments_flags: 1
+  config.test_credits_settings.TestPaymentSettings  ::  test_the_fake_gateway_is_off_by_default
+
+## K_action_gate_and_sink: 1
+  credits.test_switch_on.TestTheDefaults  ::  test_the_gate_is_the_credit_gate_and_the_sink_earns_credits
+
+## L_provider_keys_present: 0
+
+## M_misc_runtime: 0

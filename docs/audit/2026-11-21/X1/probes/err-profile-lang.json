@@ -1,0 +1,28 @@
+{
+ "request": "PUT /api/profile",
+ "persona": "new-learner",
+ "body_sent": {
+  "education_level": "school",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "learning_preference": "visual",
+  "goal": "exam_prep",
+  "preferred_language": "klingon",
+  "notes": ""
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, PATCH, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "preferred_language": [
+    "\"klingon\" is not a valid choice."
+   ]
+  }
+ }
+}

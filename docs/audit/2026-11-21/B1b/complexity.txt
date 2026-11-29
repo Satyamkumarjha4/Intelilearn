@@ -1,0 +1,7 @@
+console/services/prices.py:59:9: C901 `warnings` is too complex (6 > 5)
+payments/reconcile.py:74:9: C901 `run` is too complex (6 > 5)
+payments/refund_reconcile.py:60:9: C901 `run` is too complex (7 > 5)
+payments/refunds.py:135:9: C901 `_refund` is too complex (7 > 5)
+payments/refunds.py:135:9: PLR0911 Too many return statements (7 > 6)
+payments/views.py:149:9: C901 `post` is too complex (6 > 5)
+Found 6 errors.

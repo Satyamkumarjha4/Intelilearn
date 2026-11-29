@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/practice_sheet/grade",
+ "persona": "new-learner",
+ "body_sent": {
+  "answers": {}
+ },
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That study sheet does not exist (yet).",
+  "code": "not_found"
+ }
+}

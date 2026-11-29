@@ -1,0 +1,35 @@
+{
+ "request": "GET /api/runs/5c98e10f-6cc1-4811-8262-97b194526c2e/events",
+ "status": 200,
+ "headers": {
+  "content-type": "text/event-stream"
+ },
+ "response": [
+  {
+   "name": "snapshot",
+   "data": {
+    "status": "succeeded",
+    "stage": "ready",
+    "lesson_id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+    "quiz_id": null,
+    "node_status": {
+     "load_bank": "done",
+     "plan_batches": "done",
+     "questions_join": "done",
+     "persist_attempt": "done",
+     "generate_questions": "done"
+    },
+    "error": "",
+    "awaiting": null,
+    "started_at": "2026-11-28T15:37:33.497208+00:00"
+   }
+  },
+  {
+   "name": "done",
+   "data": {
+    "lesson_id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+    "stage": "ready"
+   }
+  }
+ ]
+}

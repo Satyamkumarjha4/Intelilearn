@@ -1,0 +1,27 @@
+  [auth] scrollWidth 360 / 360
+  [auth register filled] scrollWidth 360 / 360
+  [onboarding1] scrollWidth 360 / 360
+  [lessons/new] scrollWidth 360 / 360
+  [preparing] scrollWidth 360 / 360
+  [quick check card] scrollWidth 360 / 360
+  [quick check card 5] scrollWidth 360 / 360
+  stage after quick check: ready
+  [lesson ready] scrollWidth 360 / 360
+  lesson iframe present: 1 iframe height: 3488
+  [test tab] scrollWidth 360 / 360
+  [test card] scrollWidth 360 / 360
+  [hand-in dialog] scrollWidth 360 / 360
+  [result dialog] scrollWidth 360 / 360
+  [result] scrollWidth 360 / 360
+  [/lessons] scrollWidth 360 / 360
+  [/quizzes] scrollWidth 360 / 360
+  [/quizzes/new] scrollWidth 360 / 360
+  [/wallet] scrollWidth 360 / 360
+  [/wallet/history] scrollWidth 360 / 360
+  [/streak] scrollWidth 360 / 360
+  [/buy] scrollWidth 360 / 360
+  [/profile] scrollWidth 360 / 360
+bal=21 txsum=21 consistent held=[] last=commit+0@lesson.continue(committed) hold-7@lesson.continue(committed) grant+1@ commit+0@lesson.create(committed)
+PASS mobile journey completes by touch (ledger consistent) 
+  header {"sw":360,"cw":360}
+j15-mobile {"steps":[{"n":"mobile journey completes by touch (ledger consistent)","pass":true,"extra":""}]}

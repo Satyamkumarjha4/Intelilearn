@@ -1,0 +1,90 @@
+{
+ "request": "GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+  "topic": "Fractions",
+  "stage": "ready",
+  "route": "lesson",
+  "title": "Fractions",
+  "level": "proficient",
+  "entry": "diagnostic",
+  "intent": "lesson",
+  "sheets_only": false,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:34:59.049414Z",
+  "updated_at": "2026-11-28T15:36:01.769335Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 0,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "diagnostic",
+  "self_rating": null,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": {
+   "level": "proficient",
+   "source": "diagnostic",
+   "known_concepts": [
+    "Fractions: idea 1"
+   ],
+   "gaps": [
+    "Fractions: idea 9"
+   ],
+   "start_point": "The core mechanism of Fractions",
+   "confidence": "medium"
+  },
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": {
+    "correct": 5,
+    "total": 10,
+    "dont_know": 5,
+    "by_band": {
+     "hard": [
+      0,
+      2
+     ],
+     "basic": [
+      2,
+      2
+     ],
+     "moderate": [
+      1,
+      2
+     ],
+     "easy_moderate": [
+      2,
+      2
+     ],
+     "moderate_hard": [
+      0,
+      2
+     ]
+    },
+    "route": "lesson"
+   },
+   "prerequisite": null
+  },
+  "materials": []
+ }
+}

@@ -1,0 +1,23 @@
+Normal.text on Devanagari (vowel signs and virama are not \w, so they become spaces):
+  'जल चक्र'      -> 'जल चक र'
+  'वाष्पीकरण'    -> 'व ष प करण'
+  'संघनन'        -> 'स घनन'
+  'वर्षण'        -> 'वर षण'
+  'जल'           -> 'जल'
+  'जाल'          -> 'ज ल'
+  'जील'          -> 'ज ल'
+  'कक्षा'        -> 'कक ष'
+distinct names that collide: True (जाल net / जील)
+TextRules.mentions(text without the concept, concept):
+  hi: True  (expected False)
+  en: False  (expected False)
+catch-all rule on non-English options:
+  'उपर्युक्त सभी'                    rejected=False
+  'इनमें से कोई नहीं'                rejected=False
+  'todas las anteriores'             rejected=False
+  'toutes les réponses ci-dessus'    rejected=False
+  'Both of them are equal'           rejected=True
+retake dedupe (Jaccard of _WORD tokens; NEAR = 0.8):
+  0.73 dropped=False :: जल चक्र में संघनन किस कारण से होता है?
+  0.8 dropped=True :: पानी के भाप बनने की प्रक्रिया को क्या कहते हैं?
+  0.5 dropped=False :: What is the process of water turning into vapour called?

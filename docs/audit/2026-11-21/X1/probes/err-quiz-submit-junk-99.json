@@ -1,0 +1,28 @@
+{
+ "request": "POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt",
+ "persona": "monthly",
+ "body_sent": {
+  "answers": {
+   "q1": 99,
+   "q2": -1,
+   "q3": "abc",
+   "q4": "dont_know",
+   "q5": "dont_know",
+   "q6": "dont_know",
+   "q7": "dont_know",
+   "q8": "dont_know",
+   "q9": "dont_know",
+   "q10": "dont_know"
+  }
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Answer for q1 must be an option index or 'dont_know'.",
+  "code": "invalid_answers"
+ }
+}

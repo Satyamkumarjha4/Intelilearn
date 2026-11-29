@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/approve",
+ "persona": "staff",
+ "body_sent": {
+  "reason": "synthetic audit signup, approved by the X1 probe"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "learner_id": "d6aeef2c-2869-4562-b22f-79ef64cf63ad",
+  "signs_in_with": "google_or_reset",
+  "note": "Confirm this person out of band first (a message from the address on file, or in person). They have no password yet: they sign in with Google, or choose a password with \"Forgot password\"."
+ }
+}

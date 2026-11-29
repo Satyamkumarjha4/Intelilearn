@@ -1,0 +1,11 @@
+1. what the run, the lesson and the SSE `error` event carry after every model failed:
+   Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/gpt-oss-120b: RateLimitError: CANARY-provider-text: quota metric free_tier_requests, limit 20, organization org_CANARY123, model gpt-oss-120b
+2. the SSE `model` event when the gateway falls back (what the browser's EventStream shows):
+   event: model
+data: {"node": "diagnostic.generate", "model": "gemini/flash", "kind": "fallback", "fallback_index": 1, "reason": "groq/gpt-oss-120b: RateLimitError: CANARY-provider-text: quota metric free_tier_requests, limit 20, organization org_CANARY123, model gpt-oss-120b"}
+3. a sandbox failure (stderr tail, up to 1,500 characters, goes into Lesson.error):
+   The code sandbox could not run: render-check.mjs failed: Error: ENOENT /app/sandbox/dist/runtime.js
+    at ...
+4. a draft Quick check whose question 2 mentions question 1's answer: the validator's first problem is streamed as
+   the `reason` of a `retrying` node event (base.py:155 -> events.py:62-69):
+   Question q2 reveals the answer to q1 ("photosynthesis"); questions must be independent.

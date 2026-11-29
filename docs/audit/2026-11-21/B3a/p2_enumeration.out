@@ -1,0 +1,12 @@
+register
+   known   shapes={(202, '{"status":"verification_required"}', ('lc_signup',))}  median=182.7 ms  (n=10)
+   unknown shapes={(202, '{"status":"verification_required"}', ('lc_signup',))}  median=181.2 ms  (n=10)
+forgot
+   known   shapes={(202, '{"status":"sent"}', ())}  median=30.2 ms  (n=10)
+   unknown shapes={(202, '{"status":"sent"}', ())}  median=16.0 ms  (n=10)
+login (wrong password vs unknown)
+   known   shapes={(401, '{"detail":"Invalid email or password.","code":"invalid_credentials"}', ())}  median=152.9 ms  (n=10)
+   unknown shapes={(401, '{"detail":"Invalid email or password.","code":"invalid_credentials"}', ())}  median=157.1 ms  (n=10)
+resend login code (verified accounts vs unknown)
+   known   shapes={(202, '{"status":"sent"}', ())}  median=16.9 ms  (n=10)
+   unknown shapes={(202, '{"status":"sent"}', ())}  median=14.6 ms  (n=10)

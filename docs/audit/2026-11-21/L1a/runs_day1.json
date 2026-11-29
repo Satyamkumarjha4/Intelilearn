@@ -1,0 +1,221 @@
+[
+ {
+  "id": "T3-r1",
+  "persona": "monthly",
+  "topic": "Fractions and decimals",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T1-r1",
+  "persona": "pro-plus",
+  "topic": "Asexual reproduction",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 10",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T2-r1",
+  "persona": "pro-plus",
+  "topic": "Photosynthesis",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T4-r1",
+  "persona": "monthly",
+  "topic": "Binary search",
+  "profile": {
+   "education_level": "undergraduate",
+   "grade_or_year": "Year 1",
+   "field_of_study": "Computer science",
+   "goal": "deep_understanding",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T5-r1",
+  "persona": "pro-plus",
+  "topic": "Fundamental Rights in the Indian Constitution",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 9",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T3-r2",
+  "persona": "monthly",
+  "topic": "Fractions and decimals",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 9",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T1-r2",
+  "persona": "pro-plus",
+  "topic": "Asexual reproduction",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T2-r2",
+  "persona": "pro-plus",
+  "topic": "Photosynthesis",
+  "profile": {
+   "education_level": "undergraduate",
+   "grade_or_year": "Year 1",
+   "field_of_study": "Botany",
+   "goal": "deep_understanding",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T4-r2",
+  "persona": "monthly",
+  "topic": "Binary search",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 10",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T5-r2",
+  "persona": "pro-plus",
+  "topic": "Fundamental Rights in the Indian Constitution",
+  "profile": {
+   "education_level": "undergraduate",
+   "grade_or_year": "Year 1",
+   "field_of_study": "Political science",
+   "goal": "deep_understanding",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T3-r3",
+  "persona": "monthly",
+  "topic": "Fractions and decimals",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T1-r3",
+  "persona": "pro-plus",
+  "topic": "Asexual reproduction",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 10",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T2-r3",
+  "persona": "pro-plus",
+  "topic": "Photosynthesis",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T4-r3",
+  "persona": "monthly",
+  "topic": "Binary search",
+  "profile": {
+   "education_level": "undergraduate",
+   "grade_or_year": "Year 1",
+   "field_of_study": "Computer science",
+   "goal": "deep_understanding",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T5-r3",
+  "persona": "pro-plus",
+  "topic": "Fundamental Rights in the Indian Constitution",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 9",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "en"
+  }
+ },
+ {
+  "id": "T6-r1",
+  "persona": "hindi",
+  "topic": "जल चक्र",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "hi"
+  },
+  "budget": 30000
+ },
+ {
+  "id": "T6-r2",
+  "persona": "hindi",
+  "topic": "जल चक्र",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 9",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "hi"
+  },
+  "budget": 30000
+ },
+ {
+  "id": "T6-r3",
+  "persona": "hindi",
+  "topic": "जल चक्र",
+  "profile": {
+   "education_level": "school",
+   "grade_or_year": "Class 7",
+   "field_of_study": "",
+   "goal": "exam_prep",
+   "preferred_language": "hi"
+  },
+  "budget": 30000
+ }
+]

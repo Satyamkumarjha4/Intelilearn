@@ -1,0 +1,30 @@
+{
+ "request": "PUT /api/profile",
+ "persona": "new-learner",
+ "body_sent": {
+  "name": "Nia New",
+  "education_level": "school",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "learning_preference": "visual",
+  "goal": "exam_prep",
+  "preferred_language": "en",
+  "notes": "",
+  "timezone": "Not/AZone"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, PATCH, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "timezone": [
+    "Choose a time zone from the list, such as Asia/Kolkata."
+   ]
+  }
+ }
+}

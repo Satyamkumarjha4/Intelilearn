@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/credits/streak/repair",
+ "persona": "zero-credits",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "There is no missed day to repair.",
+  "code": "nothing_to_repair"
+ }
+}

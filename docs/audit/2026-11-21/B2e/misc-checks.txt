@@ -1,0 +1,110 @@
+ Container socra-b2e-db-1 Running 
+ Container socra-b2e-redis-1 Running 
+ Container socra-b2e-sandbox-build-1 Starting 
+ Container socra-b2e-sandbox-build-1 Started 
+ Container socra-b2e-sandbox-build-1 Waiting 
+ Container socra-b2e-db-1 Waiting 
+ Container socra-b2e-redis-1 Waiting 
+ Container socra-b2e-sandbox-build-1 Exited 
+ Container socra-b2e-redis-1 Healthy 
+ Container socra-b2e-db-1 Healthy 
+ Container socra-b2e-backend-run-c50937858eda Creating 
+ Container socra-b2e-backend-run-c50937858eda Created 
+== makemigrations --check --dry-run
+No changes detected
+exit=0
+== check (no env)
+System check identified no issues (0 silenced).
+exit=0
+== check --deploy, no env (CI-like)
+SystemCheckError: System check identified some issues:
+ERRORS:
+?: (accounts.E001) MAIL_BACKEND is console while DJANGO_DEBUG is false.
+?: (core.E001) DJANGO_SECRET_KEY is not set; the built-in development key is in use.
+?: (core.E002) TRUSTED_PROXY_COUNT is not set, so the client address behind the proxies is a guess.
+WARNINGS:
+?: (security.W004) You have not set a value for the SECURE_HSTS_SECONDS setting. If your entire site is served only over SSL, you may want to consider setting a value and
+?: (security.W008) Your SECURE_SSL_REDIRECT setting is not set to True. Unless your site should be available over both SSL and non-SSL connections, you may want to either
+?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated a
+?: (security.W012) SESSION_COOKIE_SECURE is not set to True. Using a secure-only session cookie makes it more difficult for network traffic sniffers to hijack user sessio
+?: (security.W016) You have 'django.middleware.csrf.CsrfViewMiddleware' in your MIDDLEWARE, but you have not set CSRF_COOKIE_SECURE to True. Using a secure-only CSRF cook
+System check identified 8 issues (0 silenced).
+== check --deploy with the .env.example placeholders (secret placeholder, TRUSTED_PROXY_COUNT=1, DEBUG=true as the template says)
+System check identified some issues:
+System check identified 6 issues (0 silenced).
+== check --deploy, secret = a 5-char string, proxy count explicit, DEBUG off
+SystemCheckError: System check identified some issues:
+ERRORS:
+?: (security.W009) Your SECRET_KEY has less than 50 characters, less than 5 unique characters, or it's prefixed with 'django-insecure-' indicating that it was generated a
+System check identified 6 issues (0 silenced).
+== spectacular --validate --fail-on-warn (as CI)
+exit=0
+== settings vs spec
+OK   AU-01   AUTH_CODE_DIGITS: 6
+OK   AU-01   AUTH_CODE_TTL_MINUTES: 10
+OK   AU-01   AUTH_CODE_MAX_ATTEMPTS: 5
+OK   AU-02   AUTH_LOCK_STRIKES: 3
+OK   AU-02   AUTH_LOCK_MINUTES: 60
+OK   AU-03   auth_code_cooldown: '1/min'
+OK   AU-03   auth_code_send_email: '5/hour'
+OK   AU-03   auth_code_send_ip: '20/hour'
+OK   AU-03   auth_code_check_email: '15/hour'
+OK   AU-03   auth_code_check_ip: '60/hour'
+OK   AU-04   PENDING_SIGNUP_HOURS: 24
+OK   AU-04   SIGNUP_TICKET_MINUTES: 1440
+OK   AU-10   JWT access minutes: 30
+OK   AU-10   JWT refresh days: 7
+OK   AU-10   ROTATE_REFRESH_TOKENS: True
+OK   AU-10   BLACKLIST_AFTER_ROTATION: True
+OK   AU-11   auth: '20/min'
+OK   AU-11   auth_account: '10/min'
+OK   AU-11   auth_refresh: '60/min'
+OK   AU-11   auth_oauth: '30/min'
+OK   RL-01   lesson_create: '30/hour'
+OK   RL-01   test_attempt: '30/hour'
+OK   RL-01   quiz_create: '30/hour'
+OK   RL-01   topic_traits: '60/min'
+OK   RL-01   topic_suggestions: '30/min'
+OK   RL-01   credits_quote: '120/min'
+OK   RL-01   credits_balance: '240/min'
+OK   RL-01   payment_order: '10/hour'
+OK   RL-01   payment_status: '60/min'
+OK   RL-01   payment_webhook: '600/min'
+OK   RL-01   public_pages: '60/min'
+OK   RL-01   console: '120/min'
+OK   RT-01   MAIL_LOG_RETENTION_DAYS: 30
+OK   RT-01   CODE_LOG_RETENTION_DAYS: 7
+OK   RT-01   SIGNUP_RECORD_RETENTION_DAYS: 30
+OK   RT-01   AUTH_EVENT_RETENTION_DAYS: 30
+OK   RT-01   REJECTED_OUTPUT_RETENTION_DAYS: 14
+OK   RT-03   ONBOARDING_SUGGESTION_TTL_S: 2592000
+OK   RT-03   TOPIC_TRAITS_TTL_S: 2592000
+OK   RT-03   IDEMPOTENCY_TTL_S (24 h): 86400
+OK   LS-05   MEDIA_URL_TTL_S (6 h): 21600
+OK   LLM-06  USD_INR_RATE: Decimal('90')
+OK   ST-10   FLOW_RUN_LOCK_TTL_S: 600
+OK   4.4     visibility_timeout = lock TTL: 600
+OK   4.4     credits.tick every 3600 s: 3600.0
+OK   4.4     payments.reconcile every 300 s: 300.0
+OK   4.4     accounts.purge every 86400 s: 86400.0
+OK   DOC-01  ACTION_GATE: 'credits.gate.CreditGate'
+OK   DOC-01  ACTIVITY_SINK: 'credits.activity.CreditsActivitySink'
+OK   5       LLM_REASONING_BUDGETS: {'low': 2048, 'medium': 8192, 'high': 24576}
+OK   5       CONSOLE_MONTHLY_BUDGET_USD: '25'
+OK   5       SSE_HEARTBEAT_S: 15
+OK   5       DEBUG default off: False
+OK   5       AUTH_COOKIE_SECURE default: False
+OK   5       TRUSTED_PROXY_COUNT (NUM_PROXIES): 1
+OK   5       PAYMENT_DEFAULT_GATEWAY: 'stripe'
+OK   5       PAYMENT_GATEWAYS_ENABLED (buying closed): []
+OK   5       PAYMENTS_LIVE_MODE: False
+OK   5       PAYMENT_ALLOW_FAKE_GATEWAY: False
+OK   5       MAIL_ALLOW_OUTBOX: False
+OK   5       AUTH_ALLOW_FAKE_PROVIDER: False
+OK   5       MEDIA_ALLOW_PRIVATE_HOSTS: False
+OK   5       LLM_TRACING: 'none'
+OK   5       CONTACT_EMAIL: 'satyamjha4@gmail.com'
+OK   5       MAIL_BACKEND: 'console'
+OK   5       TIME_ZONE: 'UTC'
+OK   5       USE_TZ: True
+67 OK, 0 DIFF

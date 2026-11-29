@@ -1,0 +1,24 @@
+{
+ "request": "PATCH /api/console/credits/plans/one_time",
+ "persona": "staff",
+ "body_sent": {
+  "active": true
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "key": "one_time",
+  "name": "One-time credits",
+  "credits": 0,
+  "period_days": 365,
+  "price_paise": 200,
+  "max_quantity": 1,
+  "active": true,
+  "sort": 1
+ }
+}

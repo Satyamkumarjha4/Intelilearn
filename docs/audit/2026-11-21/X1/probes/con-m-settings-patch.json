@@ -1,0 +1,38 @@
+{
+ "request": "PATCH /api/console/credits/settings",
+ "persona": "staff",
+ "body_sent": {
+  "bonus_notice_days": 7
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "signup_credits": 30,
+  "daily_credits": 1,
+  "weekly_streak_bonus": 10,
+  "monthly_streak_bonus": 10,
+  "bonus_valid_days": 90,
+  "purchased_valid_days": 365,
+  "refund_valid_days": 30,
+  "repair_cost": 1,
+  "repair_window_hours": 48,
+  "repair_limit_week": 1,
+  "repair_limit_month": 3,
+  "weekly_notice_days": 2,
+  "monthly_notice_days": 7,
+  "bonus_notice_days": 7,
+  "purchased_notice_days": 30,
+  "purchased_notice_show_days": 3,
+  "purchased_final_notice_days": 7,
+  "min_one_time_credits": 10,
+  "max_one_time_credits": 5000,
+  "max_queued_periods": 12,
+  "max_pending_orders": 3,
+  "orphan_minutes": 30
+ }
+}

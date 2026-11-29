@@ -1,0 +1,23 @@
+{
+ "request": "POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/approve",
+ "persona": "staff",
+ "body_sent": {
+  "reason": "short"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "reason": [
+    "Say why, in at least 10 characters."
+   ]
+  }
+ }
+}

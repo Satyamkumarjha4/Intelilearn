@@ -1,0 +1,12 @@
+{
+ "request": "GET /api/auth/me",
+ "status": 200,
+ "set_cookie": [],
+ "response": {
+  "id": "ffac376c-916e-407b-8d33-bd7ec67c9344",
+  "email": "x1-signup-8@example.test",
+  "name": "X Five",
+  "profile_complete": false,
+  "is_staff": false
+ }
+}

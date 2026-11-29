@@ -1,0 +1,40 @@
+  empty      typed=0 enabled=false api=[] -> /lessons/new err="" xss=0 title=""
+  spaces     typed=5 enabled=false api=[] -> /lessons/new err="" xss=0 title=""
+  padded     typed=20 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="Photosynthesis"
+  long10k    typed=200 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+  emoji      typed=20 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="Photosynthesis 🌱🔬✨"
+  hindi      typed=15 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="प्रकाश संश्लेषण"
+  rtl        typed=17 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="فيزياء الكم ‮evil"
+  html       typed=40 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="<img src=x onerror=window.__xss=1>Plants"
+  script     typed=31 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="<script>window.__xss=1</script>"
+  sql        typed=25 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="'; DROP TABLE lessons; --"
+  unicode_zw typed=16 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="Pho​to​synthesis"
+  newline    typed=17 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="Line one Line two"
+  tabs       typed=3 enabled=true api=[202] -> /lessons/{id} err="" xss=0 title="a b"
+PASS no input string ran script in the page []
+PASS no input gave a 5xx or an unhandled error page []
+PASS empty/blank topics are not submitted (button disabled or a 4xx, no lesson) [{"name":"empty","typedLen":0,"submitEnabled":false,"api":[],"url":"/lessons/new","err":"","xss":0,"title":""},{"name":"spaces","typedLen":5,"submitEnabled":false,"api":[],"url":"/lessons/new","err":"","xss":0,"title":""}]
+  ledger bal=198 txsum=198 consistent held=[] last=commit+0@lesson.create(committed) hold-3@lesson.create(committed) commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+  /lessons at 360 with long/odd titles: scrollWidth 2878 clientWidth 360
+FAIL lesson list with a 10k-character or RTL title does not scroll sideways at 360 {"sw":2878,"cw":360}
+  search "Photo": UI box=1 API 200 n=2
+  search "<b>x</b>": UI box=1 API 200 n=0
+  search "' OR 1=1 --": UI box=1 API 200 n=0
+  search "प्रकाश": UI box=1 API 200 n=1
+  search "%": UI box=1 API 200 n=0
+  search "AAAAAAAAAAAAAAAAAAAA": UI box=1 API 200 n=0
+  amount "" -> button "Buy for ₹200" disabled=false hint="from 10 to 5000 credits."
+  amount "9" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "10" -> button "Buy for ₹20" disabled=false hint="from 10 to 5000 credits."
+  amount "  200  " -> button "Buy for ₹400" disabled=false hint="from 10 to 5000 credits."
+  amount "1,000" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "½" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "1e3" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "-50" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "5001" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "99999999999999999999" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "٢٠٠" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "２００" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "12.5" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+  amount "abc" -> button "Buy for ₹147" disabled=false hint="from 10 to 5000 credits."
+j13-inputs {"steps":[{"n":"no input string ran script in the page","pass":true,"extra":"[]"},{"n":"no input gave a 5xx or an unhandled error page","pass":true,"extra":"[]"},{"n":"empty/blank topics are not submitted (button disabled or a 4xx, no lesson)","pass":true,"extra":"[{\"name\":\"empty\",\"typedLen\":0,\"submitEnabled\":false,\"api\":[],\"url\":\"/lessons/new\",\"err\":\"\",\"xss\":0,\"title\":\"\"},

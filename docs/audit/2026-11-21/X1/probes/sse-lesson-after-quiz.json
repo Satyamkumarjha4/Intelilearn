@@ -1,0 +1,51 @@
+{
+ "request": "GET /api/runs/8fd2b86d-3f9b-4b9d-a206-a56eae803de9/events",
+ "status": 200,
+ "headers": {
+  "content-type": "text/event-stream"
+ },
+ "response": [
+  {
+   "name": "snapshot",
+   "data": {
+    "status": "succeeded",
+    "stage": "ready",
+    "lesson_id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+    "quiz_id": null,
+    "node_status": {
+     "level_gate": "done",
+     "write_page": "done",
+     "plan_lesson": "done",
+     "compile_page": "done",
+     "plan_batches": "done",
+     "render_check": "done",
+     "widgets_join": "done",
+     "authored_join": "done",
+     "intent_router": "done",
+     "prepare_build": "done",
+     "validate_plan": "done",
+     "assess_learner": "done",
+     "persist_lesson": "done",
+     "alignment_judge": "done",
+     "await_diagnostic": "done",
+     "grade_diagnostic": "done",
+     "assemble_document": "done",
+     "build_interactive": "done",
+     "plan_interactives": "done",
+     "generate_questions": "done",
+     "validate_interactive_plan": "done"
+    },
+    "error": "",
+    "awaiting": null,
+    "started_at": "2026-11-28T15:35:55.556152+00:00"
+   }
+  },
+  {
+   "name": "done",
+   "data": {
+    "lesson_id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+    "stage": "ready"
+   }
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+  offline hand-in: toasts:  | text: My lessons Fractions Fractions 1 Diagnose (you are here) 2 Your level 3 Learn 4 Test 5 Revisit Quick check done! We couldn't send your answers. They're saved on this page, so nothing is lost. Send my 
+  back online: lesson stage awaiting_diagnostic ledger bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+  dialog still open: 0 buttons: |AL Asha Learner|Send my answers
+FAIL offline hand-in: after going online the learner can hand in again and the lesson moves on stage awaiting_diagnostic bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed)
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 90000ms exceeded.
+Call log:
+  - waiting for locator('form button[type=submit]:not([disabled])') to be visible
+
+    at /home/satyamkumarjha/WebDev/Lesson Crafter/docs/audit/2026-11-21/X2/scripts/j12-network.mjs:61:66 {
+  log: [
+    "  - waiting for locator('form button[type=submit]:not([disabled])') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.2

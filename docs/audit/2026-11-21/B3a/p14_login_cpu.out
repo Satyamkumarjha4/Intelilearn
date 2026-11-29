@@ -1,0 +1,2 @@
+idle: median GET /api/auth/providers 10 ms
+under 12 parallel unauthenticated wrong logins (new address each): median GET /api/auth/providers 29 ms; 201 logins sent (statuses not counted)

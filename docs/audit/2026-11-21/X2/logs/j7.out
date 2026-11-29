@@ -1,0 +1,11 @@
+  after forgot: http://localhost:7400/auth/reset
+FAIL reset by code signs the learner in http://localhost:7400/auth/reset
+FAIL old password no longer works 200
+FAIL new password works 401
+FAIL forgot answers the same for a known and an unknown address 202 vs 429
+PASS profile saved by onboarding {"name":"Asha Learner","email":"x2-j7o-mx0uwsxo5vi@example.test","education_level":"school","grade_or_year":"Class 7","field_of_study":"","preferred_language":"en","learning_preference":"visual","goal
+PASS refresh on step 5 stays on setup (lc_setting_up) http://localhost:7400/onboarding
+FAIL first topic pick -> /lessons/new with the topic filled http://localhost:7400/lessons/17c58584-e0f0-4056-a339-c2ce387496ee topic=
+  timezone changes: 200 200 409 {"detail":"You changed your time zone recently. You can change it again once 30 days have passed.","code":"timezone_lock
+PASS time zone: a second change within 30 days is refused (409) 200/200/409
+j7-account {"steps":[{"n":"reset by code signs the learner in","pass":false,"extra":"http://localhost:7400/auth/reset"},{"n":"old password no longer works","pass":false,"extra":"200"},{"n":"new password works","pass":false,"extra":"401"},{"n":"forgot answers the same for a known and an unknown address","pass":false,"extra":"202 vs 429"},{"n":"profile saved by onboarding","pass":true,"extra":"{\"name\":\"Asha

@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/resend",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "sent": true,
+  "note": "A new code was sent. It works only in the browser that made the sign-up; if they have lost it, they register again."
+ }
+}

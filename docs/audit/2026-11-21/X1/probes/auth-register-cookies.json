@@ -1,0 +1,10 @@
+{
+ "request": "POST /api/auth/register",
+ "status": 202,
+ "set_cookie": [
+  "lc_signup | HttpOnly;Max-Age=86400;Path=/api/auth;SameSite=Lax"
+ ],
+ "response": {
+  "status": "verification_required"
+ }
+}

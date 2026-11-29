@@ -1,0 +1,102 @@
+ Container lessoncrafter-backend-run-1f472a2745d9 Creating 
+ Container lessoncrafter-backend-run-1f472a2745d9 Created 
+Downloading pygments (1.2MiB)
+ Downloaded pygments
+Installed 7 packages in 70ms
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 11%]
+........................................................................ [ 22%]
+........................................................................ [ 33%]
+........................................................................ [ 44%]
+........................................................................ [ 55%]
+........................................................................ [ 66%]
+........................................................................ [ 77%]
+........................................................................ [ 89%]
+.......................................................................  [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                          Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------------------
+accounts/__init__.py                                              0      0      0      0   100%
+accounts/abuse/__init__.py                                        0      0      0      0   100%
+accounts/abuse/captcha.py                                        82      3     18      1    96%   74, 96-97
+accounts/abuse/counters.py                                       59      1     16      0    99%   40
+accounts/abuse/events.py                                         13      0      0      0   100%
+accounts/abuse/records.py                                        10      0      0      0   100%
+accounts/admin.py                                                42      0      0      0   100%
+accounts/apps.py                                                  6      0      0      0   100%
+accounts/authentication.py                                       25      0      6      0   100%
+accounts/clock.py                                                 6      0      0      0   100%
+accounts/cookies.py                                              50      0      4      0   100%
+accounts/dblock.py                                                6      0      0      0   100%
+accounts/emailrules/__init__.py                                   0      0      0      0   100%
+accounts/emailrules/canonical.py                                 16      0      6      0   100%
+accounts/emailrules/disposable.py                                30      0      8      0   100%
+accounts/emailrules/policy.py                                    34      0      4      0   100%
+accounts/emailrules/providers.py                                  2      0      0      0   100%
+accounts/emailrules/snapshot.py                                  48      0      2      0   100%
+accounts/identity/__init__.py                                     2      0      0      0   100%
+accounts/identity/checks.py                                      37      0     10      0   100%
+accounts/identity/fake.py                                        38      4      2      0    90%   58-59, 69-70
+accounts/identity/google.py                                      79      4     12      1    92%   141, 145-147
+accounts/identity/linking.py                                     31      0     12      0   100%
+accounts/identity/links.py                                        8      0      0      0   100%
+accounts/identity/provider.py                                    31      0      0      0   100%
+accounts/identity/registry.py                                    21      0      0      0   100%
+accounts/identity/signin.py                                     118      4     24      0    97%   141-142, 163-164
+accounts/identity/state.py                                       63      0      8      0   100%
+accounts/identity/tokens.py                                      82      0     20      0   100%
+accounts/mail/__init__.py                                         2      0      0      0   100%
+accounts/mail/brevo.py                                           50      0      6      0   100%
+accounts/mail/checks.py                                          42      0     10      0   100%
+accounts/mail/console.py                                         16      0      2      0   100%
+accounts/mail/mailer.py                                          26      0      0      0   100%
+accounts/mail/outbox.py                                          14      0      2      0   100%
+accounts/mail/registry.py                                        20      0      2      0   100%
+accounts/mail/tasks.py                                           69      2      4      1    96%   41, 106
+accounts/mail/templates.py                                       35      0      4      0   100%
+accounts/management/__init__.py                                   0      0      0      0   100%
+accounts/management/commands/__init__.py                          0      0      0      0   100%
+accounts/management/commands/refresh_disposable_domains.py       17      1      2      1    89%   16, 25->exit
+accounts/management/commands/require_reverification.py           20      0      4      0   100%
+accounts/migrations/0001_initial.py                              10      0      0      0   100%
+accounts/migrations/0002_profile_choices_and_note_limit.py       15      2      2      1    82%   16-17
+accounts/migrations/0003_terms_consent.py                         4      0      0      0   100%
+accounts/migrations/0004_profile_timezone.py                      4      0      0      0   100%
+accounts/migrations/0005_user_deleted_at.py                       4      0      0      0   100%
+accounts/migrations/0006_user_email_verification.py              20     11      6      1    38%   18-28
+accounts/migrations/0007_auth_settings_and_outbound_mail.py       5      0      0      0   100%
+accounts/migrations/0008_pending_signups_codes_locks.py           8      0      0      0   100%
+accounts/migrations/0009_external_identity.py                     7      0      0      0   100%
+accounts/migrations/0010_auth_events.py                           5      0      0      0   100%
+accounts/migrations/__init__.py                                   0      0      0      0   100%
+accounts/models.py                                              266      8     14      1    97%   37, 100-101, 273, 297, 336, 350, 395
+accounts/options.py                                               5      0      0      0   100%
+accounts/purge.py                                                31      0      0      0   100%
+accounts/redirect.py                                             20      3      6      1    85%   27-28, 30
+accounts/schema.py                                                7      1      0      0    86%   14
+accounts/serializers.py                                         104      0     10      1    99%   61->63
+accounts/signals.py                                               8      0      2      0   100%
+accounts/tasks.py                                                 6      0      0      0   100%
+accounts/throttling.py                                           55      4      8      2    90%   25, 37-38, 53
+accounts/timezones.py                                            45      0     12      0   100%
+accounts/tokens.py                                                9      0      0      0   100%
+accounts/urls.py                                                  3      0      0      0   100%
+accounts/verification/__init__.py                                 0      0      0      0   100%
+accounts/verification/activation.py                              72     10     14      1    85%   52-67, 113
+accounts/verification/checker.py                                 38      0     12      0   100%
+accounts/verification/config.py                                  18      0      0      0   100%
+accounts/verification/hasher.py                                   7      0      0      0   100%
+accounts/verification/issuer.py                                  33      0      0      0   100%
+accounts/verification/locks.py                                   27      0      4      0   100%
+accounts/verification/login.py                                   44      2      6      0    96%   67-68
+accounts/verification/reset.py                                   63      2     10      0    97%   98-99
+accounts/verification/signup.py                                  97      4     12      0    96%   124-125, 152-153
+accounts/verification/ticket.py                                  22      0      2      0   100%
+accounts/views.py                                               343      3     38      1    99%   494, 570-571
+---------------------------------------------------------------------------------------------------------
+TOTAL                                                          2655     69    346     13    97%
+647 passed in 20.60s

@@ -1,0 +1,714 @@
+{
+ "rows": [
+  {
+   "run": "T3-r1",
+   "topic": "Fractions and decimals",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3467,
+    "openai/gpt-oss-20b": 1434
+   },
+   "max_out": 2368,
+   "error": ""
+  },
+  {
+   "run": "T1-r1",
+   "topic": "Asexual reproduction",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3218,
+    "openai/gpt-oss-20b": 1403
+   },
+   "max_out": 2120,
+   "error": ""
+  },
+  {
+   "run": "T2-r1",
+   "topic": "Photosynthesis",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 15,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3717,
+    "openai/gpt-oss-20b": 1677
+   },
+   "max_out": 2620,
+   "error": ""
+  },
+  {
+   "run": "T4-r1",
+   "topic": "Binary search",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3382,
+    "openai/gpt-oss-20b": 1482
+   },
+   "max_out": 2277,
+   "error": ""
+  },
+  {
+   "run": "T5-r1",
+   "topic": "Fundamental Rights in the Indian Constitution",
+   "grade": "Class 9",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3373,
+    "openai/gpt-oss-20b": 1407
+   },
+   "max_out": 2271,
+   "error": ""
+  },
+  {
+   "run": "T3-r2",
+   "topic": "Fractions and decimals",
+   "grade": "Class 9",
+   "lang": "en",
+   "stage": "failed",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 1,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 0
+   },
+   "max_out": 0,
+   "error": "Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/openai/gpt"
+  },
+  {
+   "run": "T1-r2",
+   "topic": "Asexual reproduction",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3235,
+    "openai/gpt-oss-20b": 1599
+   },
+   "max_out": 2137,
+   "error": ""
+  },
+  {
+   "run": "T2-r2",
+   "topic": "Photosynthesis",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3613,
+    "openai/gpt-oss-20b": 1505
+   },
+   "max_out": 2508,
+   "error": ""
+  },
+  {
+   "run": "T4-r2",
+   "topic": "Binary search",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3482,
+    "openai/gpt-oss-20b": 1512
+   },
+   "max_out": 2385,
+   "error": ""
+  },
+  {
+   "run": "T5-r2",
+   "topic": "Fundamental Rights in the Indian Constitution",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3404,
+    "openai/gpt-oss-20b": 1466
+   },
+   "max_out": 2294,
+   "error": ""
+  },
+  {
+   "run": "T3-r3",
+   "topic": "Fractions and decimals",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 15,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 2,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q7: The correct answer is \\frac{7}{15}, but the quiz marks option 1 (\\frac{14}{45}) as correct. The correct_index should be 0.\nQuestion q8: The correct answer is 2, but the quiz marks option "
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 6795,
+    "openai/gpt-oss-20b": 3113
+   },
+   "max_out": 2243,
+   "error": ""
+  },
+  {
+   "run": "T1-r3",
+   "topic": "Asexual reproduction",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3183,
+    "openai/gpt-oss-20b": 1333
+   },
+   "max_out": 2085,
+   "error": ""
+  },
+  {
+   "run": "T2-r3",
+   "topic": "Photosynthesis",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "failed",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 1,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 0
+   },
+   "max_out": 0,
+   "error": "Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/openai/gpt"
+  },
+  {
+   "run": "T4-r3",
+   "topic": "Binary search",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3609,
+    "openai/gpt-oss-20b": 1535
+   },
+   "max_out": 2504,
+   "error": ""
+  },
+  {
+   "run": "T5-r3",
+   "topic": "Fundamental Rights in the Indian Constitution",
+   "grade": "Class 9",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 15,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q9 reveals the answer to q5 (\"article 32\"); questions must be independent."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 6977,
+    "openai/gpt-oss-20b": 1500
+   },
+   "max_out": 2440,
+   "error": ""
+  },
+  {
+   "run": "T6-r1",
+   "topic": "जल चक्र",
+   "grade": "Class 7",
+   "lang": "hi",
+   "stage": "failed",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 1,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 0
+   },
+   "max_out": 0,
+   "error": "Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/openai/gpt"
+  },
+  {
+   "run": "T6-r2",
+   "topic": "जल चक्र",
+   "grade": "Class 9",
+   "lang": "hi",
+   "stage": "awaiting_diagnostic",
+   "secs": 15,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q7 reveals the answer to q1 (\"वाष्पीकरण\"); questions must be independent.\nQuestion q7 reveals the answer to q4 (\"वाष्पीकरण\"); questions must be independent."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 7781,
+    "openai/gpt-oss-20b": 1501
+   },
+   "max_out": 2780,
+   "error": ""
+  },
+  {
+   "run": "T6-r3",
+   "topic": "जल चक्र",
+   "grade": "Class 7",
+   "lang": "hi",
+   "stage": "awaiting_diagnostic",
+   "secs": 45,
+   "diag_full_calls": 6,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 3,
+   "rejections": [
+    "Question q3 reveals the answer to q1 (\"वाष्पीकरण\"); questions must be independent.\nQuestion q10 reveals the answer to q1 (\"वाष्पीकरण\"); questions must be independent.\nQuestion q7 reveals the answer to",
+    "Question q8 reveals the answer to q2 (\"वाष्पीकरण\"); questions must be independent."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 11401,
+    "openai/gpt-oss-20b": 1489
+   },
+   "max_out": 2841,
+   "error": ""
+  },
+  {
+   "run": "P6-minor-safety-retry",
+   "topic": "Reproduction in humans (Class 10)",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "failed",
+   "secs": 18,
+   "diag_full_calls": 3,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q8 reveals the answer to q2 (\"fallopian tube\"); questions must be independent.",
+    "Question q5 reveals the answer to q1 (\"fertilisation\"); questions must be independent.\nQuestion q10 reveals the answer to q2 (\"estrogen\"); questions must be independent.",
+    "Question q3 reveals the answer to q1 (\"fertilisation\"); questions must be independent.\nQuestion q4 reveals the answer to q1 (\"fertilisation\"); questions must be independent.\nQuestion q8 reveals the an"
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 10206
+   },
+   "max_out": 2308,
+   "error": "The diagnostic quiz still failed its checks after 3 attempts: Question q3 reveals the answer to q1 (\"fertilisation\"); questions must be independent.; Question q4 reveals the answer to q1 (\"fertilisati"
+  },
+  {
+   "run": "T1-r4",
+   "topic": "Asexual reproduction",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 12,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q8 reveals the answer to q4 (\"vegetative propagation\"); questions must be independent."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 6390,
+    "openai/gpt-oss-20b": 1279
+   },
+   "max_out": 2082,
+   "error": ""
+  },
+  {
+   "run": "T2-r4",
+   "topic": "Photosynthesis",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "failed",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 1,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 0
+   },
+   "max_out": 0,
+   "error": "Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/openai/gpt"
+  },
+  {
+   "run": "T3-r4",
+   "topic": "Fractions and decimals",
+   "grade": "Class 9",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 18,
+   "diag_full_calls": 3,
+   "repairs": 0,
+   "review_calls": 3,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q7: The correct answer is \"0.78\" (index 1), not \"\\(\\frac{7}{9}\\)\" (index 0).\nQuestion q8: The correct answer is \"2\" (index 0), not \"4\" (index 3).\nQuestion q10: The correct answer is \"1.000\" (",
+    "Question q2: The answer options for 0.5 are ambiguous: both \"Five tenths\" and \"Half a unit\" are correct. Only one correct answer should be provided.\nQuestion q10: The correct representation for three "
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 9806,
+    "openai/gpt-oss-20b": 4572
+   },
+   "max_out": 2287,
+   "error": ""
+  },
+  {
+   "run": "T4-r4",
+   "topic": "Binary search",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 15,
+   "diag_full_calls": 2,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [
+    "Question q10 reveals the answer to q2 (\"mid = low + (high - low) / 2\"); questions must be independent."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 7047,
+    "openai/gpt-oss-20b": 1545
+   },
+   "max_out": 2534,
+   "error": ""
+  },
+  {
+   "run": "T5-r4",
+   "topic": "Fundamental Rights in the Indian Constitution",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 6,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3396,
+    "openai/gpt-oss-20b": 1435
+   },
+   "max_out": 2286,
+   "error": ""
+  },
+  {
+   "run": "T6-r4",
+   "topic": "जल चक्र",
+   "grade": "Class 9",
+   "lang": "hi",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3990,
+    "openai/gpt-oss-20b": 1487
+   },
+   "max_out": 2892,
+   "error": ""
+  },
+  {
+   "run": "T1-r5",
+   "topic": "Asexual reproduction",
+   "grade": "Class 10",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3184,
+    "openai/gpt-oss-20b": 1301
+   },
+   "max_out": 2086,
+   "error": ""
+  },
+  {
+   "run": "T2-r5",
+   "topic": "Photosynthesis",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3410,
+    "openai/gpt-oss-20b": 1497
+   },
+   "max_out": 2313,
+   "error": ""
+  },
+  {
+   "run": "T3-r5",
+   "topic": "Fractions and decimals",
+   "grade": "Class 7",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 27,
+   "diag_full_calls": 4,
+   "repairs": 0,
+   "review_calls": 2,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 1,
+   "rejections": [
+    "The diagnostic must have exactly 10 questions (2 per band); it has 13.\nBand \"moderate\" must have exactly 2 questions; it has 4.\nBand \"hard\" must have exactly 2 questions; it has 3.\nQuestion ids must b",
+    "Question q10: The correct difference between the exact product and the product of the rounded numbers is about 0.097, not 0.018 or 0.002. The provided options are incorrect. Replace the options with t",
+    "Question q4: The correct answer for \"5.63 - 2.8\" is 2.83, but the quiz marks option 2 (2.93) as correct. The correct_index should be 0."
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 11140,
+    "openai/gpt-oss-20b": 3390
+   },
+   "max_out": 2770,
+   "error": ""
+  },
+  {
+   "run": "T4-r5",
+   "topic": "Binary search",
+   "grade": "Year 1",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 9,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 1,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 0,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 3652,
+    "openai/gpt-oss-20b": 1627
+   },
+   "max_out": 2547,
+   "error": ""
+  },
+  {
+   "run": "T5-r5",
+   "topic": "Fundamental Rights in the Indian Constitution",
+   "grade": "Class 9",
+   "lang": "en",
+   "stage": "awaiting_diagnostic",
+   "secs": 18,
+   "diag_full_calls": 3,
+   "repairs": 0,
+   "review_calls": 2,
+   "first_pass": false,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 1,
+   "rejections": [
+    "Question q2: The question asks how many distinct Fundamental Rights were listed in the original Constitution. The correct answer is not “Six”; the original Constitution contained five Fundamental Righ"
+   ],
+   "tokens": {
+    "openai/gpt-oss-120b": 7064,
+    "openai/gpt-oss-20b": 3097
+   },
+   "max_out": 2432,
+   "error": ""
+  },
+  {
+   "run": "T6-r5",
+   "topic": "जल चक्र",
+   "grade": "Class 7",
+   "lang": "hi",
+   "stage": "failed",
+   "secs": 3,
+   "diag_full_calls": 1,
+   "repairs": 0,
+   "review_calls": 0,
+   "first_pass": true,
+   "cut": [],
+   "json_validate_failed": 0,
+   "r429": 1,
+   "rejections": [],
+   "tokens": {
+    "openai/gpt-oss-120b": 0
+   },
+   "max_out": 0,
+   "error": "Every AI model for the step 'diagnostic.generate' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for diagnostic.generate failed: groq/openai/gpt"
+  }
+ ],
+ "positions": {
+  "0": 177,
+  "1": 128,
+  "2": 68,
+  "3": 7
+ },
+ "n": 380,
+ "longest": 151
+}

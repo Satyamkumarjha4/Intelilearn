@@ -1,0 +1,143 @@
+{
+ "request": "GET /api/console/payments",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "45fc38f5-a042-470d-ab9b-9463f80f63b3",
+    "learner": {
+     "id": "191ffc44-edab-406f-8114-32917cda4599",
+     "name": "Hari Hindi",
+     "email": "audit-hindi@example.test"
+    },
+    "gateway": "fake",
+    "plan": "One-time credits",
+    "amount_paise": 10000,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "pending",
+    "provider_ref": "fake_45fc38f5-a042-470d-ab9b-9463f80f63b3",
+    "payment_ref": "",
+    "created_at": "2026-11-28T15:40:49.623677Z",
+    "paid_at": null,
+    "shortfall_credits": 0,
+    "refunds": []
+   },
+   {
+    "id": "2d19ebdc-f18a-4626-9597-57e3e2a2b1dd",
+    "learner": {
+     "id": "191ffc44-edab-406f-8114-32917cda4599",
+     "name": "Hari Hindi",
+     "email": "audit-hindi@example.test"
+    },
+    "gateway": "fake",
+    "plan": "One-time credits",
+    "amount_paise": 10000,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "pending",
+    "provider_ref": "fake_2d19ebdc-f18a-4626-9597-57e3e2a2b1dd",
+    "payment_ref": "",
+    "created_at": "2026-11-28T15:40:35.651867Z",
+    "paid_at": null,
+    "shortfall_credits": 0,
+    "refunds": []
+   },
+   {
+    "id": "cc727c2e-182e-44e4-91c5-bc4f0f87e893",
+    "learner": {
+     "id": "191ffc44-edab-406f-8114-32917cda4599",
+     "name": "Hari Hindi",
+     "email": "audit-hindi@example.test"
+    },
+    "gateway": "fake",
+    "plan": "One-time credits",
+    "amount_paise": 10000,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "pending",
+    "provider_ref": "fake_cc727c2e-182e-44e4-91c5-bc4f0f87e893",
+    "payment_ref": "",
+    "created_at": "2026-11-28T15:40:35.380856Z",
+    "paid_at": null,
+    "shortfall_credits": 0,
+    "refunds": []
+   },
+   {
+    "id": "f43e950e-4b53-4811-9a86-d0cc754f9422",
+    "learner": {
+     "id": "454b73a9-e6e5-45b3-b93e-3bc65b5d4cc7",
+     "name": "Pia Plus",
+     "email": "audit-pro-plus@example.test"
+    },
+    "gateway": "fake",
+    "plan": "Pro Plus",
+    "amount_paise": 83700,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "fulfilled",
+    "provider_ref": "fake_f43e950e-4b53-4811-9a86-d0cc754f9422",
+    "payment_ref": "pay_f43e950e",
+    "created_at": "2026-11-28T15:27:25.576838Z",
+    "paid_at": "2026-11-28T15:27:25.596665Z",
+    "shortfall_credits": 0,
+    "refunds": []
+   },
+   {
+    "id": "40eb4699-dd03-44d2-a4bb-792228826483",
+    "learner": {
+     "id": "ac816789-c81c-4b43-bd85-e03572eb4aa5",
+     "name": "Mona Monthly",
+     "email": "audit-monthly@example.test"
+    },
+    "gateway": "fake",
+    "plan": "Monthly Pro",
+    "amount_paise": 59700,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "fulfilled",
+    "provider_ref": "fake_40eb4699-dd03-44d2-a4bb-792228826483",
+    "payment_ref": "pay_40eb4699",
+    "created_at": "2026-11-28T15:27:25.340942Z",
+    "paid_at": "2026-11-28T15:27:25.358684Z",
+    "shortfall_credits": 0,
+    "refunds": []
+   },
+   {
+    "id": "ea6d79c2-1cfa-4a27-a763-e0d3da01638e",
+    "learner": {
+     "id": "c70a7541-3d03-4c2b-973c-95b4a1125813",
+     "name": "Wren Weekly",
+     "email": "audit-weekly@example.test"
+    },
+    "gateway": "fake",
+    "plan": "Weekly Pro",
+    "amount_paise": 14700,
+    "refunded_paise": 0,
+    "currency": "INR",
+    "status": "fulfilled",
+    "provider_ref": "fake_ea6d79c2-1cfa-4a27-a763-e0d3da01638e",
+    "payment_ref": "pay_ea6d79c2",
+    "created_at": "2026-11-28T15:27:25.094535Z",
+    "paid_at": "2026-11-28T15:27:25.115063Z",
+    "shortfall_credits": 0,
+    "refunds": []
+   }
+  ],
+  "summary": {
+   "shortfalls": 0,
+   "refunds_waiting": 0,
+   "orders_waiting": 3
+  }
+ }
+}

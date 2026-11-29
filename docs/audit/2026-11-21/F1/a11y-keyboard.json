@@ -1,0 +1,453 @@
+{
+ "landing": [
+  {
+   "el": "a",
+   "name": "Socra home",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "How it works",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Features",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Pricing",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "FAQ",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Change theme",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Sign in",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Start free",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Start with 30 free credits",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "See how it works",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Hypotenuse",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Adjacent",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Opposite",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Start free",
+   "ring": true,
+   "visible": true
+  }
+ ],
+ "auth-signin": [
+  {
+   "el": "a",
+   "name": "Socra home",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button[tab]",
+   "name": "Sign in",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button[tab]",
+   "name": "Create account",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Continue with Google (test)",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "email",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "password",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Show password",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Forgot password?",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Sign in",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "New here? Create an account",
+   "ring": true,
+   "visible": true
+  }
+ ],
+ "auth-errors": [
+  {
+   "name": "email",
+   "invalid": "true",
+   "describedby": "email-error",
+   "described": [
+    "Enter your email address."
+   ],
+   "focused": true
+  },
+  {
+   "name": "password",
+   "invalid": "true",
+   "describedby": "password-error",
+   "described": [
+    "Enter your password."
+   ],
+   "focused": false
+  },
+  {
+   "alerts": [
+    "live=polite: "
+   ]
+  }
+ ],
+ "landing-animations-no-preference": [],
+ "landing-animations-reduce": [],
+ "lessons-new": [
+  {
+   "el": "button",
+   "name": "Binary search",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Photosynthesis",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Quadratic equations",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "The French Revolution",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Newton's laws",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Python loops",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "intent",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "entry",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "summary",
+   "name": "Add a note for us (optional)",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "body"
+  },
+  {
+   "el": "a",
+   "name": "Socra home",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Quizzes",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "You have 284 credits. Open your credits",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Change theme",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Account menu",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "Binary search, photosynthesis, quadratic",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Binary search",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Photosynthesis",
+   "ring": true,
+   "visible": true
+  }
+ ],
+ "lessons": [
+  {
+   "el": "a",
+   "name": "Socra home",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Quizzes",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "You have 284 credits. Open your credits",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Change theme",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Account menu",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "New lesson",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "All",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Needs you",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Building",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Ready",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Couldn't finish",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "Search lessons",
+   "ring": true,
+   "visible": true
+  }
+ ],
+ "buy": [
+  {
+   "el": "a",
+   "name": "Socra home",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "Quizzes",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "a",
+   "name": "You have 284 credits. Open your credits",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Change theme",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Account menu",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "50",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "100",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "200",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "500",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "input",
+   "name": "",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Buy for ₹200",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "One week more",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Buy for ₹147",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Buy for ₹597",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "button",
+   "name": "Buy for ₹837",
+   "ring": true,
+   "visible": true
+  },
+  {
+   "el": "body"
+  }
+ ]
+}

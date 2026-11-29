@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/payments/orders/00000000-0000-0000-0000-000000000000",
+ "persona": "history",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That payment was not found.",
+  "code": "not_found"
+ }
+}

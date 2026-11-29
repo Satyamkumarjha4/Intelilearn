@@ -1,0 +1,82 @@
+{
+ "request": "GET /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "0e0b75ae-6807-46c1-bec4-dc8203847f94",
+  "topic": "Perfect path topic",
+  "stage": "ready",
+  "route": "mastery",
+  "title": "",
+  "level": "",
+  "entry": "diagnostic",
+  "intent": "lesson",
+  "sheets_only": true,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:47:44.950313Z",
+  "updated_at": "2026-11-28T15:47:48.641108Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 2,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "",
+  "self_rating": null,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": null,
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": {
+    "correct": 10,
+    "total": 10,
+    "dont_know": 0,
+    "by_band": {
+     "hard": [
+      2,
+      2
+     ],
+     "basic": [
+      2,
+      2
+     ],
+     "moderate": [
+      2,
+      2
+     ],
+     "easy_moderate": [
+      2,
+      2
+     ],
+     "moderate_hard": [
+      2,
+      2
+     ]
+    },
+    "route": "mastery"
+   },
+   "prerequisite": null
+  },
+  "materials": [
+   "cheat_sheet",
+   "revision_sheet"
+  ]
+ }
+}

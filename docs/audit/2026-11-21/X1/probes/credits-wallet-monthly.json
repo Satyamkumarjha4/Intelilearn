@@ -1,0 +1,37 @@
+{
+ "request": "GET /api/credits/wallet",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "balance": 515,
+  "reserved": 0,
+  "buckets": [
+   {
+    "source": "subscription",
+    "remaining": 484,
+    "expires_at": "2026-12-26T15:27:25.361946Z"
+   },
+   {
+    "source": "daily",
+    "remaining": 1,
+    "expires_at": "2027-02-26T15:42:53.754760Z"
+   },
+   {
+    "source": "signup",
+    "remaining": 30,
+    "expires_at": null
+   }
+  ],
+  "next_expiry": {
+   "at": "2026-12-26T15:27:25.361946Z",
+   "credits": 484
+  },
+  "exempt": false
+ }
+}

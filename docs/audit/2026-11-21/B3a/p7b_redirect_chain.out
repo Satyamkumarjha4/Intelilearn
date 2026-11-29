@@ -1,0 +1,3 @@
+next='/.//evil.com': callback -> /auth?next=%2F%2Fevil.com   then Next -> 307 /lessons
+next='/%2e%2e//evil.com': callback -> /auth?next=%2F%252e%252e%2F%2Fevil.com   then Next -> 307 http://evil.com/
+next='/a/%2e%2e//evil.com': callback -> /auth?next=%2Fa%2F%252e%252e%2F%2Fevil.com   then Next -> 307 http://evil.com/

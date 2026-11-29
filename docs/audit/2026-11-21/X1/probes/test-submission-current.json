@@ -1,0 +1,325 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/submission",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "566a1261-6731-4deb-8f93-fe0c57e0f045",
+  "attempt_no": 2,
+  "status": "graded",
+  "error": "",
+  "questions": [
+   {
+    "id": "t1",
+    "type": "mcq",
+    "question": "Case w9c2 w705 wcf7 wf91: a easy mcq question number 1 in set 10 about Binary search?",
+    "marks": 1,
+    "options": [
+     "Wrong 1A",
+     "Wrong 1B",
+     "Right 1",
+     "Wrong 1C"
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "mcq",
+    "question": "Case w84b wf91 w3c4 w1db: a easy mcq question number 2 in set 10 about Binary search?",
+    "marks": 1,
+    "options": [
+     "Wrong 2A",
+     "Wrong 2B",
+     "Right 2",
+     "Wrong 2C"
+    ]
+   },
+   {
+    "id": "t3",
+    "type": "mcq",
+    "question": "Case w4b5 w788 w129 w047: a basic mcq question number 3 in set 10 about Binary search?",
+    "marks": 1,
+    "options": [
+     "Wrong 3A",
+     "Wrong 3B",
+     "Right 3",
+     "Wrong 3C"
+    ]
+   },
+   {
+    "id": "t4",
+    "type": "msq",
+    "question": "Case w167 w33d wa55 w4af: a basic msq question number 4 in set 10 about Binary search?",
+    "marks": 2,
+    "options": [
+     "Right 4A",
+     "Wrong 4B",
+     "Right 4C",
+     "Wrong 4D"
+    ]
+   },
+   {
+    "id": "t5",
+    "type": "mcq",
+    "question": "Case wf89 wcb4 w2b5 w766: a standard mcq question number 5 in set 10 about Binary search?",
+    "marks": 1,
+    "options": [
+     "Wrong 5A",
+     "Wrong 5B",
+     "Right 5",
+     "Wrong 5C"
+    ]
+   },
+   {
+    "id": "t6",
+    "type": "numerical",
+    "question": "Case w385 w183 w158 wc53: a standard numerical question number 1 in set 10 about Binary search?",
+    "marks": 2,
+    "unit": "",
+    "decimal_precision": 0
+   },
+   {
+    "id": "t7",
+    "type": "msq",
+    "question": "Case wda3 w0e7 w6a7 wcc9: a difficult msq question number 2 in set 10 about Binary search?",
+    "marks": 3,
+    "options": [
+     "Right 2A",
+     "Wrong 2B",
+     "Right 2C",
+     "Wrong 2D"
+    ]
+   },
+   {
+    "id": "t8",
+    "type": "numerical",
+    "question": "Case wd7b w155 w73a wb27: a difficult numerical question number 3 in set 10 about Binary search?",
+    "marks": 3,
+    "unit": "",
+    "decimal_precision": 0
+   },
+   {
+    "id": "t9",
+    "type": "msq",
+    "question": "Case wfe3 w9c3 w4ce wda9: a expert msq question number 4 in set 10 about Binary search?",
+    "marks": 3,
+    "options": [
+     "Right 4A",
+     "Wrong 4B",
+     "Right 4C",
+     "Wrong 4D"
+    ]
+   },
+   {
+    "id": "t10",
+    "type": "numerical",
+    "question": "Case w3b5 wafa wc43 wf03: a expert numerical question number 5 in set 10 about Binary search?",
+    "marks": 3,
+    "unit": "",
+    "decimal_precision": 0
+   }
+  ],
+  "answers": {},
+  "result": {
+   "complete": true,
+   "score": {
+    "awarded": 0,
+    "available": 20,
+    "percent": 0
+   },
+   "questions": [
+    {
+     "id": "t1",
+     "type": "mcq",
+     "concept": "What Binary search is",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t2",
+     "type": "mcq",
+     "concept": "Why Binary search matters",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t3",
+     "type": "mcq",
+     "concept": "The vocabulary of Binary search",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t4",
+     "type": "msq",
+     "concept": "The main idea of Binary search",
+     "marks": 2,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t5",
+     "type": "mcq",
+     "concept": "A worked example of Binary search",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t6",
+     "type": "numerical",
+     "concept": "What Binary search is",
+     "marks": 2,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "unit": "",
+      "answer": 1.0,
+      "tolerance": 0.01
+     }
+    },
+    {
+     "id": "t7",
+     "type": "msq",
+     "concept": "Why Binary search matters",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t8",
+     "type": "numerical",
+     "concept": "The vocabulary of Binary search",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "unit": "",
+      "answer": 3.0,
+      "tolerance": 0.01
+     }
+    },
+    {
+     "id": "t9",
+     "type": "msq",
+     "concept": "The main idea of Binary search",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t10",
+     "type": "numerical",
+     "concept": "A worked example of Binary search",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "No answer given.",
+     "solution": {
+      "unit": "",
+      "answer": 5.0,
+      "tolerance": 0.01
+     }
+    }
+   ],
+   "topics_to_revisit": [
+    "Why Binary search matters",
+    "The vocabulary of Binary search",
+    "The main idea of Binary search",
+    "A worked example of Binary search",
+    "What Binary search is"
+   ]
+  },
+  "revisit_links": [
+   {
+    "concept": "Why Binary search matters",
+    "page": "introduction",
+    "heading": "Why Binary search matters"
+   },
+   {
+    "concept": "The vocabulary of Binary search",
+    "page": "introduction",
+    "heading": "The vocabulary of Binary search"
+   },
+   {
+    "concept": "The main idea of Binary search",
+    "page": "core",
+    "heading": "The main idea of Binary search"
+   },
+   {
+    "concept": "A worked example of Binary search",
+    "page": "core",
+    "heading": "A worked example of Binary search"
+   },
+   {
+    "concept": "What Binary search is",
+    "page": "introduction",
+    "heading": "What Binary search is"
+   }
+  ],
+  "awarded": 0,
+  "available": 20,
+  "band": "fail",
+  "duration_s": 0,
+  "followup": null,
+  "started_at": "2026-11-28T15:29:31.036263Z",
+  "submitted_at": "2026-11-28T15:29:31.841357Z",
+  "graded_at": "2026-11-28T15:29:31.841357Z"
+ }
+}

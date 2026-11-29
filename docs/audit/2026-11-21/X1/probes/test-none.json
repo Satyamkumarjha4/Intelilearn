@@ -1,0 +1,19 @@
+{
+ "request": "GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "questions": [],
+  "total_marks": 0,
+  "attempt": null,
+  "answers": {},
+  "next_attempt_no": 1,
+  "submission": null
+ }
+}

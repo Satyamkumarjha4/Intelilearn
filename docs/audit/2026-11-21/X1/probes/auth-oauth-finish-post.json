@@ -1,0 +1,1 @@
+{"request": "POST /api/auth/oauth/finish", "status": 201, "response": {"user": {"id": "6b12be73-39f4-49e9-8c5f-a5edaa6659ba", "email": "fake-06de6d1ab835@example.com", "name": "Fake Person", "profile_complete": false, "is_staff": false}}}

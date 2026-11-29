@@ -1,0 +1,9 @@
+['id', 'kind', 'text', 'amount', 'balance_after', 'created_at', 'subject']
+{'kind': 'returned', 'type': None, 'amount': 0, 'balance_after': 0, 'action': None, 'label': None, 'title': None}
+{'kind': 'taken_back', 'type': None, 'amount': -2, 'balance_after': 0, 'action': None, 'label': None, 'title': None}
+{'kind': 'reserved', 'type': None, 'amount': -8, 'balance_after': 2, 'action': None, 'label': None, 'title': None}
+{'kind': 'bought', 'type': None, 'amount': 10, 'balance_after': 10, 'action': None, 'label': None, 'title': None}
+{'kind': 'returned', 'type': None, 'amount': 0, 'balance_after': 0, 'action': None, 'label': None, 'title': None}
+{'kind': 'taken_back', 'type': None, 'amount': -7, 'balance_after': 0, 'action': None, 'label': None, 'title': None}
+{'kind': 'reserved', 'type': None, 'amount': -3, 'balance_after': 7, 'action': None, 'label': None, 'title': None}
+{'kind': 'bought', 'type': None, 'amount': 10, 'balance_after': 10, 'action': None, 'label': None, 'title': None}

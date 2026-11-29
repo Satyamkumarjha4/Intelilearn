@@ -1,0 +1,221 @@
+{
+ "request": "GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/diagnostic/review",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "quiz_id": "88901d39-c60e-46af-99b6-3c80390c2d64",
+  "kind": "diagnostic",
+  "questions": [
+   {
+    "id": "q1",
+    "band": "basic",
+    "question": "(basic) Which statement about idea 1 of Wrong path topic is true?",
+    "options": [
+     "The true statement about idea 1",
+     "A false claim X about idea 1",
+     "A false claim Y about idea 1",
+     "A false claim Z about idea 1"
+    ],
+    "correct_index": 0,
+    "explanation": "Idea 1 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q2",
+    "band": "basic",
+    "question": "(basic) Which statement about idea 2 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 2",
+     "The true statement about idea 2",
+     "A false claim Y about idea 2",
+     "A false claim Z about idea 2"
+    ],
+    "correct_index": 1,
+    "explanation": "Idea 2 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q3",
+    "band": "easy_moderate",
+    "question": "(easy_moderate) Which statement about idea 3 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 3",
+     "A false claim Y about idea 3",
+     "The true statement about idea 3",
+     "A false claim Z about idea 3"
+    ],
+    "correct_index": 2,
+    "explanation": "Idea 3 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q4",
+    "band": "easy_moderate",
+    "question": "(easy_moderate) Which statement about idea 4 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 4",
+     "A false claim Y about idea 4",
+     "A false claim Z about idea 4",
+     "The true statement about idea 4"
+    ],
+    "correct_index": 3,
+    "explanation": "Idea 4 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q5",
+    "band": "moderate",
+    "question": "(moderate) Which statement about idea 5 of Wrong path topic is true?",
+    "options": [
+     "The true statement about idea 5",
+     "A false claim X about idea 5",
+     "A false claim Y about idea 5",
+     "A false claim Z about idea 5"
+    ],
+    "correct_index": 0,
+    "explanation": "Idea 5 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q6",
+    "band": "moderate",
+    "question": "(moderate) Which statement about idea 6 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 6",
+     "The true statement about idea 6",
+     "A false claim Y about idea 6",
+     "A false claim Z about idea 6"
+    ],
+    "correct_index": 1,
+    "explanation": "Idea 6 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q7",
+    "band": "moderate_hard",
+    "question": "(moderate_hard) Which statement about idea 7 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 7",
+     "A false claim Y about idea 7",
+     "The true statement about idea 7",
+     "A false claim Z about idea 7"
+    ],
+    "correct_index": 2,
+    "explanation": "Idea 7 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q8",
+    "band": "moderate_hard",
+    "question": "(moderate_hard) Which statement about idea 8 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 8",
+     "A false claim Y about idea 8",
+     "A false claim Z about idea 8",
+     "The true statement about idea 8"
+    ],
+    "correct_index": 3,
+    "explanation": "Idea 8 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q9",
+    "band": "hard",
+    "question": "(hard) Which statement about idea 9 of Wrong path topic is true?",
+    "options": [
+     "The true statement about idea 9",
+     "A false claim X about idea 9",
+     "A false claim Y about idea 9",
+     "A false claim Z about idea 9"
+    ],
+    "correct_index": 0,
+    "explanation": "Idea 9 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   },
+   {
+    "id": "q10",
+    "band": "hard",
+    "question": "(hard) Which statement about idea 10 of Wrong path topic is true?",
+    "options": [
+     "A false claim X about idea 10",
+     "The true statement about idea 10",
+     "A false claim Y about idea 10",
+     "A false claim Z about idea 10"
+    ],
+    "correct_index": 1,
+    "explanation": "Idea 10 of Wrong path topic works that way.",
+    "answer": "dont_know",
+    "correct": false
+   }
+  ],
+  "result": {
+   "total": 10,
+   "by_band": {
+    "hard": [
+     0,
+     2
+    ],
+    "basic": [
+     0,
+     2
+    ],
+    "moderate": [
+     0,
+     2
+    ],
+    "easy_moderate": [
+     0,
+     2
+    ],
+    "moderate_hard": [
+     0,
+     2
+    ]
+   },
+   "correct": 0,
+   "dont_know": 10,
+   "by_concept": {
+    "Wrong path topic: idea 1": false,
+    "Wrong path topic: idea 2": false,
+    "Wrong path topic: idea 3": false,
+    "Wrong path topic: idea 4": false,
+    "Wrong path topic: idea 5": false,
+    "Wrong path topic: idea 6": false,
+    "Wrong path topic: idea 7": false,
+    "Wrong path topic: idea 8": false,
+    "Wrong path topic: idea 9": false,
+    "Wrong path topic: idea 10": false
+   },
+   "consistent": true,
+   "per_question": {
+    "q1": false,
+    "q2": false,
+    "q3": false,
+    "q4": false,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false,
+    "q9": false,
+    "q10": false
+   },
+   "highest_band_fully_correct": null
+  },
+  "submitted_at": "2026-11-28T15:47:22.984940Z"
+ }
+}

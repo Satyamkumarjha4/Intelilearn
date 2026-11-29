@@ -1,0 +1,14 @@
+login without X-CSRFToken: 403 permission_denied
+login: 200
+   Set-Cookie lc_access=<redacted>; expires=Wed, 25 Nov 2026 15:27:35 GMT; HttpOnly; Max-Age=1800; Path=/; SameSite=Lax
+   Set-Cookie lc_refresh=<redacted>; expires=Wed, 02 Dec 2026 14:57:35 GMT; HttpOnly; Max-Age=604800; Path=/api/auth; SameSite=Lax
+   Set-Cookie lc_session=<redacted>; expires=Wed, 02 Dec 2026 14:57:35 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=Lax
+   Set-Cookie lc_onboarded=<redacted>; expires=Wed, 02 Dec 2026 14:57:35 GMT; HttpOnly; Max-Age=604800; Path=/; SameSite=Lax
+PATCH /profile with cookie, no CSRF header: 403 CSRF Failed: CSRF token missing.
+PATCH /profile with cookie + CSRF header: 200
+PATCH /profile with Bearer, no CSRF: 200
+refresh #1: 200
+replay of the rotated (old) refresh token: 401 session_expired
+logout: 204
+GET /auth/me with the access token after logout: 200
+refresh with the logged-out refresh token: 401 session_expired

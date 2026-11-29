@@ -1,0 +1,6 @@
+next  XFF='not-an-ip'              register -> 500
+next  XFF='1.2.3.4, not-an-ip'     register -> 500
+next  XFF='xxxxxxxxxxxxxxxxxxxx'   register -> 500
+django XFF='not-an-ip'              register -> 500
+django XFF='1.2.3.4, not-an-ip'     register -> 500
+django XFF='xxxxxxxxxxxxxxxxxxxx'   register -> 500

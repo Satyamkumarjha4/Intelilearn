@@ -1,0 +1,31 @@
+{
+ "request": "PATCH /api/console/credits/prices/followup.advanced",
+ "persona": "staff",
+ "body_sent": {
+  "credits": 7
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "key": "followup.advanced",
+  "label": "Advanced lesson",
+  "credits": 7,
+  "available": true,
+  "updated_by": "",
+  "updated_at": "2026-11-28T15:25:01.944189Z",
+  "history": [
+   {
+    "credits": 7,
+    "label": "Advanced lesson",
+    "active": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z"
+   }
+  ]
+ }
+}

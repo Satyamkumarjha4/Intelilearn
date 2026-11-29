@@ -1,0 +1,21 @@
+{
+ "request": "POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempt_id": "d208d066-4e07-4d73-b22d-9850108d5a13",
+  "attempt_no": 2,
+  "status": "generating",
+  "run_id": "cc8caf56-995d-446c-83c9-3c445aacade2",
+  "questions": [],
+  "total_marks": 0,
+  "answers": {},
+  "started_at": "2026-11-28T15:43:16.721066Z"
+ }
+}

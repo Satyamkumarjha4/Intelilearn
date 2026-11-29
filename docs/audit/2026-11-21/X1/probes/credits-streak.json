@@ -1,0 +1,149 @@
+{
+ "request": "GET /api/credits/streak",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "current": 1,
+  "longest": 1,
+  "run_started_on": "2026-11-28",
+  "alive": true,
+  "zone": "Asia/Kolkata",
+  "today": {
+   "date": "2026-11-28",
+   "done": true
+  },
+  "days": [
+   {
+    "date": "2026-11-01",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-02",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-03",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-04",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-05",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-06",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-07",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-08",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-09",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-10",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-11",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-12",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-13",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-14",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-15",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-16",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-17",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-18",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-19",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-20",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-21",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-22",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-23",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-24",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-25",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-26",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-27",
+    "state": "missed"
+   },
+   {
+    "date": "2026-11-28",
+    "state": "active"
+   }
+  ],
+  "next_bonus": {
+   "streak_day": 7,
+   "credits": 10,
+   "days_to_go": 6
+  },
+  "repair": {
+   "available": false,
+   "day": null,
+   "reason": "nothing_to_repair",
+   "cost": 1,
+   "left_week": 1,
+   "left_month": 3
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "request": "GET /api/console/runs?status=failed,succeeded&graph=flow,quick_quiz",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": "dc0b41a8-2938-4c9f-8915-a79d414ffce1",
+    "lesson_id": "93d6c860-3174-490b-99ec-d1e3c875992f",
+    "quiz_id": null,
+    "topic": "Failing topic",
+    "learner_name": "Wren Weekly",
+    "graph": "flow",
+    "trigger": "start",
+    "status": "failed",
+    "stage": "failed",
+    "duration_s": 0.329984,
+    "calls": 1,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:39:24.017053Z"
+   },
+   {
+    "id": "03a4317c-f112-4c07-9672-334ea4dc7ade",
+    "lesson_id": "80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+    "quiz_id": null,
+    "topic": "Foundations of Fractions",
+    "learner_name": "Nia New",
+    "graph": "flow",
+    "trigger": "start",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 6.425959,
+    "calls": 15,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:37:49.948689Z"
+   },
+   {
+    "id": "8fd2b86d-3f9b-4b9d-a206-a56eae803de9",
+    "lesson_id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+    "quiz_id": null,
+    "topic": "Fractions",
+    "learner_name": "Nia New",
+    "graph": "flow",
+    "trigger": "resume_diagnostic",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 6.265526,
+    "calls": 15,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:35:55.528440Z"
+   },
+   {
+    "id": "4ceac877-0e29-495d-b648-854c466a51df",
+    "lesson_id": null,
+    "quiz_id": "7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+    "topic": "Binary search",
+    "learner_name": "Hana History",
+    "graph": "quick_quiz",
+    "trigger": "start",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 0.292413,
+    "calls": 1,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:29:32.961304Z"
+   },
+   {
+    "id": "9f1d241f-b469-4fc8-82c0-94cf50ef6cee",
+    "lesson_id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+    "quiz_id": null,
+    "topic": "Binary search",
+    "learner_name": "Hana History",
+    "graph": "flow",
+    "trigger": "start",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 7.20057,
+    "calls": 14,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:27:26.110964Z"
+   }
+  ]
+ }
+}

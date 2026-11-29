@@ -1,0 +1,21 @@
+{
+ "request": "GET /api/console/auth-settings",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "captcha_enabled": false,
+  "configured": false,
+  "missing": [
+   "TURNSTILE_SITE_KEY",
+   "TURNSTILE_SECRET_KEY"
+  ],
+  "provider": ""
+ }
+}

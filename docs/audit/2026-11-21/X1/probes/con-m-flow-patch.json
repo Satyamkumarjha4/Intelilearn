@@ -1,0 +1,48 @@
+{
+ "request": "PATCH /api/console/flow-settings",
+ "persona": "staff",
+ "body_sent": {
+  "quiz_max_source_lessons": 10
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PATCH, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "routing_thresholds": {
+   "questions_total": 10,
+   "foundations_max": 2,
+   "mastery_min": 10
+  },
+  "diagnostic_questions_per_band": 2,
+  "prerequisite_question_count": 5,
+  "prereq_trigger_max_correct": 2,
+  "mastery_requires_all_correct": true,
+  "max_interactives_per_page": 3,
+  "band_fail_below": 30,
+  "band_excellent_above": 90,
+  "question_batch_size": 5,
+  "batch_max_long": 1,
+  "batch_max_short": 2,
+  "quiz_max_source_lessons": 10,
+  "quiz_source_token_budget": 1500,
+  "calibration_questions": 5,
+  "alignment_min_score": 3,
+  "alignment_max_rounds": 2,
+  "render_check_max_rounds": 2,
+  "max_auto_runtime_repairs": 2,
+  "media_sources": [
+   "wikimedia",
+   "openverse"
+  ],
+  "allowed_media_licenses": [
+   "cc0",
+   "pdm",
+   "cc-by",
+   "cc-by-sa"
+  ]
+ }
+}

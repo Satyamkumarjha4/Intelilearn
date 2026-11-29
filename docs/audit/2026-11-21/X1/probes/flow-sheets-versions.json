@@ -1,0 +1,12 @@
+{
+ "request": "GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/versions",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": []
+}

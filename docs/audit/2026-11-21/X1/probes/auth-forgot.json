@@ -1,0 +1,1 @@
+{"request": "POST /api/auth/password/forgot", "status": 202, "response": {"status": "sent"}}

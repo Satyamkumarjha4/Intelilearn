@@ -1,0 +1,12 @@
+backend ops 135 FE ops 128
+BACKEND, NO FE CALL:
+   GET /api/auth/oauth/{provider}/callback
+   GET /api/health
+   GET /api/lessons/{lesson_id}/test/submission
+   GET /api/lessons/{lesson_id}/test/submissions/{submission_id}
+   GET /api/payments/orders
+   GET /api/runs/{run_id}
+   PATCH /api/profile
+   POST /api/payments/webhooks/{gateway}
+FE, NOT IN SPEC:
+   ('GET', '/api/session')

@@ -1,0 +1,16 @@
+{
+ "request": "GET /api/auth/me",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 401,
+ "headers": {
+  "content-type": "application/json",
+  "www-authenticate": "Bearer realm=\"api\"",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Authentication credentials were not provided.",
+  "code": "not_authenticated"
+ }
+}

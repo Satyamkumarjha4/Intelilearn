@@ -1,0 +1,21 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempt_id": "5f07fd45-d0cf-472c-ab53-0f07c673fdf7",
+  "attempt_no": 3,
+  "status": "generating",
+  "run_id": "cbef242d-fdac-4d4a-a382-93a321aa8ee8",
+  "questions": [],
+  "total_marks": 0,
+  "answers": {},
+  "started_at": "2026-11-28T15:46:42.740936Z"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "request": "POST /api/auth/login",
+ "status": 429,
+ "headers": {
+  "retry-after": "59"
+ },
+ "response": {
+  "detail": "Request was throttled. Expected available in 59 seconds.",
+  "code": "throttled"
+ }
+}

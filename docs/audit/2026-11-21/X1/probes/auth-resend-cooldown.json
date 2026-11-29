@@ -1,0 +1,9 @@
+{
+ "request": "POST /api/auth/verify/resend",
+ "status": 429,
+ "set_cookie": [],
+ "response": {
+  "detail": "Request was throttled. Expected available in 60 seconds.",
+  "code": "throttled"
+ }
+}

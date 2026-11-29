@@ -1,0 +1,16 @@
+history /onboarding -> /lessons [200] els=14 vis=14 dead=1 overflow360=5 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+history /lessons -> /lessons [200] els=14 vis=14 dead=1 overflow360=5 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+history /lessons/new -> /lessons/new [200] els=19 vis=19 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /lessons/86c7be69-5d5d-45bd-89df-470e479b5756 -> /lessons/86c7be69-5d5d-45bd-89df-470e479b5756 [200] els=17 vis=17 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=test -> /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=test [200] els=35 vis=35 dead=1 overflow360=5 ev={"console":3,"pageerrors":0,"failed":0,"http":0}
+history /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=sheets -> /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=sheets [200] els=14 vis=14 dead=2 overflow360=5 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+history /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=answers -> /lessons/86c7be69-5d5d-45bd-89df-470e479b5756?tab=answers [200] els=17 vis=17 dead=0 overflow360=7 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /quizzes -> /quizzes [200] els=8 vis=8 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /quizzes/new -> /quizzes/new [200] els=10 vis=10 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /quizzes/07c7d557-27a1-4a88-b6dc-0e1ad2f49151 -> /quizzes/07c7d557-27a1-4a88-b6dc-0e1ad2f49151 [200] els=11 vis=11 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /wallet -> /wallet [200] els=8 vis=8 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /wallet/history -> /wallet/history [200] els=6 vis=6 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /streak -> /streak [200] els=5 vis=5 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+history /buy -> /buy [200] els=16 vis=16 dead=1 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /buy/return -> /buy/return [200] els=6 vis=6 dead=0 overflow360=5 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+history /profile -> /profile [200] els=36 vis=36 dead=7 overflow360=5 ev={"console":2,"pageerrors":0,"failed":1,"http":0}

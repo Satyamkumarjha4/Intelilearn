@@ -1,0 +1,5 @@
+create quiz: 202
+A. same answer x8: {200: 1, 409: 7} ['locked']
+B. submit x8: {409: 7, 200: 1} ['attempt_sealed']
+C. retake x8: {202: 8} attempt ids: 1 run ids: 1
+balance before the retakes: 283 after: 282 (the price of ONE retake is the quiz.retake price)

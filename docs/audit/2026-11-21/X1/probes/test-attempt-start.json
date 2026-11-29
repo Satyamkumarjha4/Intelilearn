@@ -1,0 +1,130 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 201,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempt_id": "c004f4a1-0fab-4bb2-bd79-851557947e45",
+  "attempt_no": 1,
+  "status": "in_progress",
+  "run_id": null,
+  "questions": [
+   {
+    "id": "t1",
+    "type": "mcq",
+    "question": "Case weef w3eb wfc4 w450: a easy mcq question number 1 in set 0 about Fractions?",
+    "marks": 1,
+    "options": [
+     "Wrong 1A",
+     "Wrong 1B",
+     "Right 1",
+     "Wrong 1C"
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "mcq",
+    "question": "Case wc80 w5cb w64b wdce: a easy mcq question number 2 in set 0 about Fractions?",
+    "marks": 1,
+    "options": [
+     "Wrong 2A",
+     "Wrong 2B",
+     "Right 2",
+     "Wrong 2C"
+    ]
+   },
+   {
+    "id": "t3",
+    "type": "mcq",
+    "question": "Case w10e w550 wf33 w52e: a basic mcq question number 3 in set 0 about Fractions?",
+    "marks": 1,
+    "options": [
+     "Wrong 3A",
+     "Wrong 3B",
+     "Right 3",
+     "Wrong 3C"
+    ]
+   },
+   {
+    "id": "t4",
+    "type": "msq",
+    "question": "Case wdea wa18 wcf9 w6fa: a basic msq question number 4 in set 0 about Fractions?",
+    "marks": 2,
+    "options": [
+     "Right 4A",
+     "Wrong 4B",
+     "Right 4C",
+     "Wrong 4D"
+    ]
+   },
+   {
+    "id": "t5",
+    "type": "mcq",
+    "question": "Case w8a0 w80a w951 w776: a standard mcq question number 5 in set 0 about Fractions?",
+    "marks": 1,
+    "options": [
+     "Wrong 5A",
+     "Wrong 5B",
+     "Right 5",
+     "Wrong 5C"
+    ]
+   },
+   {
+    "id": "t6",
+    "type": "numerical",
+    "question": "Case wcbc w173 w85c w052: a standard numerical question number 1 in set 0 about Fractions?",
+    "marks": 2,
+    "unit": "",
+    "decimal_precision": 0
+   },
+   {
+    "id": "t7",
+    "type": "msq",
+    "question": "Case w3ad wabe w939 wf09: a difficult msq question number 2 in set 0 about Fractions?",
+    "marks": 3,
+    "options": [
+     "Right 2A",
+     "Wrong 2B",
+     "Right 2C",
+     "Wrong 2D"
+    ]
+   },
+   {
+    "id": "t8",
+    "type": "numerical",
+    "question": "Case w060 w35c w829 w3ea: a difficult numerical question number 3 in set 0 about Fractions?",
+    "marks": 3,
+    "unit": "",
+    "decimal_precision": 0
+   },
+   {
+    "id": "t9",
+    "type": "msq",
+    "question": "Case w908 w0e4 we72 web0: a expert msq question number 4 in set 0 about Fractions?",
+    "marks": 3,
+    "options": [
+     "Right 4A",
+     "Wrong 4B",
+     "Right 4C",
+     "Wrong 4D"
+    ]
+   },
+   {
+    "id": "t10",
+    "type": "numerical",
+    "question": "Case wcd6 w3f8 wf61 w916: a expert numerical question number 5 in set 0 about Fractions?",
+    "marks": 3,
+    "unit": "",
+    "decimal_precision": 0
+   }
+  ],
+  "total_marks": 20,
+  "answers": {},
+  "started_at": "2026-11-28T15:36:43.303135Z"
+ }
+}

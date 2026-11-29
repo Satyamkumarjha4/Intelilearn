@@ -1,0 +1,202 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/submit",
+ "persona": "new-learner",
+ "body_sent": {
+  "answers": {
+   "t3": 2,
+   "t4": [
+    0,
+    2
+   ],
+   "t5": 0,
+   "t6": "1,5",
+   "t7": [
+    0,
+    2
+   ],
+   "t8": "\u22123",
+   "t9": [
+    0
+   ],
+   "t10": "7"
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "submission_id": "c004f4a1-0fab-4bb2-bd79-851557947e45",
+  "attempt_id": "c004f4a1-0fab-4bb2-bd79-851557947e45",
+  "attempt_no": 1,
+  "run_id": null,
+  "status": "graded",
+  "awarded": 11,
+  "available": 20,
+  "band": "normal",
+  "followup": null,
+  "result": {
+   "complete": true,
+   "score": {
+    "awarded": 11,
+    "available": 20,
+    "percent": 55
+   },
+   "questions": [
+    {
+     "id": "t1",
+     "type": "mcq",
+     "concept": "What Fractions is",
+     "marks": 1,
+     "awarded": 1,
+     "correct": true,
+     "graded_by": "auto",
+     "feedback": "Correct.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t2",
+     "type": "mcq",
+     "concept": "Why Fractions matters",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "The correct answer is \"Right 2\".",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t3",
+     "type": "mcq",
+     "concept": "The vocabulary of Fractions",
+     "marks": 1,
+     "awarded": 1,
+     "correct": true,
+     "graded_by": "auto",
+     "feedback": "Correct.",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t4",
+     "type": "msq",
+     "concept": "The main idea of Fractions",
+     "marks": 2,
+     "awarded": 2,
+     "correct": true,
+     "graded_by": "auto",
+     "feedback": "Correct.",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t5",
+     "type": "mcq",
+     "concept": "A worked example of Fractions",
+     "marks": 1,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "The correct answer is \"Right 5\".",
+     "solution": {
+      "correct_index": 2
+     }
+    },
+    {
+     "id": "t6",
+     "type": "numerical",
+     "concept": "What Fractions is",
+     "marks": 2,
+     "awarded": 2,
+     "correct": true,
+     "graded_by": "auto",
+     "feedback": "Correct.",
+     "solution": {
+      "unit": "",
+      "answer": 1.0,
+      "tolerance": 0.01
+     }
+    },
+    {
+     "id": "t7",
+     "type": "msq",
+     "concept": "Why Fractions matters",
+     "marks": 3,
+     "awarded": 3,
+     "correct": true,
+     "graded_by": "auto",
+     "feedback": "Correct.",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t8",
+     "type": "numerical",
+     "concept": "The vocabulary of Fractions",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "The expected answer is 3 (accepted within \u00b10.01).",
+     "solution": {
+      "unit": "",
+      "answer": 3.0,
+      "tolerance": 0.01
+     }
+    },
+    {
+     "id": "t9",
+     "type": "msq",
+     "concept": "The main idea of Fractions",
+     "marks": 3,
+     "awarded": 2,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "The correct answers are \"Right 4A\" and \"Right 4C\".",
+     "solution": {
+      "correct_indices": [
+       0,
+       2
+      ]
+     }
+    },
+    {
+     "id": "t10",
+     "type": "numerical",
+     "concept": "A worked example of Fractions",
+     "marks": 3,
+     "awarded": 0,
+     "correct": false,
+     "graded_by": "auto",
+     "feedback": "The expected answer is 5 (accepted within \u00b10.01).",
+     "solution": {
+      "unit": "",
+      "answer": 5.0,
+      "tolerance": 0.01
+     }
+    }
+   ],
+   "topics_to_revisit": [
+    "The vocabulary of Fractions",
+    "A worked example of Fractions",
+    "Why Fractions matters",
+    "The main idea of Fractions"
+   ]
+  }
+ }
+}

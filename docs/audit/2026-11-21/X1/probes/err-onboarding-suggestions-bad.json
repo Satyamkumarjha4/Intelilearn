@@ -1,0 +1,25 @@
+{
+ "request": "POST /api/onboarding/topic-suggestions",
+ "persona": "hindi",
+ "body_sent": {
+  "education_level": "nope"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "education_level": [
+    "Please choose one of the options."
+   ],
+   "goal": [
+    "This field is required."
+   ]
+  }
+ }
+}

@@ -1,0 +1,804 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.1.1, pluggy-1.6.0
+django: version: 5.2.17, settings: config.settings (from ini)
+rootdir: /app
+configfile: pyproject.toml
+plugins: django-4.14.0, xdist-3.8.0, anyio-4.15.1, langsmith-0.14.1
+collected 14 items
+
+. Got an error creating the test database: database "test_Intellilearn" already exists
+FFFInternal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+FInternal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+FInternal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+FInternal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+FFBad Request: /api/auth/register
+FInternal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 233, in allow_request
+    return super().allow_request(request, view)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 123, in allow_request
+    self.history = self.cache.get(self.key, [])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 21, in _boom
+    raise ConnectionError("redis down")
+ConnectionError: redis down
+FFUnauthorized: /api/auth/refresh
+SECOND 401 {'lc_access': ('', 0), 'lc_session': ('', 0), 'lc_onboarded': ('', 0), 'lc_refresh': ('', 0)}
+FInternal Server Error: /api/auth/register
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/views.py", line 166, in post
+    started = SignupVerification().start(signup, ip=ip)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/verification/signup.py", line 87, in start
+    with transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/transaction.py", line 307, in __exit__
+    connection.set_autocommit(True)
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 491, in set_autocommit
+    self.run_and_clear_commit_hooks()
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 769, in run_and_clear_commit_hooks
+    func()
+  File "/app/accounts/mail/tasks.py", line 56, in <lambda>
+    transaction.on_commit(lambda: self._dispatch(row.pk, payload))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 11, in __call__
+    raise OperationalError("broker down")
+kombu.exceptions.OperationalError: broker down
+STATUS 500 pending 1 mail rows ['queued']
+FInternal Server Error: /api/auth/password/forgot
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/views.py", line 260, in post
+    PasswordReset().start(email, ip=ip)
+  File "/app/accounts/verification/reset.py", line 69, in start
+    with transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/transaction.py", line 307, in __exit__
+    connection.set_autocommit(True)
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 491, in set_autocommit
+    self.run_and_clear_commit_hooks()
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 769, in run_and_clear_commit_hooks
+    func()
+  File "/app/accounts/mail/tasks.py", line 56, in <lambda>
+    transaction.on_commit(lambda: self._dispatch(row.pk, payload))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 11, in __call__
+    raise OperationalError("broker down")
+kombu.exceptions.OperationalError: broker down
+KNOWN 500 UNKNOWN 202
+F
+
+=================================== FAILURES ===================================
+_ test_next_that_resolves_to_a_protocol_relative_path_is_refused[/.//evil.com] _
+
+value = '/.//evil.com'
+
+    @pytest.mark.parametrize("value", ["/.//evil.com", "/a/..//evil.com", "/././/evil.com"])
+    def test_next_that_resolves_to_a_protocol_relative_path_is_refused(value):
+>       assert not RedirectPolicy.safe_next(value).startswith("//"), RedirectPolicy.safe_next(value)
+E       AssertionError: //evil.com
+E       assert not True
+E        +  where True = <built-in method startswith of str object at 0x7f61dab59330>('//')
+E        +    where <built-in method startswith of str object at 0x7f61dab59330> = '//evil.com'.startswith
+E        +      where '//evil.com' = safe_next('/.//evil.com')
+E        +        where safe_next = RedirectPolicy.safe_next
+
+/tests/accounts/test_b2d_proofs.py:19: AssertionError
+_ test_next_that_resolves_to_a_protocol_relative_path_is_refused[/a/..//evil.com] _
+
+value = '/a/..//evil.com'
+
+    @pytest.mark.parametrize("value", ["/.//evil.com", "/a/..//evil.com", "/././/evil.com"])
+    def test_next_that_resolves_to_a_protocol_relative_path_is_refused(value):
+>       assert not RedirectPolicy.safe_next(value).startswith("//"), RedirectPolicy.safe_next(value)
+E       AssertionError: //evil.com
+E       assert not True
+E        +  where True = <built-in method startswith of str object at 0x7f61db088070>('//')
+E        +    where <built-in method startswith of str object at 0x7f61db088070> = '//evil.com'.startswith
+E        +      where '//evil.com' = safe_next('/a/..//evil.com')
+E        +        where safe_next = RedirectPolicy.safe_next
+
+/tests/accounts/test_b2d_proofs.py:19: AssertionError
+_ test_next_that_resolves_to_a_protocol_relative_path_is_refused[/././/evil.com] _
+
+value = '/././/evil.com'
+
+    @pytest.mark.parametrize("value", ["/.//evil.com", "/a/..//evil.com", "/././/evil.com"])
+    def test_next_that_resolves_to_a_protocol_relative_path_is_refused(value):
+>       assert not RedirectPolicy.safe_next(value).startswith("//"), RedirectPolicy.safe_next(value)
+E       AssertionError: //evil.com
+E       assert not True
+E        +  where True = <built-in method startswith of str object at 0x7f61db03cbb0>('//')
+E        +    where <built-in method startswith of str object at 0x7f61db03cbb0> = '//evil.com'.startswith
+E        +      where '//evil.com' = safe_next('/././/evil.com')
+E        +        where safe_next = RedirectPolicy.safe_next
+
+/tests/accounts/test_b2d_proofs.py:19: AssertionError
+_______ test_login_with_a_non_object_json_body_is_a_400_not_a_500[body0] _______
+
+body = []
+
+    @pytest.mark.parametrize("body", [[], ["a"], "x", 5])
+    def test_login_with_a_non_object_json_body_is_a_400_not_a_500(body):
+        client = APIClient(raise_request_exception=False)
+        response = client.post("/api/auth/login", body, format="json")
+>       assert response.status_code == 400, response.status_code
+E       AssertionError: 500
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:26: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+_______ test_login_with_a_non_object_json_body_is_a_400_not_a_500[body1] _______
+
+body = ['a']
+
+    @pytest.mark.parametrize("body", [[], ["a"], "x", 5])
+    def test_login_with_a_non_object_json_body_is_a_400_not_a_500(body):
+        client = APIClient(raise_request_exception=False)
+        response = client.post("/api/auth/login", body, format="json")
+>       assert response.status_code == 400, response.status_code
+E       AssertionError: 500
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:26: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'list' object has no attribute 'get'
+_________ test_login_with_a_non_object_json_body_is_a_400_not_a_500[x] _________
+
+body = 'x'
+
+    @pytest.mark.parametrize("body", [[], ["a"], "x", 5])
+    def test_login_with_a_non_object_json_body_is_a_400_not_a_500(body):
+        client = APIClient(raise_request_exception=False)
+        response = client.post("/api/auth/login", body, format="json")
+>       assert response.status_code == 400, response.status_code
+E       AssertionError: 500
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:26: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'str' object has no attribute 'get'
+_________ test_login_with_a_non_object_json_body_is_a_400_not_a_500[5] _________
+
+body = 5
+
+    @pytest.mark.parametrize("body", [[], ["a"], "x", 5])
+    def test_login_with_a_non_object_json_body_is_a_400_not_a_500(body):
+        client = APIClient(raise_request_exception=False)
+        response = client.post("/api/auth/login", body, format="json")
+>       assert response.status_code == 400, response.status_code
+E       AssertionError: 500
+E       assert 500 == 400
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:26: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 119, in allow_request
+    self.key = self.get_cache_key(request, view)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/throttling.py", line 23, in get_cache_key
+    email = request.data.get("email") if hasattr(request, "data") else None
+            ^^^^^^^^^^^^^^^^
+AttributeError: 'int' object has no attribute 'get'
+____ test_three_dead_codes_over_100_minutes_do_not_lock_within_an_hour_rule ____
+
+    def test_three_dead_codes_over_100_minutes_do_not_lock_within_an_hour_rule():
+        clock = FakeClock()
+        locks = EmailLocks(clock, VerificationSettings())
+        for _ in range(3):
+            locks.strike("a@example.com")
+            clock.advance(minutes=50)
+>       assert not locks.is_locked("a@example.com"), "3 strikes spread over 100 minutes locked the email"
+E       AssertionError: 3 strikes spread over 100 minutes locked the email
+E       assert not True
+E        +  where True = is_locked('a@example.com')
+E        +    where is_locked = <accounts.verification.locks.EmailLocks object at 0x7f61da743710>.is_locked
+
+/tests/accounts/test_b2d_proofs.py:35: AssertionError
+___________ test_register_with_an_over_long_timezone_is_not_an_error ___________
+
+api_client = <rest_framework.test.APIClient object at 0x7f61da742990>
+
+    def test_register_with_an_over_long_timezone_is_not_an_error(api_client):
+        response = api_client.post(
+            "/api/auth/register",
+            {"name": "A", "email": "tz@example.com", "password": "correct-horse-battery-staple", "accept_terms": True,
+             "timezone": "X" * 80},
+            format="json",
+        )
+>       assert response.status_code == 202, response.content
+E       AssertionError: b'{"detail":"Please correct the highlighted fields.","code":"invalid","fields":{"timezone":["Ensure this field has no more than 64 characters."]}}'
+E       assert 400 == 202
+E        +  where 400 = <Response status_code=400, "application/json">.status_code
+
+/tests/accounts/test_b2d_proofs.py:45: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:253 Bad Request: /api/auth/register
+____________ test_login_still_answers_when_the_cache_server_is_down ____________
+
+settings = <pytest_django.fixtures.Settings object at 0x7f61da595d00>
+user = <User: ada@example.com>
+
+    def test_login_still_answers_when_the_cache_server_is_down(settings, user):
+        settings.CACHES = {"default": {"BACKEND": "support.b2d_probe.DeadCache"}}
+        client = APIClient(raise_request_exception=False)
+        response = client.post(
+            "/api/auth/login", {"email": "ada@example.com", "password": "correct-horse-battery-staple"}, format="json"
+        )
+>       assert response.status_code < 500, response.status_code
+E       AssertionError: 500
+E       assert 500 < 500
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:78: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/login
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 514, in dispatch
+    self.initial(request, *args, **kwargs)
+  File "/app/accounts/views.py", line 62, in initial
+    super().initial(request, *args, **kwargs)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 421, in initial
+    self.check_throttles(request)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 364, in check_throttles
+    if not throttle.allow_request(request, self):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 233, in allow_request
+    return super().allow_request(request, view)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/throttling.py", line 123, in allow_request
+    self.history = self.cache.get(self.key, [])
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 21, in _boom
+    raise ConnectionError("redis down")
+ConnectionError: redis down
+_________________ test_refresh_tokens_are_flushed_when_expired _________________
+
+settings = <pytest_django.fixtures.Settings object at 0x7f61d9bd9c70>
+signed_in_client = <rest_framework.test.APIClient object at 0x7f61d9bd9a30>
+
+    def test_refresh_tokens_are_flushed_when_expired(settings, signed_in_client):
+>       assert any("token" in k and "flush" in k for k in settings.CELERY_BEAT_SCHEDULE), "no beat entry flushes tokens"
+E       AssertionError: no beat entry flushes tokens
+E       assert False
+E        +  where False = any(<generator object test_refresh_tokens_are_flushed_when_expired.<locals>.<genexpr> at 0x7f61d9dd3370>)
+
+/tests/accounts/test_b2d_proofs.py:82: AssertionError
+_ test_a_second_tab_refreshing_with_the_old_token_does_not_clear_the_new_cookies _
+
+signed_in_client = <rest_framework.test.APIClient object at 0x7f61d9bc8b60>
+
+    def test_a_second_tab_refreshing_with_the_old_token_does_not_clear_the_new_cookies(signed_in_client):
+        old = signed_in_client.cookies["lc_refresh"].value
+        first = signed_in_client.post("/api/auth/refresh")
+        assert first.status_code == 200
+        other_tab = APIClient()
+        other_tab.cookies["lc_refresh"] = old
+        csrf = signed_in_client.get("/api/auth/csrf")
+        other_tab.cookies["csrftoken"] = signed_in_client.cookies["csrftoken"].value
+        second = other_tab.post("/api/auth/refresh", HTTP_X_CSRFTOKEN=signed_in_client.cookies["csrftoken"].value)
+        print("SECOND", second.status_code, {k: (v.value, v["max-age"]) for k, v in second.cookies.items()})
+>       assert second.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response status_code=401, "application/json">.status_code
+
+/tests/accounts/test_b2d_proofs.py:95: AssertionError
+------------------------------ Captured log call -------------------------------
+WARNING  django.request:log.py:253 Unauthorized: /api/auth/refresh
+___________ test_a_broker_outage_does_not_turn_a_register_into_a_500 ___________
+
+settings = <pytest_django.fixtures.Settings object at 0x7f61d9bca900>
+
+    @pytest.mark.django_db(transaction=True)
+    def test_a_broker_outage_does_not_turn_a_register_into_a_500(settings):
+        settings.MAIL_DISPATCH = "support.b2d_probe.BrokerDown"
+        client = APIClient(raise_request_exception=False)
+        response = client.post(
+            "/api/auth/register",
+            {"name": "A", "email": "b@example.com", "password": "correct-horse-battery-staple", "accept_terms": True},
+            format="json",
+        )
+        print("STATUS", response.status_code, "pending", PendingSignup.objects.count(),
+              "mail rows", list(OutboundMail.objects.values_list("status", flat=True)))
+>       assert response.status_code == 202
+E       assert 500 == 202
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+
+/tests/accounts/test_b2d_proofs.py:59: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/register
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/views.py", line 166, in post
+    started = SignupVerification().start(signup, ip=ip)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/verification/signup.py", line 87, in start
+    with transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/transaction.py", line 307, in __exit__
+    connection.set_autocommit(True)
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 491, in set_autocommit
+    self.run_and_clear_commit_hooks()
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 769, in run_and_clear_commit_hooks
+    func()
+  File "/app/accounts/mail/tasks.py", line 56, in <lambda>
+    transaction.on_commit(lambda: self._dispatch(row.pk, payload))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 11, in __call__
+    raise OperationalError("broker down")
+kombu.exceptions.OperationalError: broker down
+__ test_forgot_for_known_and_unknown_address_look_the_same_in_a_broker_outage __
+
+settings = <pytest_django.fixtures.Settings object at 0x7f61d9aa0800>
+user = <User: ada@example.com>
+
+    @pytest.mark.django_db(transaction=True)
+    def test_forgot_for_known_and_unknown_address_look_the_same_in_a_broker_outage(settings, user):
+        settings.MAIL_DISPATCH = "support.b2d_probe.BrokerDown"
+        client = APIClient(raise_request_exception=False)
+        known = client.post("/api/auth/password/forgot", {"email": "ada@example.com"}, format="json")
+        unknown = client.post("/api/auth/password/forgot", {"email": "nobody@example.com"}, format="json")
+        print("KNOWN", known.status_code, "UNKNOWN", unknown.status_code)
+>       assert known.status_code == unknown.status_code
+E       assert 500 == 202
+E        +  where 500 = <HttpResponseServerError status_code=500, "text/html; charset=utf-8">.status_code
+E        +  and   202 = <Response status_code=202, "application/json">.status_code
+
+/tests/accounts/test_b2d_proofs.py:69: AssertionError
+------------------------------ Captured log call -------------------------------
+ERROR    django.request:log.py:253 Internal Server Error: /api/auth/password/forgot
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/accounts/views.py", line 260, in post
+    PasswordReset().start(email, ip=ip)
+  File "/app/accounts/verification/reset.py", line 69, in start
+    with transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/db/transaction.py", line 307, in __exit__
+    connection.set_autocommit(True)
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 491, in set_autocommit
+    self.run_and_clear_commit_hooks()
+  File "/opt/venv/lib/python3.12/site-packages/django/db/backends/base/base.py", line 769, in run_and_clear_commit_hooks
+    func()
+  File "/app/accounts/mail/tasks.py", line 56, in <lambda>
+    transaction.on_commit(lambda: self._dispatch(row.pk, payload))
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/../tests/support/b2d_probe.py", line 11, in __call__
+    raise OperationalError("broker down")
+kombu.exceptions.OperationalError: broker down
+=========================== short test summary info ============================
+FAILED ::test_next_that_resolves_to_a_protocol_relative_path_is_refused[/.//evil.com]
+FAILED ::test_next_that_resolves_to_a_protocol_relative_path_is_refused[/a/..//evil.com]
+FAILED ::test_next_that_resolves_to_a_protocol_relative_path_is_refused[/././/evil.com]
+FAILED ::test_login_with_a_non_object_json_body_is_a_400_not_a_500[body0] - A...
+FAILED ::test_login_with_a_non_object_json_body_is_a_400_not_a_500[body1] - A...
+FAILED ::test_login_with_a_non_object_json_body_is_a_400_not_a_500[x] - Asser...
+FAILED ::test_login_with_a_non_object_json_body_is_a_400_not_a_500[5] - Asser...
+FAILED ::test_three_dead_codes_over_100_minutes_do_not_lock_within_an_hour_rule
+FAILED ::test_register_with_an_over_long_timezone_is_not_an_error - Assertion...
+FAILED ::test_login_still_answers_when_the_cache_server_is_down - AssertionEr...
+FAILED ::test_refresh_tokens_are_flushed_when_expired - AssertionError: no be...
+FAILED ::test_a_second_tab_refreshing_with_the_old_token_does_not_clear_the_new_cookies
+FAILED ::test_a_broker_outage_does_not_turn_a_register_into_a_500 - assert 50...
+FAILED ::test_forgot_for_known_and_unknown_address_look_the_same_in_a_broker_outage
+============================== 14 failed in 4.24s ==============================
+

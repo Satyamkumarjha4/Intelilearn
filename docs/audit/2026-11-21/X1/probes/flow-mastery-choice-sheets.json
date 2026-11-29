@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94/choice",
+ "persona": "pro-plus",
+ "body_sent": {
+  "choice": "sheets"
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "run_id": "414b442d-3f23-4751-9e78-aaf0dedf8e3f"
+ }
+}

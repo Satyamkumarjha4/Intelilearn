@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "monthly",
+ "body_sent": {
+  "topic": "Cancel me",
+  "entry": "self_rating",
+  "self_rating": 3
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "c9dc5eb7-1be0-4d93-a673-49e8e1db8adf",
+  "run_id": "d4186f7e-8ace-493c-a2bd-ca3cc3172e0d"
+ }
+}

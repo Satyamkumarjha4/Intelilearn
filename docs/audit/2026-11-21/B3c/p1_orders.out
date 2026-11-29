@@ -1,0 +1,18 @@
+price fields ignored             201 {'status': 'pending', 'amount_paise': 2000, 'currency': 'INR', 'credits': 10, 'code': None, 'detail': None}
+credits over max                 400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid_amount', 'detail': 'Buy from 10 to 5000 credits at a time.'}
+credits under min                400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid_amount', 'detail': 'Buy from 10 to 5000 credits at a time.'}
+credits bool                     400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid', 'detail': 'Please correct the highlighted fields.'}
+credits float                    400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid', 'detail': 'Please correct the highlighted fields.'}
+credits string                   201 {'status': 'pending', 'amount_paise': 2000, 'currency': 'INR', 'credits': 10, 'code': None, 'detail': None}
+weekly quantity 13               400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid_amount', 'detail': 'You can buy Weekly Pro from 1 to 12 at a time.'}
+weekly quantity 0                400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid', 'detail': 'Please correct the highlighted fields.'}
+weekly with credits              400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid_amount', 'detail': 'Weekly Pro is bought by the number of periods, not an amount of credits.'}
+monthly quantity 2               400 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'invalid_amount', 'detail': 'You can buy Monthly Pro from 1 to 1 at a time.'}
+unknown plan                     429 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'throttled', 'detail': 'Request was throttled. Expected available in 3600 seconds.'}
+gateway stripe (not enabled)     429 {'status': None, 'amount_paise': None, 'currency': None, 'credits': None, 'code': 'throttled', 'detail': 'Request was throttled. Expected available in 3600 seconds.'}
+A's order id prefix 053359d4
+B reads A's order: 404 {'detail': 'That payment was not found.', 'code': 'not_found'}
+B's order list contains A's? False
+anonymous reads A's order: 401
+anonymous creates order: 401
+A's own list: 200 2 orders; checkout field in list rows: False

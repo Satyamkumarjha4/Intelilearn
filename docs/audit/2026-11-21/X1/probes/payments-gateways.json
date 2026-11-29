@@ -1,0 +1,20 @@
+{
+ "request": "GET /api/payments/gateways",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "gateways": [
+   {
+    "key": "fake",
+    "display_name": "Test payments"
+   }
+  ],
+  "default": "fake"
+ }
+}

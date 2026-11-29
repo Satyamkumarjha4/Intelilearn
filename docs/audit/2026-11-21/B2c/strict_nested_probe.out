@@ -1,0 +1,14 @@
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+diagnostic.generate    DiagnosticBundle     strict=True objects=4 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+diagnostic.review      QuizReview           strict=True objects=2 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+learner.assess         LearnerAssessment    strict=True objects=1 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+prerequisites.plan     PrerequisiteList     strict=True objects=2 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+lesson.plan            LessonPlan           strict=True objects=3 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+interactive.plan       InteractivePlan      strict=True objects=2 unclosed=0 optional_props=0
+HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 400 Bad Request"
+test.grade             GradeReport          strict=True objects=2 unclosed=0 optional_props=0

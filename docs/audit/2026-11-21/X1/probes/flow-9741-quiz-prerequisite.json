@@ -1,0 +1,68 @@
+{
+ "request": "GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/prerequisite",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "quiz_id": "3cb3af9a-b3b5-48d9-9679-cc9c5369de93",
+  "kind": "prerequisite",
+  "questions": [
+   {
+    "id": "p1",
+    "question": "What is the key point of foundation 1?",
+    "options": [
+     "Wrong A 1",
+     "Wrong B 1",
+     "Right answer 1",
+     "Wrong C 1"
+    ]
+   },
+   {
+    "id": "p2",
+    "question": "What is the key point of foundation 2?",
+    "options": [
+     "Wrong A 2",
+     "Wrong B 2",
+     "Right answer 2",
+     "Wrong C 2"
+    ]
+   },
+   {
+    "id": "p3",
+    "question": "What is the key point of foundation 3?",
+    "options": [
+     "Wrong A 3",
+     "Wrong B 3",
+     "Right answer 3",
+     "Wrong C 3"
+    ]
+   },
+   {
+    "id": "p4",
+    "question": "What is the key point of foundation 4?",
+    "options": [
+     "Wrong A 4",
+     "Wrong B 4",
+     "Right answer 4",
+     "Wrong C 4"
+    ]
+   },
+   {
+    "id": "p5",
+    "question": "What is the key point of foundation 5?",
+    "options": [
+     "Wrong A 5",
+     "Wrong B 5",
+     "Right answer 5",
+     "Wrong C 5"
+    ]
+   }
+  ],
+  "allow_dont_know": true
+ }
+}

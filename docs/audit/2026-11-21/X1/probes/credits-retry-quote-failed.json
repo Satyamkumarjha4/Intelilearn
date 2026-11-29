@@ -1,0 +1,26 @@
+{
+ "request": "GET /api/credits/retry-quote?lesson=93d6c860-3174-490b-99ec-d1e3c875992f",
+ "persona": "weekly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "action": "lesson.create",
+  "lines": [
+   {
+    "key": "lesson.full",
+    "label": "Your lesson",
+    "credits": 10
+   }
+  ],
+  "due_now": 10,
+  "later_lines": [],
+  "later": 0,
+  "total": 10,
+  "exempt": false
+ }
+}

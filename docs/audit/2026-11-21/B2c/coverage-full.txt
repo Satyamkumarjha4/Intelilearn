@@ -1,0 +1,1931 @@
+ Container lessoncrafter-backend-run-db3f678fe90b Creating 
+ Container lessoncrafter-backend-run-db3f678fe90b Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+............................................................s.....s..... [  9%]
+s.....s.....s........................................................... [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+........................................................................ [ 43%]
+........................................................................ [ 44%]
+...F.................................................................... [ 45%]
+........................................................................ [ 46%]
+..........................................................F............. [ 47%]
+.....F...........................................................F...... [ 48%]
+........................................................................ [ 49%]
+..F..................................................................... [ 50%]
+...........................................F............................ [ 51%]
+......F................................................................. [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+.........................................F.............................. [ 99%]
+..........................................F.                             [100%]
+=================================== FAILURES ===================================
+____________ TestPublisher.test_publishes_json_on_the_runs_channel _____________
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:767: in _connect
+    for res in socket.getaddrinfo(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestPublisher object at 0x7f6fd6548770>
+redis_client = <redis.client.Redis(<redis.connection.ConnectionPool(<redis.connection.Connection(password=<redacted-dev-password>,host=redis,port=6379,db=0)>)>)>
+
+    def test_publishes_json_on_the_runs_channel(self, redis_client):
+        pubsub = redis_client.pubsub(ignore_subscribe_messages=True)
+>       pubsub.subscribe("run:abc:events")
+
+/tests/lessons/test_events.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/client.py:1030: in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:860: in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+___ TestStream.test_sends_a_snapshot_then_relays_events_until_a_terminal_one ___
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654a630>
+redis_client = <redis.client.Redis(<redis.connection.ConnectionPool(<redis.connection.Connection(password=<redacted-dev-password>,host=redis,port=6379,db=0)>)>)>
+
+    async def test_sends_a_snapshot_then_relays_events_until_a_terminal_one(self, redis_client):
+        stream = RunEventStream(heartbeat_s=5)
+        publisher = RedisEventPublisher()
+    
+        def publish():
+            publisher.publish("r1", RunEvent("node", {"node": "load_context", "status": "running"}))
+            publisher.publish("r1", RunEvent("awaiting_input", {"kind": "diagnostic"}))
+            publisher.publish("r1", RunEvent("node", {"node": "never_seen", "status": "running"}))
+    
+>       chunks = await collect(stream.events("r1", snapshot_of()), publish)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_ends_right_after_the_snapshot_when_the_run_already_finished __
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654ad80>
+
+    async def test_ends_right_after_the_snapshot_when_the_run_already_finished(self):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r2", snapshot_of("succeeded", lesson_id="l1")))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[paused-extra0-awaiting_input] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654b5f0>
+status = 'paused', extra = {'awaiting': 'diagnostic'}, event = 'awaiting_input'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[failed-extra1-error] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654b770>
+status = 'failed', extra = {'error': 'The model refused.'}, event = 'error'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[cancelled-extra2-cancelled] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654b830>
+status = 'cancelled', extra = {}, event = 'cancelled'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_______________________ TestStream.test_pings_while_idle _______________________
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+stream_events = <async_generator object RunEventStream.events at 0x7f6fd2e20890>
+publish = None, limit = 3
+
+    async def collect(stream_events, publish=None, limit=20):
+        """Read SSE chunks; `publish` is called once the stream has subscribed (after its snapshot)."""
+        chunks = []
+>       async for chunk in stream_events:
+
+/tests/lessons/test_events.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: in connect_check_health
+    await self.retry.call_with_retry(
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    async def getaddrinfo(self, host, port, *,
+                          family=0, type=0, proto=0, flags=0):
+        if self._debug:
+            getaddr_func = self._getaddrinfo_debug
+        else:
+            getaddr_func = socket.getaddrinfo
+    
+>       return await self.run_in_executor(
+            None, getaddr_func, host, port, family, type, proto, flags)
+E       asyncio.exceptions.CancelledError
+
+/usr/local/lib/python3.12/asyncio/base_events.py:905: CancelledError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f6fd654bf50>
+
+    async def test_pings_while_idle(self):
+        stream = RunEventStream(heartbeat_s=0.05)
+    
+>       chunks = await asyncio.wait_for(collect(stream.events("r4", snapshot_of()), limit=3), timeout=3)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/asyncio/tasks.py:519: in wait_for
+    async with timeouts.timeout(timeout):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <Timeout [expired]>
+exc_type = <class 'asyncio.exceptions.CancelledError'>
+exc_val = CancelledError(), exc_tb = <traceback object at 0x7f6fd16e6d00>
+
+    async def __aexit__(
+        self,
+        exc_type: Optional[Type[BaseException]],
+        exc_val: Optional[BaseException],
+        exc_tb: Optional[TracebackType],
+    ) -> Optional[bool]:
+        assert self._state in (_State.ENTERED, _State.EXPIRING)
+    
+        if self._timeout_handler is not None:
+            self._timeout_handler.cancel()
+            self._timeout_handler = None
+    
+        if self._state is _State.EXPIRING:
+            self._state = _State.EXPIRED
+    
+            if self._task.uncancel() <= self._cancelling and exc_type is exceptions.CancelledError:
+                # Since there are no new cancel requests, we're
+                # handling this.
+>               raise TimeoutError from exc_val
+E               TimeoutError
+
+/usr/local/lib/python3.12/asyncio/timeouts.py:115: TimeoutError
+_ TestRuns.test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1083: in create_connection
+    infos = await self._ensure_resolved(
+/usr/local/lib/python3.12/asyncio/base_events.py:1466: in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+/usr/local/lib/python3.12/asyncio/base_events.py:905: in getaddrinfo
+    return await self.run_in_executor(
+/usr/local/lib/python3.12/concurrent/futures/thread.py:59: in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_views.TestRuns object at 0x7f6fd6018230>
+signed_in_client = <rest_framework.test.APIClient object at 0x7f6fcab1fd70>
+lesson = <Lesson: Binary search (Preparing the diagnostic)>
+
+    def test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done(self, signed_in_client, lesson):
+        run = self.make_run(lesson)
+    
+        response = signed_in_client.get(f"/api/runs/{run.id}/events")
+>       body = b"".join(async_to_sync(collect)(response)).decode()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_views.py:681: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/asgiref/sync.py:332: in __call__
+    return call_result.result()
+           ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/venv/lib/python3.12/site-packages/asgiref/sync.py:372: in main_wrap
+    result = await awaitable
+             ^^^^^^^^^^^^^^^
+/tests/lessons/test_views.py:98: in collect
+    return [chunk async for chunk in response.streaming_content]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/http/response.py:489: in awrapper
+    async for part in _iterator:
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:131: in aclosing_iterator_wrapper
+    async for chunk in iterable:
+/opt/venv/lib/python3.12/site-packages/django/http/response.py:489: in awrapper
+    async for part in _iterator:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=redis,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_____________ TestDetail.test_keeps_the_quiz_scores_after_a_reload _____________
+[gw1] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.connection.Connection(host=redis,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:767: in _connect
+    for res in socket.getaddrinfo(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f5c3f1de810>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+>           yield
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:165: in _consume_from
+    self._pubsub.subscribe(key)
+/opt/venv/lib/python3.12/site-packages/redis/client.py:1030: in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:860: in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=redis,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+
+During handling of the above exception, another exception occurred:
+
+self = <redis.connection.Connection(host=redis,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:767: in _connect
+    for res in socket.getaddrinfo(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+host = 'redis', port = 6379, family = 0, type = <SocketKind.SOCK_STREAM: 1>
+proto = 0, flags = 0
+
+    def getaddrinfo(host, port, family=0, type=0, proto=0, flags=0):
+        """Resolve host and port into list of address info entries.
+    
+        Translate the host/port argument into a sequence of 5-tuples that contain
+        all the necessary arguments for creating a socket connected to that service.
+        host is a domain name, a string representation of an IPv4/v6 address or
+        None. port is a string service name such as 'http', a numeric port number or
+        None. By passing None as the value of host and port, you can pass NULL to
+        the underlying C API.
+    
+        The family, type and proto arguments can be optionally specified in order to
+        narrow the list of addresses returned. Passing zero as a value for each of
+        these arguments selects the full range of results.
+        """
+        # We override this function since we want to translate the numeric family
+        # and socket type values to enum constants.
+        addrlist = []
+>       for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       socket.gaierror: [Errno -2] Name or service not known
+
+/usr/local/lib/python3.12/socket.py:978: gaierror
+
+During handling of the above exception, another exception occurred:
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f5c3f1de810>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+            yield
+        except self._connection_errors:
+            try:
+>               self._reconnect()
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:121: in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:413: in ensure
+    return retry_over_time(
+/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py:318: in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:103: in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/commands/core.py:1994: in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:621: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:627: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=redis,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.lessons.test_views.TestDetail object at 0x7f5c41bea600>
+signed_in_client = <rest_framework.test.APIClient object at 0x7f5c3e79bfe0>
+lesson = <Lesson: Binary search (Preparing the diagnostic)>
+
+    def test_keeps_the_quiz_scores_after_a_reload(self, signed_in_client, lesson):
+        quiz = waiting(lesson)
+>       signed_in_client.post(
+            f"/api/lessons/{lesson.id}/quizzes/diagnostic/attempt", {"answers": right_answers(quiz)}, format="json"
+        )
+
+/tests/lessons/test_views.py:460: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:302: in post
+    response = super().post(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:216: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lessons/views.py:268: in post
+    summary, run = QuizService().submit(
+lessons/services.py:350: in submit
+    self.dispatcher.dispatch(run)
+lessons/services.py:81: in dispatch
+    self.queue.enqueue(run)
+lessons/tasks.py:36: in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/app/task.py:627: in apply_async
+    return app.send_task(
+/opt/venv/lib/python3.12/site-packages/celery/app/base.py:968: in send_task
+    self.backend.on_task_call(P, task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:402: in on_task_call
+    self.result_consumer.consume_from(task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:157: in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:135: in start
+    self._consume_from(initial_task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:164: in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f5c3f1de810>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+            yield
+        except self._connection_errors:
+            try:
+                self._reconnect()
+            except self._connection_errors as exc:
+                logger.critical(E_RETRY_LIMIT_EXCEEDED)
+>               raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+E               RuntimeError: 
+E               Retry limit exceeded while trying to reconnect to the Celery result store
+E               backend. The Celery application must be restarted.
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:355: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+Connection to Redis lost: Retry (0/20) now.
+Connection to Redis lost: Retry (1/20) in 1.00 second.
+Connection to Redis lost: Retry (2/20) in 1.00 second.
+Connection to Redis lost: Retry (3/20) in 1.00 second.
+Connection to Redis lost: Retry (4/20) in 1.00 second.
+Connection to Redis lost: Retry (5/20) in 1.00 second.
+Connection to Redis lost: Retry (6/20) in 1.00 second.
+Connection to Redis lost: Retry (7/20) in 1.00 second.
+Connection to Redis lost: Retry (8/20) in 1.00 second.
+Connection to Redis lost: Retry (9/20) in 1.00 second.
+Connection to Redis lost: Retry (10/20) in 1.00 second.
+Connection to Redis lost: Retry (11/20) in 1.00 second.
+Connection to Redis lost: Retry (12/20) in 1.00 second.
+Connection to Redis lost: Retry (13/20) in 1.00 second.
+Connection to Redis lost: Retry (14/20) in 1.00 second.
+Connection to Redis lost: Retry (15/20) in 1.00 second.
+Connection to Redis lost: Retry (16/20) in 1.00 second.
+Connection to Redis lost: Retry (17/20) in 1.00 second.
+Connection to Redis lost: Retry (18/20) in 1.00 second.
+Connection to Redis lost: Retry (19/20) in 1.00 second.
+
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+Internal Server Error: /api/lessons/e70b38c4-f61a-48da-8e2c-5621cd759a79/quizzes/diagnostic/attempt
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 767, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 349, in reconnect_on_error
+    yield
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 165, in _consume_from
+    self._pubsub.subscribe(key)
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 1030, in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 860, in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 767, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 352, in reconnect_on_error
+    self._reconnect()
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 121, in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 413, in ensure
+    return retry_over_time(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py", line 318, in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 103, in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/commands/core.py", line 1994, in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 621, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 627, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/views.py", line 268, in post
+    summary, run = QuizService().submit(
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/services.py", line 350, in submit
+    self.dispatcher.dispatch(run)
+  File "/app/lessons/services.py", line 81, in dispatch
+    self.queue.enqueue(run)
+  File "/app/lessons/tasks.py", line 36, in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/task.py", line 627, in apply_async
+    return app.send_task(
+           ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/base.py", line 968, in send_task
+    self.backend.on_task_call(P, task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 402, in on_task_call
+    self.result_consumer.consume_from(task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 157, in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 135, in start
+    self._consume_from(initial_task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 164, in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 355, in reconnect_on_error
+    raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+RuntimeError: 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+------------------------------ Captured log call -------------------------------
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (0/20) now.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (1/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (2/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (3/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (4/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (5/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (6/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (7/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (8/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (9/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (10/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (11/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (12/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (13/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (14/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (15/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (16/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (17/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (18/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (19/20) in 1.00 second.
+CRITICAL celery.backends.asynchronous:asynchronous.py:354 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+ERROR    django.request:log.py:253 Internal Server Error: /api/lessons/e70b38c4-f61a-48da-8e2c-5621cd759a79/quizzes/diagnostic/attempt
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 767, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 349, in reconnect_on_error
+    yield
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 165, in _consume_from
+    self._pubsub.subscribe(key)
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 1030, in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 860, in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 767, in _connect
+    for res in socket.getaddrinfo(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/socket.py", line 978, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -2] Name or service not known
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 352, in reconnect_on_error
+    self._reconnect()
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 121, in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 413, in ensure
+    return retry_over_time(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py", line 318, in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 103, in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/commands/core.py", line 1994, in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 621, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 627, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error -2 connecting to redis:6379. Name or service not known.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/views.py", line 268, in post
+    summary, run = QuizService().submit(
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/services.py", line 350, in submit
+    self.dispatcher.dispatch(run)
+  File "/app/lessons/services.py", line 81, in dispatch
+    self.queue.enqueue(run)
+  File "/app/lessons/tasks.py", line 36, in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/task.py", line 627, in apply_async
+    return app.send_task(
+           ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/base.py", line 968, in send_task
+    self.backend.on_task_call(P, task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 402, in on_task_call
+    self.result_consumer.consume_from(task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 157, in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 135, in start
+    self._consume_from(initial_task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 164, in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 355, in reconnect_on_error
+    raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+RuntimeError: 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                         Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------------
+accounts/abuse/captcha.py                                       82      2     18      1    97%   96-97
+accounts/identity/fake.py                                       38      4      2      0    90%   58-59, 69-70
+accounts/identity/google.py                                     79      4     12      1    92%   141, 145-147
+accounts/identity/signin.py                                    118      4     24      0    97%   141-142, 163-164
+accounts/mail/tasks.py                                          69      2      4      1    96%   41, 106
+accounts/management/commands/refresh_disposable_domains.py      17      1      2      1    89%   16, 25->exit
+accounts/migrations/0002_profile_choices_and_note_limit.py      15      2      2      1    82%   16-17
+accounts/migrations/0006_user_email_verification.py             20      3      6      2    81%   20-21, 23, 26->28
+accounts/models.py                                             266      8     14      1    97%   37, 100-101, 273, 297, 336, 350, 395
+accounts/redirect.py                                            20      3      6      1    85%   27-28, 30
+accounts/serializers.py                                        104      0     10      1    99%   61->63
+accounts/throttling.py                                          55      4      8      2    90%   25, 37-38, 53
+accounts/verification/activation.py                             72      3     14      2    94%   63-64, 113
+accounts/verification/login.py                                  44      2      6      0    96%   67-68
+accounts/verification/reset.py                                  63      2     10      0    97%   98-99
+accounts/verification/signup.py                                 97      4     12      0    96%   124-125, 152-153
+accounts/views.py                                              343      3     38      1    99%   494, 570-571
+config/asgi.py                                                   4      4      0      0     0%   1-7
+config/settings.py                                             127      0      2      1    99%   114->117
+console/models.py                                               17      1      0      0    94%   28
+console/serializers.py                                         469      1     14      1    99%   763
+console/services/prices.py                                      62      1     22      2    96%   89->86, 106
+console/services/routing.py                                    147      1     30      1    99%   315
+console/views/credits.py                                        44      1      2      1    96%   131
+console/views/payments.py                                       73      0      8      1    99%   48->50
+core/checks.py                                                  26      1      4      0    97%   19
+core/health.py                                                  67      2      2      0    97%   74-75
+core/management/commands/audit_spend.py                         15      1      4      1    89%   24
+core/management/commands/sync_to_supabase.py                    16     16      6      0     0%   1-26
+core/sync.py                                                    73      5     18      4    90%   43, 58-59, 66, 87, 109->exit
+core/tasks.py                                                    4      4      0      0     0%   1-7
+credits/admin.py                                               153      2     20      0    99%   149-150
+credits/earning/bonuses.py                                      26      1      6      1    94%   25
+credits/earning/repair.py                                       54      0      4      1    98%   84->92
+credits/erasure.py                                             146      1     20      1    99%   215
+credits/expiry.py                                               31      0      4      1    97%   42->35
+credits/forms.py                                                48      2      8      2    93%   37, 65
+credits/gate.py                                                 49      0      8      1    98%   95->exit
+credits/ledger.py                                              254      1     68      1    99%   143
+credits/models.py                                              258      2      6      1    99%   323, 340, 440->exit
+credits/pricing/book.py                                         55      0     12      1    99%   87->exit
+credits/pricing/hints.py                                        44      3     20      3    91%   28, 59, 67
+credits/reconcile.py                                            46      1     10      1    96%   71
+credits/words.py                                                77      7     38      3    88%   45, 109-113, 122
+graph/concept_index.py                                          86      3     24      0    97%   80-82
+graph/context.py                                                58      6      6      0    91%   60-61, 131-136
+graph/levels.py                                                126      1     32      1    99%   213
+graph/nodes/author.py                                          275      0     60      1    99%   401->403
+graph/nodes/bank.py                                             82      2     14      1    97%   108-109
+graph/nodes/base.py                                             96      1      8      0    99%   132
+graph/nodes/questions.py                                        93      2     26      1    97%   139-142
+graph/nodes/quiz.py                                            142      2     16      2    97%   262, 268
+graph/prompts/media.py                                          18      1      0      0    94%   37
+graph/questions/base.py                                         44      1      2      0    98%   72
+graph/questions/blueprint.py                                    50      1      4      0    98%   96
+graph/questions/expressions.py                                  98      2     44      0    99%   96-97
+graph/questions/quiz_blueprint.py                               64      4     20      1    94%   83-84, 87, 99
+graph/questions/types.py                                       151      2     44      2    98%   124, 178
+graph/quiz_config.py                                            86      2     28      2    96%   128, 135
+graph/quiz_sources.py                                           88      1     22      2    97%   68->71, 142
+graph/schemas/nullable.py                                       19      1      6      1    92%   29
+graph/sheets.py                                                 34      1      8      1    95%   50
+graph/validators/questions.py                                   22      1      6      0    96%   28
+lessons/errors.py                                               95      0      2      1    99%   81->exit
+lessons/events.py                                              116     31     32      1    68%   58, 124-144, 151-161
+lessons/first_sets.py                                           40     31     18      1    17%   22-38, 42-56, 64-73
+lessons/followups.py                                            64      1     16      1    98%   57
+lessons/management/commands/flow.py                            158      2     24      0    99%   165-166
+lessons/metering.py                                            211      6     30      1    97%   307-308, 316->321, 319-320, 358-359
+lessons/migrations/0006_level_and_difficulty_names.py            9      1      0      0    89%   11
+lessons/migrations/0008_attempt_backfill.py                     38     22     16      2    33%   16-22, 26, 36-42, 49-64
+lessons/migrations/0010_many_attempts_per_lesson.py             10      5      2      0    42%   13-17
+lessons/migrations/0012_level_source_backfill.py                 8      1      0      0    88%   16
+lessons/migrations/0016_graphrun_quick_quiz.py                   7      1      0      0    86%   9
+lessons/migrations/0019_first_set_backfill.py                    9      1      0      0    89%   16
+lessons/migrations/0021_retire_three_sheets.py                  12      3      2      1    71%   19-21
+lessons/models.py                                              305      2     16      1    99%   240, 259, 535->538
+lessons/renames.py                                              75     11     26      2    81%   117, 124-134, 137-140
+lessons/reports.py                                             125      6     44      3    92%   55->54, 57->59, 131->133, 140-145
+lessons/runner.py                                              164      2     50      3    98%   43, 148->151, 222
+lessons/serializers.py                                         419      5     38      2    98%   108, 350-353
+lessons/signals.py                                               7      0      2      1    89%   10->exit
+lessons/stranded.py                                             61      2     18      1    96%   29->28, 66-68
+lessons/views.py                                               301      1     12      0    99%   737
+llm_registry/admin.py                                          128      6     14      2    92%   81-84, 126, 186
+llm_registry/checks.py                                         100      4     30      2    95%   15-16, 25, 36
+llm_registry/gateway.py                                        135      1     24      1    99%   208
+llm_registry/management/commands/export_registry.py             14      1      2      1    88%   21
+llm_registry/management/commands/probe_models.py                60      7     18      3    87%   52, 66-67, 77-79, 81
+llm_registry/management/commands/seed_registry.py               49      3     20      1    94%   56, 80-81
+llm_registry/models.py                                         268      2     54      2    99%   313, 386->388, 443
+llm_registry/outputs.py                                         66      2     10      2    95%   49, 51
+llm_registry/prices.py                                          68      1      6      0    99%   46
+llm_registry/probes.py                                         118      2      4      1    98%   92, 103
+llm_registry/profiles.py                                       182      4     44      1    98%   158, 286, 290, 316
+llm_registry/ratelimit.py                                       38      3     10      0    94%   60-62
+llm_registry/rejections.py                                      28      3      2      0    90%   37-39
+llm_registry/resolver.py                                       105      1     16      0    99%   87
+llm_registry/retry.py                                           49      2     16      0    97%   72-73
+llm_registry/serialization.py                                   94      6     26      2    93%   67, 92-93, 97->89, 126-128
+llm_registry/strict_schema.py                                   84      0     38      1    99%   123->122
+manage.py                                                       11     11      2      0     0%   4-23
+marketing/migrations/0002_seed_demo_questions.py                20      2      2      0    91%   156-157
+onboarding/cache.py                                             58      1      4      1    97%   89
+onboarding/catalogue.py                                         87      2     20      2    96%   82, 128
+onboarding/service.py                                           48      1      8      0    98%   33
+payments/clawback.py                                            36      1      8      1    95%   36
+payments/events.py                                             100      1     26      1    98%   127
+payments/models.py                                              76      2      0      0    97%   89, 118
+payments/razorpay_gateway.py                                   124      5     24      2    95%   67-68, 93-94, 217
+payments/reconcile.py                                           73      2     20      2    96%   59, 62
+payments/stripe_events.py                                       63      1     22      1    98%   128
+payments/stripe_gateway.py                                     128      4     24      1    97%   72-73, 97-98
+quizzes/attempts.py                                            111      1     22      1    98%   184
+quizzes/models.py                                               79      3     10      0    97%   56, 115, 134
+quizzes/services.py                                            183      3     38      2    98%   73->75, 240-241, 306
+quizzes/sources.py                                              63      1     18      1    98%   51
+quizzes/traits.py                                               81      1      4      1    98%   136
+--------------------------------------------------------------------------------------------------------
+TOTAL                                                        22986    367   3506    115    98%
+
+407 files skipped due to complete coverage.
+=========================== short test summary info ============================
+FAILED lessons/test_events.py::TestPublisher::test_publishes_json_on_the_runs_channel
+FAILED lessons/test_events.py::TestStream::test_sends_a_snapshot_then_relays_events_until_a_terminal_one
+FAILED lessons/test_events.py::TestStream::test_ends_right_after_the_snapshot_when_the_run_already_finished
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[paused-extra0-awaiting_input]
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[failed-extra1-error]
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[cancelled-extra2-cancelled]
+FAILED lessons/test_events.py::TestStream::test_pings_while_idle - TimeoutError
+FAILED lessons/test_views.py::TestRuns::test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done
+FAILED lessons/test_views.py::TestDetail::test_keeps_the_quiz_scores_after_a_reload
+9 failed, 7518 passed, 5 skipped in 216.95s (0:03:36)
+
+exit=1

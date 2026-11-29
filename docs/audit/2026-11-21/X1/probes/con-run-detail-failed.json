@@ -1,0 +1,97 @@
+{
+ "request": "GET /api/console/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "dc0b41a8-2938-4c9f-8915-a79d414ffce1",
+  "lesson_id": "93d6c860-3174-490b-99ec-d1e3c875992f",
+  "quiz_id": null,
+  "topic": "Failing topic",
+  "learner_name": "Wren Weekly",
+  "graph": "flow",
+  "trigger": "start",
+  "status": "failed",
+  "stage": "failed",
+  "duration_s": 0.329984,
+  "calls": 1,
+  "cost": "0.000000",
+  "created_at": "2026-11-28T15:39:24.017053Z",
+  "error": "Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan failed: fake/fake-model: OpenAIAuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided.', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}",
+  "started_at": "2026-11-28T15:39:24.046824Z",
+  "finished_at": "2026-11-28T15:39:24.376808Z",
+  "timeline": [
+   {
+    "node": "load_context",
+    "phase": "diagnose",
+    "start_offset_s": 0.054417,
+    "duration_s": 0.018202,
+    "state": "ran"
+   },
+   {
+    "node": "entry_router",
+    "phase": "other",
+    "start_offset_s": 0.090063,
+    "duration_s": 0.016846,
+    "state": "ran"
+   },
+   {
+    "node": "assess_from_source",
+    "phase": "other",
+    "start_offset_s": 0.134632,
+    "duration_s": 0.016104,
+    "state": "ran"
+   },
+   {
+    "node": "level_gate",
+    "phase": "other",
+    "start_offset_s": 0.171951,
+    "duration_s": 0.017527,
+    "state": "ran"
+   },
+   {
+    "node": "intent_router",
+    "phase": "other",
+    "start_offset_s": 0.208665,
+    "duration_s": 0.018065,
+    "state": "ran"
+   },
+   {
+    "node": "plan_lesson",
+    "phase": "author",
+    "start_offset_s": 0.255096,
+    "duration_s": null,
+    "state": "ran"
+   }
+  ],
+  "model_calls": [
+   {
+    "id": 58,
+    "created_at": "2026-11-28T15:39:24.311423Z",
+    "node": "lesson.plan",
+    "provider": "fake",
+    "model": "fake-model",
+    "attempt": 1,
+    "fallback_index": 0,
+    "status": "fatal_error",
+    "outcome": "failed",
+    "latency_s": 0.006,
+    "tokens_in": null,
+    "tokens_out": null,
+    "tool_calls": 0,
+    "cost": null,
+    "error": "OpenAIAuthenticationError(\"Error code: 401 - {'error': {'message': 'Incorrect API key provided.', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}\")",
+    "rejected_output": "",
+    "rejection": ""
+   }
+  ],
+  "can_retry": true,
+  "can_cancel": false
+ }
+}

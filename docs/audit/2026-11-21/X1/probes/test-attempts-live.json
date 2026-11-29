@@ -1,0 +1,39 @@
+{
+ "request": "GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempts": [
+   {
+    "id": "c004f4a1-0fab-4bb2-bd79-851557947e45",
+    "attempt_no": 1,
+    "status": "graded",
+    "awarded": 11,
+    "available": 20,
+    "percent": 55,
+    "band": "normal",
+    "duration_s": 36,
+    "submitted_at": "2026-11-28T15:37:19.816031Z"
+   }
+  ],
+  "trend": {
+   "series": [
+    {
+     "attempt_no": 1,
+     "awarded": 11,
+     "available": 20,
+     "percent": 55,
+     "delta_previous": null,
+     "delta_best": null
+    }
+   ],
+   "best_attempt_no": 1
+  }
+ }
+}

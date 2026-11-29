@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1/cancel",
+ "persona": "weekly",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That run has already ended.",
+  "code": "run_ended"
+ }
+}

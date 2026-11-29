@@ -1,0 +1,157 @@
+{
+ "request": "GET /api/credits/transactions",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": 26,
+    "kind": "adjusted",
+    "text": "16 credits added by Socra",
+    "amount": 16,
+    "balance_after": 300,
+    "created_at": "2026-11-28T15:29:37.792701Z",
+    "subject": null
+   },
+   {
+    "id": 22,
+    "kind": "used",
+    "text": "Used 2 credits for \u201cBinary search\u201d",
+    "amount": 0,
+    "balance_after": 284,
+    "created_at": "2026-11-28T15:29:33.295470Z",
+    "subject": {
+     "kind": "quiz",
+     "id": "7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 21,
+    "kind": "reserved",
+    "text": "Reserved 2 credits for \u201cBinary search\u201d",
+    "amount": -2,
+    "balance_after": 284,
+    "created_at": "2026-11-28T15:29:32.939275Z",
+    "subject": {
+     "kind": "quiz",
+     "id": "7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 20,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cBinary search\u201d",
+    "amount": 0,
+    "balance_after": 286,
+    "created_at": "2026-11-28T15:29:32.262760Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 19,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cBinary search\u201d",
+    "amount": -3,
+    "balance_after": 286,
+    "created_at": "2026-11-28T15:29:31.868912Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 18,
+    "kind": "used",
+    "text": "Used 2 credits for \u201cBinary search\u201d",
+    "amount": 0,
+    "balance_after": 289,
+    "created_at": "2026-11-28T15:29:31.083268Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 17,
+    "kind": "reserved",
+    "text": "Reserved 2 credits for \u201cBinary search\u201d",
+    "amount": -2,
+    "balance_after": 289,
+    "created_at": "2026-11-28T15:29:30.802719Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 16,
+    "kind": "earned",
+    "text": "Earned 1 credit for studying today",
+    "amount": 1,
+    "balance_after": 291,
+    "created_at": "2026-11-28T15:29:30.640565Z",
+    "subject": null
+   },
+   {
+    "id": 15,
+    "kind": "used",
+    "text": "Used 10 credits for \u201cBinary search\u201d",
+    "amount": 0,
+    "balance_after": 290,
+    "created_at": "2026-11-28T15:29:30.626269Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 14,
+    "kind": "reserved",
+    "text": "Reserved 10 credits for \u201cBinary search\u201d",
+    "amount": -10,
+    "balance_after": 290,
+    "created_at": "2026-11-28T15:27:26.089503Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+     "title": "Binary search"
+    }
+   },
+   {
+    "id": 13,
+    "kind": "adjusted",
+    "text": "270 credits added by Socra",
+    "amount": 270,
+    "balance_after": 300,
+    "created_at": "2026-11-28T15:27:26.061747Z",
+    "subject": null
+   },
+   {
+    "id": 12,
+    "kind": "earned",
+    "text": "Welcome gift: 30 credits",
+    "amount": 30,
+    "balance_after": 30,
+    "created_at": "2026-11-28T15:27:26.039715Z",
+    "subject": null
+   }
+  ]
+ }
+}

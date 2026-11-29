@@ -1,0 +1,20 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "history",
+ "body_sent": {},
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "topic": [
+    "This field is required."
+   ]
+  }
+ }
+}

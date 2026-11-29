@@ -1,0 +1,9 @@
+{
+ "request": "POST /api/auth/login",
+ "status": 401,
+ "set_cookie": [],
+ "response": {
+  "detail": "Invalid email or password.",
+  "code": "invalid_credentials"
+ }
+}

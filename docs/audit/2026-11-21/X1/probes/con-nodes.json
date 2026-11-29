@@ -1,0 +1,708 @@
+{
+ "request": "GET /api/console/nodes",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "phases": [
+   {
+    "phase": "diagnose",
+    "nodes": [
+     {
+      "key": "diagnostic.generate",
+      "phase": "diagnose",
+      "description": "10-question diagnostic across five difficulty bands plus a 5-question prerequisite quiz.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 8192,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "diagnostic.review",
+      "phase": "diagnose",
+      "description": "Judge: are diagnostic questions independent and correctly banded?",
+      "optional": true,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 2048,
+      "min_context": 32000,
+      "enabled": false,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "learner.assess",
+      "phase": "diagnose",
+      "description": "Turn quiz results and profile into a learner assessment (level, gaps, start point).",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 2048,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "prerequisites.plan",
+      "phase": "diagnose",
+      "description": "List what a Beginner who took no quiz should learn first (3 to 6 prerequisites).",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 2048,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "study.generate",
+      "phase": "diagnose",
+      "description": "Cheat sheet, revision sheet or practice sheet for learners who already know the topic.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 16384,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "phase": "author",
+    "nodes": [
+     {
+      "key": "lesson.plan",
+      "phase": "author",
+      "description": "Plan the three lesson pages and say whether the topic is quantitative.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 8192,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "page.generate",
+      "phase": "author",
+      "description": "Write one content page (introduction, core or advanced).",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 16384,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "test.generate",
+      "phase": "author",
+      "description": "Write one batch of test questions, one for each cell it is given (MCQ, MSQ, numerical, short, long).",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 16384,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "interactive.plan",
+      "phase": "author",
+      "description": "Decide which interactives and media each page gets.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 4096,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "media.search",
+      "phase": "author",
+      "description": "Tool-calling agent that searches openly licensed images and GIFs.",
+      "optional": false,
+      "output": "tools",
+      "requires": [
+       "tool_calling"
+      ],
+      "min_output_tokens": 2048,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": 6,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "media.verify",
+      "phase": "author",
+      "description": "Vision check: does the image show what the spec describes?",
+      "optional": true,
+      "output": "structured",
+      "requires": [
+       "structured_output",
+       "vision"
+      ],
+      "min_output_tokens": 1024,
+      "min_context": 32000,
+      "enabled": false,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "interactive.generate",
+      "phase": "author",
+      "description": "Write one self-contained interactive React component.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 16384,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "alignment.judge",
+      "phase": "author",
+      "description": "Check content and interactives against the topic and the learner's level.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 4096,
+      "min_context": 64000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "phase": "build",
+    "nodes": [
+     {
+      "key": "page.compile",
+      "phase": "build",
+      "description": "Compile one page to TSX that renders the injected lesson data.",
+      "optional": false,
+      "output": "text",
+      "requires": [],
+      "min_output_tokens": 32768,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "code.repair",
+      "phase": "build",
+      "description": "Fix TSX that failed static, security or render checks.",
+      "optional": false,
+      "output": "text",
+      "requires": [],
+      "min_output_tokens": 32768,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "phase": "post",
+    "nodes": [
+     {
+      "key": "runtime.repair",
+      "phase": "post",
+      "description": "Fix TSX that threw in the learner's browser.",
+      "optional": false,
+      "output": "text",
+      "requires": [],
+      "min_output_tokens": 32768,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     },
+     {
+      "key": "test.grade",
+      "phase": "post",
+      "description": "Grade short, long and code answers against the model answer or rubric.",
+      "optional": false,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 4096,
+      "min_context": 32000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 2,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "phase": "quiz",
+    "nodes": [
+     {
+      "key": "topic.traits",
+      "phase": "quiz",
+      "description": "Judge a topic for the quick quiz wizard: is it mainly calculation, is it programming?",
+      "optional": true,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 1024,
+      "min_context": 8000,
+      "enabled": true,
+      "reasoning_effort": "none",
+      "max_attempts": 1,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": [
+       {
+        "model": 1,
+        "model_label": "fake/fake-model",
+        "enabled": true,
+        "max_retries": 1,
+        "overrides": {
+         "params": {},
+         "reasoning_effort": ""
+        },
+        "max_output_tokens": null,
+        "timeout_s": null,
+        "structured_mode": "",
+        "fall_through_on": [],
+        "price": null,
+        "problems": []
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "phase": "onboarding",
+    "nodes": [
+     {
+      "key": "onboarding.suggest_topics",
+      "phase": "onboarding",
+      "description": "Suggest first topics when the curated catalogue has no match, and translate the catalogue's topics.",
+      "optional": true,
+      "output": "structured",
+      "requires": [
+       "structured_output"
+      ],
+      "min_output_tokens": 2048,
+      "min_context": 8000,
+      "enabled": true,
+      "reasoning_effort": "low",
+      "max_attempts": 1,
+      "max_tool_steps": null,
+      "timeout_s": 60,
+      "params_override": {},
+      "bindings": []
+     }
+    ]
+   }
+  ]
+ }
+}

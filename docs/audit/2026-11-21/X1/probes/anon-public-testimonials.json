@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/public/testimonials",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "public, max-age=30"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "testimonials": []
+ }
+}

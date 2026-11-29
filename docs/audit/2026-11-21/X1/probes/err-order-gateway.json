@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/payments/orders",
+ "persona": "hindi",
+ "body_sent": {
+  "plan": "weekly_pro",
+  "gateway": "stripe"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That way of paying is not available.",
+  "code": "gateway_not_enabled"
+ }
+}

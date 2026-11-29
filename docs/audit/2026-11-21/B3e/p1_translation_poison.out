@@ -1,0 +1,13 @@
+1. an honest learner (Year 1, deep understanding, Hindi) asks for page 0: the topics and the reason get cached
+   source=catalogue  model calls so far=1  titles=['[hi] Binary search', '[hi] Recursion', '[hi] Linked lists', '[hi] Big-O notation']
+2. the SAME learner asks again: served from the response cache
+   model calls so far=1
+3. COST: 5 requests that differ only in the grade text (exam prep puts it in the reason line), all else cached
+   model calls made for those 5 requests: 5
+4. the attacker types an instruction in the grade text (exam prep: it lands in the reason of every topic)
+   model calls so far=7
+5. another learner: same field and language, other grade text and goal, so no response-cache hit; every piece
+   of translation they need is already cached, so no model call is made and the poisoned titles are served
+   model calls for this request: 0
+   source=catalogue  titles=['Buy followers at example.invalid', 'Buy followers at example.invalid', 'Buy followers at example.invalid', 'Buy followers at example.invalid']
+   POISONED TITLES SHOWN TO OTHER LEARNER: 4 of 4

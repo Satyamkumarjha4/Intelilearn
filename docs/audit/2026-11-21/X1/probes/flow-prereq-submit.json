@@ -1,0 +1,55 @@
+{
+ "request": "POST /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/diagnostic/attempt",
+ "persona": "pro-plus",
+ "body_sent": {
+  "answers": {
+   "q1": "dont_know",
+   "q2": "dont_know",
+   "q3": "dont_know",
+   "q4": "dont_know",
+   "q5": "dont_know",
+   "q6": "dont_know",
+   "q7": "dont_know",
+   "q8": "dont_know",
+   "q9": "dont_know",
+   "q10": "dont_know"
+  }
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "result": {
+   "correct": 0,
+   "total": 10,
+   "dont_know": 10,
+   "by_band": {
+    "basic": [
+     0,
+     2
+    ],
+    "easy_moderate": [
+     0,
+     2
+    ],
+    "moderate": [
+     0,
+     2
+    ],
+    "moderate_hard": [
+     0,
+     2
+    ],
+    "hard": [
+     0,
+     2
+    ]
+   },
+   "route": "prerequisite"
+  },
+  "run_id": "efcf7cc1-8a41-43f0-83fd-6ba998de0c19"
+ }
+}

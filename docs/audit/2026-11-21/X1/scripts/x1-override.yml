@@ -1,0 +1,17 @@
+services:
+  sandbox-build:
+    image: socra-audit-backend:latest
+    command: ["true"]
+    volumes: !reset []
+  backend:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+  worker:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+  fake-llm:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"

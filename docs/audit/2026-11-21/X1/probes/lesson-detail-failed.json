@@ -1,0 +1,59 @@
+{
+ "request": "GET /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f",
+ "persona": "weekly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "93d6c860-3174-490b-99ec-d1e3c875992f",
+  "topic": "Failing topic",
+  "stage": "failed",
+  "route": "lesson",
+  "title": "",
+  "level": "foundation",
+  "entry": "self_rating",
+  "intent": "lesson",
+  "sheets_only": false,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:39:24.015130Z",
+  "updated_at": "2026-11-28T15:39:24.340591Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 0,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "self_rating",
+  "self_rating": 3.0,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan failed: fake/fake-model: OpenAIAuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided.', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}",
+  "warnings": [],
+  "assessment": {
+   "level": "foundation",
+   "source": "self_rating",
+   "known_concepts": [],
+   "gaps": [],
+   "start_point": "Begin with the basics the learner has probably met, then move quickly to the core ideas.",
+   "confidence": "low"
+  },
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": null,
+   "prerequisite": null
+  },
+  "materials": []
+ }
+}

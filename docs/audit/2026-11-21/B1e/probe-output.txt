@@ -1,0 +1,11 @@
+# exc_probe.py
+Http404: 404 {'detail': 'No Lesson matches the given query.', 'code': 'error'}
+Django PermissionDenied: 403 {'detail': 'You do not have permission to perform this action.', 'code': 'error'}
+nested: 400 {'detail': 'Please correct the highlighted fields.', 'code': 'invalid', 'fields': {'source': ["{'a': [ErrorDetail(string='This field is required.', code='required')]}"], 'items': ["{0: {'a': [ErrorDetail(string='A valid integer is required.', code='invalid')]}}"]}}
+list ValidationError: 400 {'detail': 'one', 'code': 'invalid'}
+# quiz_probe.py
+{'detail': 'Please correct the highlighted fields.', 'code': 'invalid', 'fields': {'source': ["{'topic': [ErrorDetail(string='Ensure this field has at least 2 characters.', code='min_length')]}"]}}
+'p@ss:word' -> HOST db PASSWORD ok
+'a/b' ERROR ValueError Port could not be cast to integer value as 'a'
+'x#y?z' -> HOST db PASSWORD ok
+'pa/ss@w' ERROR ValueError Port could not be cast to integer value as 'pa'

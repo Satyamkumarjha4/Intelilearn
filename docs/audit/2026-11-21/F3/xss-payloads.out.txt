@@ -1,0 +1,51 @@
+bun test v1.3.2 (b131639c)
+
+components/xss-payloads.test.tsx:
+raw_script               -> inert  &lt;script&gt;alert(1)&lt;/script&gt;</div>
+raw_img_onerror          -> inert  &lt;img src=x onerror=alert(1)&gt;</div>
+raw_svg_onload           -> inert  &lt;svg onload=alert(1)&gt;</div>
+raw_iframe               -> inert  &lt;iframe src=javascript:alert(1)&gt;&lt;/iframe&gt;</div>
+raw_a_js                 -> inert  <p>&lt;a href=&quot;javascript:alert(1)&quot;&gt;x&lt;/a&gt;</p></div>
+md_link_js               -> inert  <p><a href="">x</a></p></div>
+md_link_js_case          -> inert  <p><a href="">x</a></p></div>
+md_link_js_tab           -> inert  <p>[x](java	script:alert(1))</p></div>
+md_link_js_entity        -> inert  <p><a href="">x</a></p></div>
+md_link_js_angle         -> inert  <p><a href="">x</a></p></div>
+md_link_data             -> inert  <p><a href="">x</a></p></div>
+md_link_vbscript         -> inert  <p><a href="">x</a></p></div>
+md_autolink_js           -> inert  <p><a href="">javascript:alert(1)</a></p></div>
+md_refdef_js             -> inert  <p><a href="">x</a></p></div>
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+md_img_js                -> inert  <p><img alt="x"/></p></div>
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+md_img_data_svg          -> inert  <p><img alt="x"/></p></div>
+md_img_remote            -> FINDINGS <link>  <link rel="preload" as="image" href="https://evil.example/track.png"/><div class="flex flex-col gap-2 [&amp;_code]:rounded [&amp;_code]:bg-muted [&amp
+md_link_remote           -> inert  <p><a href="https://evil.example/phish">x</a></p></div>
+katex_href_js            -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+katex_url_js             -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+katex_href_https         -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+katex_includegraphics    -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]
+katex_htmlClass          -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]
+katex_htmlStyle          -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+LaTeX-incompatible input and strict mode is set to 'warn': HTML extension is disabled on strict mode [htmlExtension]
+katex_htmlData           -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+katex_text_html          -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>&lt;img src=x onerror=alert
+katex_text_script        -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>&lt;/span&gt;&lt;script&gt;
+katex_error_title        -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle mathcolor="#cc0000"><mtext
+katex_style_color        -> inert  <p><span class="katex-error" title="ParseError: KaTeX parse error: Invalid color: &#x27;red;background:url(//evil.example)&#x27; at position 11: \text
+katex_unicode_escape     -> inert  <p><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">&lt;</mi>
+fence_html               -> inert  <pre><code class="language-html">&lt;script&gt;alert(1)&lt;/script&gt;
+</code></pre></div>
+inline_entity            -> inert  <p>&lt;script&gt;alert(1)&lt;/script&gt;</p></div>
+html_comment_break       -> inert  &lt;!-- --&gt;&lt;script&gt;alert(1)&lt;/script&gt;</div>
+setext_html              -> inert  <p>a</p>
+&lt;details open ontoggle=alert(1)&gt;</div>
+IMG  <link rel="preload" as="image" href="https://evil.example/track.png"/><div class="flex flex-col gap-2 [&amp;_code]:rounded [&amp;_code]:bg-muted [&amp;_code]:px-1 [&amp;_code]:font-mono [&amp;_code]:text-[0.9em] [&amp;_ol]:list-decimal [&amp;_ol]:pl-5 [&amp;_pre]:overflow-x-auto [&amp;_pre]:rounded-lg [&amp;_pre]:bg-muted [&amp;_pre]:p-3 [&amp;_ul]:list-disc [&amp;_ul]:pl-5"><p><img src="https://evil.example/track.png" alt="x"/></p></div>
+LINK <div class="flex flex-col gap-2 [&amp;_code]:rounded [&amp;_code]:bg-muted [&amp;_code]:px-1 [&amp;_code]:font-mono [&amp;_code]:text-[0.9em] [&amp;_ol]:list-decimal [&amp;_ol]:pl-5 [&amp;_pre]:overflow-x-auto [&amp;_pre]:rounded-lg [&amp;_pre]:bg-muted [&amp;_pre]:p-3 [&amp;_ul]:list-disc [&amp;_ul]:pl-5"><p><a href="https://evil.example/phish">x</a></p></div>
+
+ 2 pass
+ 0 fail
+ 3 expect() calls
+Ran 2 tests across 1 file. [211.00ms]

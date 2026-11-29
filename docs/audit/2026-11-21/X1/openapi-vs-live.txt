@@ -1,0 +1,497 @@
+[ok] anon-auth-captcha GET /api/auth/captcha -> /api/auth/captcha
+[nodoc] anon-auth-csrf GET /api/auth/csrf -> /api/auth/csrf
+      status 204 not documented (documented: ['204'])
+[nodoc] anon-auth-me-401 GET /api/auth/me -> /api/auth/me
+      status 401 not documented (documented: ['200'])
+[ok] anon-auth-providers GET /api/auth/providers -> /api/auth/providers
+[nodoc] anon-auth-refresh-401 POST /api/auth/refresh -> /api/auth/refresh
+      status 403 not documented (documented: ['200', '401'])
+[nodoc] anon-balance-401 GET /api/credits/balance -> /api/credits/balance
+      status 401 not documented (documented: ['200'])
+[nodoc] anon-console-overview GET /api/console/overview -> /api/console/overview
+      status 404 not documented (documented: ['200'])
+[nodoc] anon-lessons-401 GET /api/lessons -> /api/lessons
+      status 401 not documented (documented: ['200'])
+[nodoc] anon-logout POST /api/auth/logout -> /api/auth/logout
+      status 403 not documented (documented: ['204'])
+[nodoc] anon-oauth-finish-get GET /api/auth/oauth/finish -> /api/auth/oauth/finish
+      status 404 not documented (documented: ['200', '404'])
+[ok] anon-profile-options GET /api/profile/options -> /api/profile/options
+[ok] anon-public-pricing GET /api/public/pricing -> /api/public/pricing
+[ok] anon-public-testimonials GET /api/public/testimonials -> /api/public/testimonials
+[ok] auth-forgot POST /api/auth/password/forgot -> /api/auth/password/forgot
+[ok] auth-me-newuser GET /api/auth/me -> /api/auth/me
+[ok] auth-me GET /api/auth/me -> /api/auth/me
+[ok] auth-oauth-finish-get GET /api/auth/oauth/finish -> /api/auth/oauth/finish
+[ok] auth-oauth-finish-post POST /api/auth/oauth/finish -> /api/auth/oauth/finish
+[ok] auth-register-cookies POST /api/auth/register -> /api/auth/register
+[ok] auth-register POST /api/auth/register -> /api/auth/register
+[nodoc] auth-resend-cooldown POST /api/auth/verify/resend -> /api/auth/verify/resend
+      status 429 not documented (documented: ['202', '429'])
+[ok] auth-verify-ok POST /api/auth/verify -> /api/auth/verify
+[ok] cancel-lesson-create POST /api/lessons -> /api/lessons
+[ok] con-abuse GET /api/console/abuse -> /api/console/abuse
+[ok] con-audit GET /api/console/audit -> /api/console/audit
+[ok] con-auth-settings GET /api/console/auth-settings -> /api/console/auth-settings
+[ok] con-credits GET /api/console/credits -> /api/console/credits
+[ok] con-erasure GET /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/erasure -> /api/console/learners/{learner_id}/erasure
+[ok] con-flow-settings GET /api/console/flow-settings -> /api/console/flow-settings
+[bad] con-learners GET /api/console/learners -> /api/console/learners
+      results/0: 'next' is a required property
+      results/0: 'previous' is a required property
+      results/0: 'results' is a required property
+      results/0: 'summary' is a required property
+      results/1: 'next' is a required property
+      results/1: 'previous' is a required property
+      results/1: 'results' is a required property
+      results/1: 'summary' is a required property
+[nodoc] con-m-captcha-bad PUT /api/console/auth-settings -> /api/console/auth-settings
+      status 400 not documented (documented: ['200'])
+[nodoc] con-m-captcha-on PUT /api/console/auth-settings -> /api/console/auth-settings
+      status 409 not documented (documented: ['200'])
+[nodoc] con-m-erase-bad DELETE /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/erasure -> /api/console/learners/{learner_id}/erasure
+      status 400 not documented (documented: ['200', '409'])
+[nodoc] con-m-erase-staff DELETE /api/console/learners/101119a2-2372-48de-85ca-1744deae102d/erasure -> /api/console/learners/{learner_id}/erasure
+      status 409 not documented (documented: ['200', '409'])
+[nodoc] con-m-flow-bad PATCH /api/console/flow-settings -> /api/console/flow-settings
+      status 400 not documented (documented: ['200'])
+[ok] con-m-flow-patch PATCH /api/console/flow-settings -> /api/console/flow-settings
+[ok] con-m-flow-sources PATCH /api/console/flow-settings -> /api/console/flow-settings
+[nodoc] con-m-markfailed-404 POST /api/console/refunds/9999/mark-failed -> /api/console/refunds/{attempt_id}/mark-failed
+      status 404 not documented (documented: ['200', '409'])
+[nodoc] con-m-model-create-bad POST /api/console/models -> /api/console/models
+      status 400 not documented (documented: ['201'])
+[ok] con-m-model-create POST /api/console/models -> /api/console/models
+[nodoc] con-m-model-delete-inuse DELETE /api/console/models/1 -> /api/console/models/{model_id}
+      status 409 not documented (documented: ['204', '404', '409'])
+[nodoc] con-m-model-patch-bad PATCH /api/console/models/1 -> /api/console/models/{model_id}
+      status 400 not documented (documented: ['200', '404'])
+[ok] con-m-model-patch PATCH /api/console/models/1 -> /api/console/models/{model_id}
+[ok] con-m-model-probe POST /api/console/models/1/probe -> /api/console/models/{model_id}/probe
+[ok] con-m-plan-patch PATCH /api/console/credits/plans/one_time -> /api/console/credits/plans/{key}
+[nodoc] con-m-price-404 PATCH /api/console/credits/prices/nope -> /api/console/credits/prices/{key}
+      status 404 not documented (documented: ['200'])
+[nodoc] con-m-price-bad PATCH /api/console/credits/prices/followup.advanced -> /api/console/credits/prices/{key}
+      status 400 not documented (documented: ['200'])
+[ok] con-m-price-patch PATCH /api/console/credits/prices/followup.advanced -> /api/console/credits/prices/{key}
+[nodoc] con-m-profile-preview-404 POST /api/console/profiles/zzz/preview -> /api/console/profiles/{name}/preview
+      status 404 not documented (documented: ['200', '404'])
+[bad] con-m-profile-preview POST /api/console/profiles/default/preview -> /api/console/profiles/{name}/preview
+      $: '(truncated: the real response is 70 KB; ProfilePreview shape checked in memory, see report)' is not of type 'object'
+[nodoc] con-m-provider-404 PATCH /api/console/providers/nope -> /api/console/providers/{key}
+      status 404 not documented (documented: ['200', '404'])
+[nodoc] con-m-provider-bad PATCH /api/console/providers/fake -> /api/console/providers/{key}
+      status 400 not documented (documented: ['200', '404'])
+[ok] con-m-provider-patch PATCH /api/console/providers/fake -> /api/console/providers/{key}
+[nodoc] con-m-refund-badamount POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund -> /api/console/payments/{order_id}/refund
+      status 400 not documented (documented: ['200', '409'])
+[nodoc] con-m-refund-notfulfilled POST /api/console/payments/45fc38f5-a042-470d-ab9b-9463f80f63b3/refund -> /api/console/payments/{order_id}/refund
+      status 409 not documented (documented: ['200', '409'])
+[ok] con-m-refund-ok POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund -> /api/console/payments/{order_id}/refund
+[nodoc] con-m-refund-toomuch POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund -> /api/console/payments/{order_id}/refund
+      status 409 not documented (documented: ['200', '409'])
+[nodoc] con-m-settings-bad PATCH /api/console/credits/settings -> /api/console/credits/settings
+      status 400 not documented (documented: ['200'])
+[ok] con-m-settings-patch PATCH /api/console/credits/settings -> /api/console/credits/settings
+[nodoc] con-m-signup-approve-short POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/approve -> /api/console/signups/{signup_id}/approve
+      status 400 not documented (documented: ['200'])
+[ok] con-m-signup-approve POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/approve -> /api/console/signups/{signup_id}/approve
+[ok] con-m-signup-resend POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/resend -> /api/console/signups/{signup_id}/resend
+[ok] con-m-signup-unlock POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/unlock -> /api/console/signups/{signup_id}/unlock
+[nodoc] con-m-testimonial-bad PATCH /api/console/testimonials/1 -> /api/console/testimonials/{testimonial_id}
+      status 400 not documented (documented: ['200', '400'])
+[ok] con-m-testimonial-create POST /api/console/testimonials -> /api/console/testimonials
+[nodoc] con-m-testimonial-delete-404 DELETE /api/console/testimonials/999999 -> /api/console/testimonials/{testimonial_id}
+      status 404 not documented (documented: ['204'])
+[nodoc] con-m-testimonial-delete DELETE /api/console/testimonials/1 -> /api/console/testimonials/{testimonial_id}
+      status 204 not documented (documented: ['204'])
+[ok] con-m-testimonial-patch PATCH /api/console/testimonials/1 -> /api/console/testimonials/{testimonial_id}
+[nodoc] con-m-testimonial-reorder-bad POST /api/console/testimonials/reorder -> /api/console/testimonials/reorder
+      status 400 not documented (documented: ['200', '400'])
+[ok] con-m-testimonial-reorder POST /api/console/testimonials/reorder -> /api/console/testimonials/reorder
+[nodoc] con-m-verif-mark-short POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification/mark-verified -> /api/console/learners/{learner_id}/verification/mark-verified
+      status 400 not documented (documented: ['200', '409'])
+[nodoc] con-m-verif-resend POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification/resend -> /api/console/learners/{learner_id}/verification/resend
+      status 409 not documented (documented: ['200', '409'])
+[nodoc] con-m-verif-unlock POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification/unlock -> /api/console/learners/{learner_id}/verification/unlock
+      status 409 not documented (documented: ['200', '409'])
+[nodoc] con-m-wallet-adjust-bad POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust -> /api/console/learners/{learner_id}/wallet/adjust
+      status 400 not documented (documented: ['200'])
+[nodoc] con-m-wallet-adjust-huge POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust -> /api/console/learners/{learner_id}/wallet/adjust
+      status 400 not documented (documented: ['200'])
+[ok] con-m-wallet-adjust-replay POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust -> /api/console/learners/{learner_id}/wallet/adjust
+[ok] con-m-wallet-adjust POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust -> /api/console/learners/{learner_id}/wallet/adjust
+[ok] con-m-wallet-exempt PATCH /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet -> /api/console/learners/{learner_id}/wallet
+[ok] con-models GET /api/console/models -> /api/console/models
+[ok] con-nodes GET /api/console/nodes -> /api/console/nodes
+[ok] con-overview-30d GET /api/console/overview?range=30d -> /api/console/overview
+[ok] con-overview-today GET /api/console/overview?range=today -> /api/console/overview
+[ok] con-overview GET /api/console/overview -> /api/console/overview
+[bad] con-payments GET /api/console/payments -> /api/console/payments
+      results/0: 'next' is a required property
+      results/0: 'previous' is a required property
+      results/0: 'results' is a required property
+      results/0: 'summary' is a required property
+      results/1: 'next' is a required property
+      results/1: 'previous' is a required property
+      results/1: 'results' is a required property
+      results/1: 'summary' is a required property
+[ok] con-profiles GET /api/console/profiles -> /api/console/profiles
+[ok] con-providers GET /api/console/providers -> /api/console/providers
+[ok] con-revenue GET /api/console/revenue -> /api/console/revenue
+[ok] con-run-detail-failed GET /api/console/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1 -> /api/console/runs/{run_id}
+[ok] con-run-detail GET /api/console/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1 -> /api/console/runs/{run_id}
+[ok] con-runs-filtered GET /api/console/runs?status=failed,succeeded&graph=flow,quick_quiz -> /api/console/runs
+[ok] con-runs-page GET /api/console/runs?page_size=2 -> /api/console/runs
+[ok] con-runs-page2 GET /api/console/runs?page_size=2 -> /api/console/runs
+[ok] con-runs GET /api/console/runs -> /api/console/runs
+[ok] con-shortfalls GET /api/console/payments/shortfalls -> /api/console/payments/shortfalls
+[bad] con-signups-live GET /api/console/signups -> /api/console/signups
+      results/0: 'next' is a required property
+      results/0: 'previous' is a required property
+      results/0: 'results' is a required property
+      results/1: 'next' is a required property
+      results/1: 'previous' is a required property
+      results/1: 'results' is a required property
+      results/2: 'next' is a required property
+      results/2: 'previous' is a required property
+[ok] con-signups GET /api/console/signups -> /api/console/signups
+[ok] con-testimonials GET /api/console/testimonials -> /api/console/testimonials
+[ok] con-usage-custom GET /api/console/usage?range=custom&start=2026-11-01&end=2026-11-28 -> /api/console/usage
+[ok] con-usage GET /api/console/usage -> /api/console/usage
+[ok] con-verification GET /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification -> /api/console/learners/{learner_id}/verification
+[ok] con-wallet GET /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet -> /api/console/learners/{learner_id}/wallet
+[ok] credits-balance GET /api/credits/balance -> /api/credits/balance
+[ok] credits-notices-monthly GET /api/credits/notices -> /api/credits/notices
+[ok] credits-notices-weekly GET /api/credits/notices -> /api/credits/notices
+[ok] credits-notices GET /api/credits/notices -> /api/credits/notices
+[ok] credits-plans-monthly GET /api/credits/plans -> /api/credits/plans
+[ok] credits-plans-weekly GET /api/credits/plans -> /api/credits/plans
+[ok] credits-plans GET /api/credits/plans -> /api/credits/plans
+[ok] credits-retry-quote-failed GET /api/credits/retry-quote?lesson=93d6c860-3174-490b-99ec-d1e3c875992f -> /api/credits/retry-quote
+[ok] credits-retry-quote GET /api/credits/retry-quote?lesson=7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e -> /api/credits/retry-quote
+[ok] credits-streak-streak GET /api/credits/streak -> /api/credits/streak
+[ok] credits-streak GET /api/credits/streak -> /api/credits/streak
+[ok] credits-transactions-hindi GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions-monthly GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions-new-learner GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions-pro-plus GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions-streak GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions-weekly GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-transactions GET /api/credits/transactions -> /api/credits/transactions
+[ok] credits-wallet-monthly GET /api/credits/wallet -> /api/credits/wallet
+[ok] credits-wallet-weekly GET /api/credits/wallet -> /api/credits/wallet
+[ok] credits-wallet GET /api/credits/wallet -> /api/credits/wallet
+[nodoc] csrf-origin-http___127_0_0_1_7300 POST /api/lessons -> /api/lessons
+      status 403 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] csrf-origin-http___localhost_7300 POST /api/lessons -> /api/lessons
+      status 429 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] csrf-origin-https___app_example_test POST /api/lessons -> /api/lessons
+      status 403 not documented (documented: ['202', '400', '409', '503'])
+[ok] dup-lesson-create-1 POST /api/lessons -> /api/lessons
+[ok] dup-lesson-create-2 POST /api/lessons -> /api/lessons
+[ok] dup-quiz-create-1 POST /api/quick-quizzes -> /api/quick-quizzes
+[ok] dup-quiz-create-2 POST /api/quick-quizzes -> /api/quick-quizzes
+[ok] dup-retake-1 POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] dup-retake-2 POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] dup-retake-3 POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[nopath] err-500-login-list POST /api/auth/login (body is a JSON list) -> None
+[nodoc] err-auth-login-unverified POST /api/auth/login -> /api/auth/login
+      status 401 not documented (documented: ['200', '401', '403'])
+[nodoc] err-auth-register-bad POST /api/auth/register -> /api/auth/register
+      status 400 not documented (documented: ['202'])
+[nodoc] err-auth-register-disposable POST /api/auth/register -> /api/auth/register
+      status 400 not documented (documented: ['202'])
+[nodoc] err-auth-register-weakpw POST /api/auth/register -> /api/auth/register
+      status 400 not documented (documented: ['202'])
+[nodoc] err-auth-reset-invalid POST /api/auth/password/reset -> /api/auth/password/reset
+      status 400 not documented (documented: ['200', '400'])
+[nodoc] err-auth-reset-weak POST /api/auth/password/reset -> /api/auth/password/reset
+      status 400 not documented (documented: ['200', '400'])
+[nodoc] err-auth-verify-wrong POST /api/auth/verify -> /api/auth/verify
+      status 400 not documented (documented: ['200', '400'])
+[nodoc] err-calibration-after-done POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+      status 409 not documented (documented: ['200', '409'])
+[ok] err-calibration-get-after-done GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration -> /api/quick-quizzes/{quiz_id}/calibration
+[nodoc] err-cancel-ended POST /api/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1/cancel -> /api/runs/{run_id}/cancel
+      status 409 not documented (documented: ['202', '409'])
+[nodoc] err-choice-bad POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/choice -> /api/lessons/{lesson_id}/choice
+      status 400 not documented (documented: ['202', '400', '409'])
+[nodoc] err-choice-twice POST /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94/choice -> /api/lessons/{lesson_id}/choice
+      status 409 not documented (documented: ['202', '400', '409'])
+[nodoc] err-choice-wrongstage POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/choice -> /api/lessons/{lesson_id}/choice
+      status 409 not documented (documented: ['202', '400', '409'])
+[nodoc] err-csrf-missing POST /api/lessons -> /api/lessons
+      status 403 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-followup-again POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/followups -> /api/lessons/{lesson_id}/followups
+      status 409 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-followup-badlevel POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/followups -> /api/lessons/{lesson_id}/followups
+      status 400 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-lesson-badid GET /api/lessons/not-a-uuid -> /api/lessons/{lesson_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-lesson-create-badbody POST /api/lessons -> /api/lessons
+      status 400 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-lesson-create-badentry POST /api/lessons -> /api/lessons
+      status 400 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-lesson-create-badtopic POST /api/lessons -> /api/lessons
+      status 400 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-lesson-create-empty POST /api/lessons -> /api/lessons
+      status 400 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err-lesson-missing GET /api/lessons/00000000-0000-0000-0000-000000000000 -> /api/lessons/{lesson_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-material-bogus-kind GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/bogus -> /api/lessons/{lesson_id}/materials/{kind}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-material-missing GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/revision_sheet -> /api/lessons/{lesson_id}/materials/{kind}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-materials-both-partial POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials -> /api/lessons/{lesson_id}/materials
+      status 409 not documented (documented: ['202', '400', '409'])
+[nodoc] err-materials-empty POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials -> /api/lessons/{lesson_id}/materials
+      status 400 not documented (documented: ['202', '400', '409'])
+[nodoc] err-materials-exists POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials -> /api/lessons/{lesson_id}/materials
+      status 409 not documented (documented: ['202', '400', '409'])
+[nodoc] err-materials-practice POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials -> /api/lessons/{lesson_id}/materials
+      status 400 not documented (documented: ['202', '400', '409'])
+[nodoc] err-media-missing GET /api/media/00000000-0000-0000-0000-000000000000 -> /api/media/{asset_id}
+      status 404 not documented (documented: ['200', '404'])
+[nodoc] err-onboarding-suggestions-bad POST /api/onboarding/topic-suggestions -> /api/onboarding/topic-suggestions
+      status 400 not documented (documented: ['200', '400', '429'])
+[nodoc] err-order-badid GET /api/payments/orders/abc -> /api/payments/orders/{order_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-order-badplan POST /api/payments/orders -> /api/payments/orders
+      status 400 not documented (documented: ['201'])
+[nodoc] err-order-gateway POST /api/payments/orders -> /api/payments/orders
+      status 400 not documented (documented: ['201'])
+[nodoc] err-order-min POST /api/payments/orders -> /api/payments/orders
+      status 400 not documented (documented: ['201'])
+[nodoc] err-order-missing GET /api/payments/orders/00000000-0000-0000-0000-000000000000 -> /api/payments/orders/{order_id}
+      status 404 not documented (documented: ['200'])
+[ok] err-order-no-key POST /api/payments/orders -> /api/payments/orders
+[nodoc] err-order-qty POST /api/payments/orders -> /api/payments/orders
+      status 400 not documented (documented: ['201'])
+[nodoc] err-practice-grade POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/practice_sheet/grade -> /api/lessons/{lesson_id}/materials/practice_sheet/grade
+      status 404 not documented (documented: ['200'])
+[nodoc] err-profile-lang PUT /api/profile -> /api/profile
+      status 400 not documented (documented: ['200'])
+[nodoc] err-profile-patch-bad PATCH /api/profile -> /api/profile
+      status 400 not documented (documented: ['200'])
+[nodoc] err-profile-put-empty PUT /api/profile -> /api/profile
+      status 400 not documented (documented: ['200'])
+[nodoc] err-profile-tz-bad PUT /api/profile -> /api/profile
+      status 400 not documented (documented: ['200'])
+[nodoc] err-profile-tz-locked PUT /api/profile -> /api/profile
+      status 409 not documented (documented: ['200'])
+[nodoc] err-quiz-create-code POST /api/quick-quizzes -> /api/quick-quizzes
+      status 400 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err-quiz-create-empty POST /api/quick-quizzes -> /api/quick-quizzes
+      status 400 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err-quiz-create-n4 POST /api/quick-quizzes -> /api/quick-quizzes
+      status 400 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err-quiz-create-numerical-not-allowed POST /api/quick-quizzes -> /api/quick-quizzes
+      status 400 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err-quiz-create-rating POST /api/quick-quizzes -> /api/quick-quizzes
+      status 400 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err-quiz-submit-again POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 409 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-badid POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-badidx POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-junk-99 POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-junk-bool POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-junk-float POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-junk-list POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quiz-submit-junk-values POST /api/lessons/c60e36e5-d743-4182-b5a2-faff5ac1f8d9/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+      status 400 not documented (documented: ['202'])
+[nodoc] err-quote-bad POST /api/credits/quote -> /api/credits/quote
+      status 400 not documented (documented: ['200'])
+[nodoc] err-repair-stale POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/repair -> /api/lessons/{lesson_id}/repair
+      status 409 not documented (documented: ['202', '409'])
+[nodoc] err-restore-404 POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/versions/99/restore -> /api/lessons/{lesson_id}/versions/{number}/restore
+      status 404 not documented (documented: ['200', '404'])
+[nodoc] err-retry-notfailed POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/retry -> /api/lessons/{lesson_id}/retry
+      status 404 not documented (documented: ['202', '409'])
+[ok] err-retry-wronguser-ignored POST /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f/retry -> /api/lessons/{lesson_id}/retry
+[nodoc] err-run-missing GET /api/runs/00000000-0000-0000-0000-000000000000 -> /api/runs/{run_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-sheets-start-attempt POST /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+      status 409 not documented (documented: ['200', '201', '202', '409', '429'])
+[nodoc] err-streak-repair-again POST /api/credits/streak/repair -> /api/credits/streak/repair
+      status 409 not documented (documented: ['200'])
+[nodoc] err-streak-repair-zero POST /api/credits/streak/repair -> /api/credits/streak/repair
+      status 409 not documented (documented: ['200'])
+[ok] err-test-answer-badtype PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t2 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+[nodoc] err-test-answer-locked PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t1 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+      status 409 not documented (documented: ['200', '400', '409'])
+[nodoc] err-test-answer-outofrange PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t2 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+      status 409 not documented (documented: ['200', '400', '409'])
+[nodoc] err-test-answer-sealed PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t9 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+      status 409 not documented (documented: ['200', '400', '409'])
+[nodoc] err-test-answer-unknownq PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/zz -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+      status 400 not documented (documented: ['200', '400', '409'])
+[nodoc] err-test-submit-again POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/submit -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/submit
+      status 409 not documented (documented: ['200', '202', '409'])
+[nopath] err-trailing-slash GET /api/lessons/ -> None
+[nopath] err-unknown-route GET /api/nonexistent -> None
+[nodoc] err-wronguser-attempts GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+      status 404 not documented (documented: ['200'])
+[nodoc] err-wronguser-document GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/document -> /api/lessons/{lesson_id}/document
+      status 404 not documented (documented: ['200', '409'])
+[nodoc] err-wronguser-lesson-delete DELETE /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e -> /api/lessons/{lesson_id}
+      status 404 not documented (documented: ['204'])
+[nodoc] err-wronguser-lesson GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e -> /api/lessons/{lesson_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-wronguser-quiz GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d -> /api/quick-quizzes/{quiz_id}
+      status 404 not documented (documented: ['200'])
+[nodoc] err-wronguser-retry-quote GET /api/credits/retry-quote?lesson=7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e -> /api/credits/retry-quote
+      status 404 not documented (documented: ['200'])
+[nodoc] err402-lesson-create-self POST /api/lessons -> /api/lessons
+      status 402 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err402-lesson-create POST /api/lessons -> /api/lessons
+      status 402 not documented (documented: ['202', '400', '409', '503'])
+[nodoc] err402-quiz-create POST /api/quick-quizzes -> /api/quick-quizzes
+      status 402 not documented (documented: ['202', '400', '404', '409', '429', '503'])
+[nodoc] err429-balance GET /api/credits/balance -> /api/credits/balance
+      status 429 not documented (documented: ['200'])
+[nodoc] err429-login POST /api/auth/login -> /api/auth/login
+      status 429 not documented (documented: ['200', '401', '403'])
+[ok] fail-lesson-create POST /api/lessons -> /api/lessons
+[ok] flow-9741-quiz-diagnostic GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/diagnostic -> /api/lessons/{lesson_id}/quizzes/{kind}
+[ok] flow-9741-quiz-prerequisite GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/prerequisite -> /api/lessons/{lesson_id}/quizzes/{kind}
+[ok] flow-mastery-choice-sheets POST /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94/choice -> /api/lessons/{lesson_id}/choice
+[bad] flow-mastery-detail-awaiting-choice GET /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94 -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+      level_source: '' is not one of ['diagnostic', 'self_rating', 'test_score', 'quiz_result']
+[bad] flow-mastery-detail-sheets GET /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94 -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+      level_source: '' is not one of ['diagnostic', 'self_rating', 'test_score', 'quiz_result']
+[ok] flow-prereq-create POST /api/lessons -> /api/lessons
+[bad] flow-prereq-detail-awaiting GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+      level_source: '' is not one of ['diagnostic', 'self_rating', 'test_score', 'quiz_result']
+[bad] flow-prereq-detail-ready GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[ok] flow-prereq-review GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/diagnostic/review -> /api/lessons/{lesson_id}/quizzes/{kind}/review
+[ok] flow-prereq-review2 GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/prerequisite/review -> /api/lessons/{lesson_id}/quizzes/{kind}/review
+[ok] flow-prereq-submit POST /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+[ok] flow-prereq-submit2 POST /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/prerequisite/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+[ok] flow-sheets-cheat_sheet GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/materials/cheat_sheet -> /api/lessons/{lesson_id}/materials/{kind}
+[ok] flow-sheets-create POST /api/lessons -> /api/lessons
+[bad] flow-sheets-detail GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+      route: '' is not one of ['prerequisite', 'lesson', 'mastery']
+[nodoc] flow-sheets-document GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/document -> /api/lessons/{lesson_id}/document
+      status 409 not documented (documented: ['200', '409'])
+[ok] flow-sheets-revision_sheet GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/materials/revision_sheet -> /api/lessons/{lesson_id}/materials/{kind}
+[nodoc] flow-sheets-test GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/test -> /api/lessons/{lesson_id}/test
+      status 409 not documented (documented: ['200', '409'])
+[ok] flow-sheets-versions GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/versions -> /api/lessons/{lesson_id}/versions
+[ok] followup-foundation POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/followups -> /api/lessons/{lesson_id}/followups
+[ok] idem-lesson-1 POST /api/lessons -> /api/lessons
+[ok] idem-lesson-2 POST /api/lessons -> /api/lessons
+[ok] idem-lesson-3 POST /api/lessons -> /api/lessons
+[bad] lesson-detail-awaiting-diagnostic GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3 -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+      level_source: '' is not one of ['diagnostic', 'self_rating', 'test_score', 'quiz_result']
+      route: '' is not one of ['prerequisite', 'lesson', 'mastery']
+[bad] lesson-detail-cancelled GET /api/lessons/c9dc5eb7-1be0-4d93-a673-49e8e1db8adf -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[bad] lesson-detail-failed GET /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[ok] lesson-detail-followup GET /api/lessons/80003ccb-224f-4b4e-bbb6-2b56256c89e7 -> /api/lessons/{lesson_id}
+[bad] lesson-detail-ready-after-diag GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3 -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[bad] lesson-detail-with-followup GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3 -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[bad] lesson-detail GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e -> /api/lessons/{lesson_id}
+      followup_level: '' is not one of ['foundation', 'advanced']
+[ok] lesson-document GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/document -> /api/lessons/{lesson_id}/document
+[ok] lesson-quiz-diagnostic-live GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic -> /api/lessons/{lesson_id}/quizzes/{kind}
+[nodoc] lesson-quiz-diagnostic GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/quizzes/diagnostic -> /api/lessons/{lesson_id}/quizzes/{kind}
+      status 404 not documented (documented: ['200'])
+[nodoc] lesson-quiz-review GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/quizzes/diagnostic/review -> /api/lessons/{lesson_id}/quizzes/{kind}/review
+      status 404 not documented (documented: ['200'])
+[ok] lesson-repair POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/repair -> /api/lessons/{lesson_id}/repair
+[nodoc] lesson-restore POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/versions/1/restore -> /api/lessons/{lesson_id}/versions/{number}/restore
+      status 404 not documented (documented: ['200', '404'])
+[nodoc] lesson-retry POST /api/lessons/93d6c860-3174-490b-99ec-d1e3c875992f/retry -> /api/lessons/{lesson_id}/retry
+      status 409 not documented (documented: ['202', '409'])
+[ok] lesson-test GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test -> /api/lessons/{lesson_id}/test
+[ok] lesson-versions-live GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/versions -> /api/lessons/{lesson_id}/versions
+[ok] lesson-versions GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/versions -> /api/lessons/{lesson_id}/versions
+[bad] lessons-list GET /api/lessons -> /api/lessons
+      results/0/followup_level: '' is not one of ['foundation', 'advanced']
+[ok] material-cheat_sheet GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/materials/cheat_sheet -> /api/lessons/{lesson_id}/materials/{kind}
+[ok] material-reveal GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/cheat_sheet?reveal=q1 -> /api/lessons/{lesson_id}/materials/{kind}
+[ok] materials-list GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/materials -> /api/lessons/{lesson_id}/materials
+[ok] materials-post-one POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials -> /api/lessons/{lesson_id}/materials
+[ok] onboarding-suggestions POST /api/onboarding/topic-suggestions -> /api/onboarding/topic-suggestions
+[ok] order-create-one-time POST /api/payments/orders -> /api/payments/orders
+[ok] order-create-replay POST /api/payments/orders -> /api/payments/orders
+[ok] order-get GET /api/payments/orders/cc727c2e-182e-44e4-91c5-bc4f0f87e893 -> /api/payments/orders/{order_id}
+[ok] order-pending-1 POST /api/payments/orders -> /api/payments/orders
+[nodoc] order-pending-2 POST /api/payments/orders -> /api/payments/orders
+      status 409 not documented (documented: ['201'])
+[nodoc] order-pending-3 POST /api/payments/orders -> /api/payments/orders
+      status 409 not documented (documented: ['201'])
+[nodoc] order-pending-4 POST /api/payments/orders -> /api/payments/orders
+      status 429 not documented (documented: ['201'])
+[nodoc] order-pending-5 POST /api/payments/orders -> /api/payments/orders
+      status 429 not documented (documented: ['201'])
+[ok] payments-gateways GET /api/payments/gateways -> /api/payments/gateways
+[ok] payments-orders-2 GET /api/payments/orders -> /api/payments/orders
+[ok] payments-orders GET /api/payments/orders -> /api/payments/orders
+[ok] profile-get GET /api/profile -> /api/profile
+[ok] profile-hindi GET /api/profile -> /api/profile
+[ok] profile-put-onboarding PUT /api/profile -> /api/profile
+[ok] profile-put-tz PUT /api/profile -> /api/profile
+[ok] quiz-attempt-graded GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts/800fd7fd-7ba4-43e4-bea5-57eff4203cc1 -> /api/quick-quizzes/{quiz_id}/attempts/{attempt_id}
+[ok] quiz-attempt-open GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts/800fd7fd-7ba4-43e4-bea5-57eff4203cc1 -> /api/quick-quizzes/{quiz_id}/attempts/{attempt_id}
+[ok] quiz-attempts GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d/attempts -> /api/quick-quizzes/{quiz_id}/attempts
+[ok] quiz-calibration-1 GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration -> /api/quick-quizzes/{quiz_id}/calibration
+[ok] quiz-calibration-answer-1 POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+[ok] quiz-calibration-answer-2 POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+[ok] quiz-calibration-answer-3 POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+[ok] quiz-calibration-answer-4 POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+[ok] quiz-calibration-answer-5 POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer -> /api/quick-quizzes/{quiz_id}/calibration/answer
+[nodoc] quiz-calibration GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d/calibration -> /api/quick-quizzes/{quiz_id}/calibration
+      status 409 not documented (documented: ['200', '409'])
+[ok] quiz-create-calibration POST /api/quick-quizzes -> /api/quick-quizzes
+[ok] quiz-create-lesson POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/create-lesson -> /api/quick-quizzes/{quiz_id}/create-lesson
+[ok] quiz-detail-awaiting-calibration GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea -> /api/quick-quizzes/{quiz_id}
+[ok] quiz-detail-ready GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea -> /api/quick-quizzes/{quiz_id}
+[ok] quiz-detail GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d -> /api/quick-quizzes/{quiz_id}
+[ok] quiz-retake POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts -> /api/quick-quizzes/{quiz_id}/attempts
+[ok] quiz-submit-ok POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt -> /api/lessons/{lesson_id}/quizzes/{kind}/attempt
+[ok] quiz-submit POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts/800fd7fd-7ba4-43e4-bea5-57eff4203cc1/submit -> /api/quick-quizzes/{quiz_id}/attempts/{attempt_id}/submit
+[ok] quiz-topic-traits-2 POST /api/quick-quizzes/topic-traits -> /api/quick-quizzes/topic-traits
+[ok] quiz-topic-traits POST /api/quick-quizzes/topic-traits -> /api/quick-quizzes/topic-traits
+[ok] quizzes-list GET /api/quick-quizzes -> /api/quick-quizzes
+[ok] quote-lesson-create POST /api/credits/quote -> /api/credits/quote
+[nodoc] run-cancel-raw POST /api/runs/{id}/cancel -> /api/runs/{run_id}/cancel
+      status 202 not documented (documented: ['202', '409'])
+[nodoc] run-cancel POST /api/runs/d4186f7e-8ace-493c-a2bd-ca3cc3172e0d/cancel -> /api/runs/{run_id}/cancel
+      status 202 not documented (documented: ['202', '409'])
+[ok] run-snapshot-awaiting GET /api/runs/1b4c8c85-a475-4449-afaf-effec6e353c9 -> /api/runs/{run_id}
+[ok] run-snapshot-cancelled GET /api/runs/d4186f7e-8ace-493c-a2bd-ca3cc3172e0d -> /api/runs/{run_id}
+[ok] streak-repair POST /api/credits/streak/repair -> /api/credits/streak/repair
+[ok] test-answer-save PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t1 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/answers/{question_id}
+[ok] test-attempt-1 GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/attempts/e3e1dfce-cd46-45c9-bd69-eb1753ca7eea -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}
+[ok] test-attempt-2 GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/attempts/566a1261-6731-4deb-8f93-fe0c57e0f045 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}
+[ok] test-attempt-fail GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/506d1bb8-96d1-491f-82af-a425a5e5f365 -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}
+[ok] test-attempt-start-again POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-attempt-start POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-attempts-live GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-attempts GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-none GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test -> /api/lessons/{lesson_id}/test
+[ok] test-open GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test -> /api/lessons/{lesson_id}/test
+[ok] test-retake-start-again POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-retake-start POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts -> /api/lessons/{lesson_id}/test/attempts
+[ok] test-submission-current GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/submission -> /api/lessons/{lesson_id}/test/submission
+[ok] test-submit-fail POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/506d1bb8-96d1-491f-82af-a425a5e5f365/submit -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/submit
+[ok] test-submit POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/submit -> /api/lessons/{lesson_id}/test/attempts/{attempt_id}/submit
+[ok] x GET /api/console/flow-settings -> /api/console/flow-settings
+[ok] zero-lessons GET /api/lessons -> /api/lessons

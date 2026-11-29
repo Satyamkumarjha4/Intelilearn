@@ -1,0 +1,10 @@
+shot /lessons api-error history
+shot /lessons/new api-error history
+shot /quizzes api-error history
+shot /quizzes/new api-error history
+shot /wallet api-error history
+shot /wallet/history api-error history
+shot /streak api-error history
+shot /buy api-error history
+shot /profile api-error history
+loading/error done

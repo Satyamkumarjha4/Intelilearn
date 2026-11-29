@@ -1,0 +1,666 @@
+B1a-001|Medium|Plan periods write ledger rows through the ledger's private `_Books`, in a two-way coupling between `Ledger` a
+B1a-007|Medium|Account erasure lives in `credits` and makes an app-level import cycle with `console`
+B1a-008|Medium|The runner's failure message sends model-registry internals and raw exception text to the learner
+B1a-002|Medium|The price of a Retry is decided twice (quote and charge), and three places re-query "the last flow run"
+B1a-003|Medium|"Staff gives or takes credits" is implemented twice (Django admin action and the console), and the audited "be
+B1a-004|Medium|The wallet view re-derives the balance and spend order, and the credits views build their response dicts by ha
+B1a-013|Low|`TransactionWords._say` is a `match` over ledger types (the slice's most complex function, CC ≈ 18) and is not
+B1a-017|Low|`CreditGate.settle` catches bare `ValueError` around the ledger calls, not only around the id parse
+B1a-005|Medium|The hourly reserve reconciler finds each reserve's run with an unindexed JSON lookup, and the hourly audit sca
+B1a-016|Low|Fulfilling a purchase locks the shared `Plan` row too (`select_for_update` with `select_related`)
+B1a-006|Medium|`credits.tick` has no time limit and no single-flight guard, and under `acks_late` it is redelivered after 10 
+B1a-033|Low|The hourly tick's report drops the per-learner failures of its parts, so the task says `failed: []` while lear
+B1a-024|Medium|The metering seam's races are only tested one call after another: no real-thread test for `settle_once`, a Sto
+B1a-021|Low|Small test-quality issues: a misleading "default" test, two tests with no assertion, and collaborators patched
+B1a-025|Low|The pricing matrix copies by hand the hints several services send, and no fast test prices those service paths
+B1a-026|Low|The lapsed-bucket erasure test's ledger audit lives inside a comment and never runs
+B1a-027|Low|`test_switch_on.py`'s "the defaults" test reads the environment-resolved settings, so a developer's `.env` can
+B1a-028|Low|Weak, tautological or vacuous assertions in money tests
+B1a-029|Low|Test helpers copied between files, including a positional `ActionContext(...)` that would silently swap fields
+B1a-030|Low|`test_period_activator.py` drives the ledger's private `_Books` and `Ledger._new_bucket` directly, outside the
+B1a-031|Low|Test headers and tests out of step (the testing contract's "each use case has a test and each test belongs to 
+B1a-032|Low|The guard that every run starter is classified scans a hard-coded list of five files
+B1a-009|Low|Idempotency-key formats are a cross-module contract with no owner
+B1a-010|Low|Stale comments and docstrings contradict the code, and many docstrings are broken mid-sentence by a bad re-wra
+B1a-012|Low|A module-level logic function, `refusals.credits_word`, is used in five places, and pluralisation is re-done i
+B1a-014|Low|Small rules duplicated across classes: whole-number checks, enum values written as literals, the 7/28-day cons
+B1a-015|Low|`JourneyQuote._later` decides the second stage with an `if action !=` branch and hard-codes the continue hints
+B1a-018|Low|Dependency-injection gaps and settings sprawl: untyped collaborators, constructors that build their own, and `
+B1a-019|Low|The wallet admin's changelist does two queries per row
+B1a-020|Low|The same `_learner` lookup is copied in two management commands, with an over-broad `except Exception`
+B1a-011|Info|Info (decision already made): two sources for the repair price, and an unused repair window
+B1a-022|Info|Info: linters and complexity
+B1a-023|Info|Info: the metering port carries HTTP semantics
+B1b-001|High|Clawback and the order view read the live `Plan`, so a console plan edit changes what earlier purchases give b
+B1b-002|Medium|The clawback ends queued plan periods without the wallet lock that `PeriodActivator` uses to start them
+B1b-003|Medium|The console's credit-settings and plan PATCH skip `Model.clean()`, which contradicts "accepted exactly when th
+B1b-004|Low|The event log stores the amount the provider *claimed*, not what was applied, so revenue can over-count refund
+B1b-005|Low|`payment_ref` is looked up on every refund and dispute event but has no index
+B1b-006|Low|`OrderEvents.apply` turns *any* `IntegrityError` into a silent `duplicate`
+B1b-007|Medium|The five-minute reconciler has no per-order isolation: one bad order stops every later order and the refund sw
+B1b-008|Low|The order sweep has no batch limit, no time limit and no overlap guard
+B1b-009|Low|A business rule ("ask the provider after 30 s") lives in the view, and the provider call is made synchronously
+B1b-010|Low|`payments` reaches into `console` and `lessons` for cross-cutting services
+B1b-011|Low|Variants dispatched by string-built `getattr` and `if kind` chains instead of a table
+B1b-012|Low|Inconsistent clock and dependency wiring across the payment services
+B1b-013|Low|Error-to-field mapping by sniffing message text, and the "reason" rule in three places
+B1b-014|Low|Typing `sNaN` in a refund amount is a 500 in the console and the admin
+B1b-015|Low|A refund confirmed by webhook never settles its `RefundAttempt`, and the sweep ignores what applying the event
+B1b-016|Low|Two console tests assert something that cannot fail
+B1b-017|Low|Fixtures and helpers copied across payment test files
+B1b-018|Low|Small inconsistencies: rupee formatting, stale docstrings, the catch in checkout
+B1b-019|Info|Info, decision to revisit: `RefundDesk` makes the provider call inside the transaction that holds the order lo
+B1b-020|Info|Info, decision to revisit: provider-initiated refunds and disputes depend on the webhook alone, and a switched
+B1b-021|Info|Info: the `ProviderApi` duplication in the refactor backlog has grown past the transport
+B1b-022|Info|Info: lint, complexity and typing summary
+B1c-001|Low|`NodeBudget` reads the registry snapshot's JSON layout directly and repeats the spec defaults
+B1c-002|Low|The snapshot reader is strict on field names and ignores its own version, so removing a `ResolvedModel` field 
+B1c-003|Low|Model probes bypass the gateway's seams: no rate-limit window, no `ModelCall` row, no breaker
+B1c-004|Medium|`OllamaProfile.reasoning_kwargs` narrows the base signature (Liskov), so any Ollama binding crashes the resolv
+B1c-005|Medium|Binding resolution and "is this binding usable" are re-implemented in five places, and the copies have already
+B1c-006|Low|`RegistryHealth.warnings` (CC 11) and `Gateway._try_model` (CC 9, a loop doing seven jobs with a hand-adjusted
+B1c-007|Medium|Error classification is duck-typed on attribute names; the Gemini client drops the status, so a spent daily qu
+B1c-008|Low|Raw provider error text is the `reason` of learner-facing progress events; error text formatting is inconsiste
+B1c-009|Info|`ModelPrice` "no overlap" lives only in `clean()`, and `in_effect` would pick a NULL-start row first on Postgr
+B1c-010|Low|`UsageReport` runs 2 queries per group and loads every successful latency into Python
+B1c-011|Low|`RegistrySerializer.export` throws away its prefetch (N+1), and prices are not part of the "copy between machi
+B1c-012|Info|`ModelCall` migrations used blocking patterns (non-concurrent index, whole-table update)
+B1c-013|Info|Rate-limit waits and backoff are in-process sleeps inside the Celery worker
+B1c-014|Medium — pending measurement** (L1a measures on the real Groq adap|LLM-01: the in-place repair runs only when the client *returns* its parse failure; on the paths that raise (Op
+B1c-015|Medium|A reply cut off at the output cap is accepted as valid on Groq and Gemini (partial-JSON parsing, `finish_reaso
+B1c-016|Low|`StrictSchema.prepare` and Anthropic's strict rules never run in production
+B1c-017|Info — decision to revisit|`fall_through_on` is editable in the console and the admin data model but does nothing (decision to revisit)
+B1c-018|Medium|The gateway's failure tests use fakes that cannot express the real clients' failure contracts, and the one rea
+B1c-019|Low|Weak or tautological assertions in the registry and fake-LLM tests
+B1c-020|Low|Duplicated test helpers, and a module-global monkeypatch where an injection seam belongs
+B1c-021|Low|Outdated docs and diagrams for this slice
+B1c-022|Low|Module-level functions holding logic, not listed in the refactor backlog
+B1c-023|Low|Environment variables are read four different ways
+B1c-024|Low|Lint and typing summary
+B1c-025|Info|Two cost columns, with readers split between them
+B1c-026|Info|The breaker's refusal count is a non-atomic read-modify-write
+B1c-027|Info|The admin forms omit the Phase M strategy fields
+B1d-001|Medium|Handing a mail to Celery is not isolated: a broker outage turns a committed sign-up, reset or take-over into a
+B1d-002|Medium|Issuing a session is written out in three places and `update_last_login` is called by hand in five
+B1d-003|Medium|The Google "last step" re-implements the register form's validation by hand, and its serializer is only decora
+B1d-004|Medium|`EmailLock` rows (canonical email addresses, with or without an account) are never purged
+B1d-005|Low|`AccountActivation` writes the account-making sequence out three times, and the time-zone rule it calls ignore
+B1d-024|Low|Tests: the migration helpers are copied into four test files
+B1d-025|Low|`User.PROVED_BY_OWNER` and `SignupRecord.Method` restate `VerificationSource` values as string literals
+B1d-006|Low|`CodeLimits` passes the email to its throttles by setting an attribute on the view, and throttles that passed 
+B1d-007|Low|The provider registry and its checks special-case the `"fake"` key, and that switch cannot be injected
+B1d-009|Low|Two views hand-build error bodies, and two more hold flow decisions that belong to a service
+B1d-011|Low|`AuthEvents.record` swallows a database error without a savepoint, and it is called from a serializer's valida
+B1d-015|Low|`DbLock.acquire` silently does nothing outside a transaction
+B1d-016|Low|`AuthEvent` has no index that leads with `created_at`, which is what the purge and the counters filter on
+B1d-017|Low|`ProviderError` checks its own `code` with `assert`
+B1d-012|Low|`GoogleProvider._shared` ignores its parameter and keeps a process-global client, and that production path is 
+B1d-013|Low|`BrevoMailer` builds a new `httpx.Client` for every delivery and never closes it
+B1d-010|Low|"Now" comes from four places in sign-in code, despite the rule that `Clock` is the one source
+B1d-008|Low|Sign-in results are stringly typed
+B1d-014|Low|Mail system check `accounts.E004` is used for two different problems
+B1d-018|Low|Docstrings and comments broken mid-sentence across about 14 source files and 13 test headers
+B1d-019|Low|design.md §4.1 and a code comment describe accounts as it was before phase 11
+B1d-020|Low|`require_reverification --keep-staff` does nothing, and the command holds its own query logic
+B1d-021|Low|The Celery retry path of `accounts.send_mail` is not tested
+B1d-022|Low|Tests: one registry test cannot fail
+B1d-023|Low|Tests: two tests do not set up what their names say
+B1d-026|Info|Complexity and linters: clean; four C-rated blocks reviewed and acceptable
+B1d-027|Info|Identity concurrency tests drive the private `OAuthSignIn._resolve`
+B1d-028|Info|Migration 0006 imports live application code
+B1e-001|High|The forwarded-header probe takes "nothing found" as a pass, so the launch check cannot fail when run as docume
+B1e-002|Medium|The API error formatter writes nested-serializer errors as Python reprs and gives Django's 404/403 the code "e
+B1e-010|Low|Onboarding catches everything and then logs the full exception text it took care not to log
+B1e-003|Medium|Catalogue suggestion pages are cached for 30 days, so editing `catalogue.json` (the documented extension path)
+B1e-004|Medium|The Supabase sync matches rows by primary key only, which is unsafe for the 26 integer-pk models, and re-reads
+B1e-006|Medium|`/api/health` is public and unthrottled, returns raw exception text and server versions, and each call blocks 
+B1e-005|Medium|No task time limits, beat entries that never expire, and nothing watching that beat is alive
+B1e-014|Low|Several tests are too weak to fail or test the wiring rather than the behaviour
+B1e-007|Low|`TESTING` is inferred from `"pytest" in sys.modules`, which silently changes the hasher, the cache and the dat
+B1e-008|Low|A Postgres password containing "/" stops the app at import (the Redis URL quotes it, the database URL does not
+B1e-009|Low|Onboarding repeats the profile's choice values as bare strings in four modules, with no guard that every choic
+B1e-011|Low|Dead code: the `core.ping` task and `DeploySecurityChecks.errors()`
+B1e-012|Low|Configuration sprawl: a money setting kept as a string, two settings read straight from `os.environ`, a bare l
+B1e-013|Low|Small design slips in the audit tooling
+B1e-015|Low|Stale comments and doc drift in the slice
+B1e-016|Info|Linters and complexity: clean under the project's config; counts under a stricter set
+B1e-017|Info|The refactor-backlog item `onboarding/prompts.py:language_name` is still open
+B1e-018|Info|A translated catalogue page makes up to 24 sequential cache reads
+B1f-001|Medium|The usage CSV export is not streamed under ASGI; Django loads every row into memory first
+B1f-006|Medium|A staff Retry's audit entry records the lesson's stage after the retry, not before it
+B1f-002|Medium|The run timeline's phase table is keyed on module names; 14 non-failure nodes show as "other", and a name coll
+B1f-004|Medium|"Validate, then write" is enforced by a view, not by the routing writer
+B1f-007|Low|`credits` and `payments` import `console.audit` and `console.models`, against the stated one-way dependency
+B1f-013|Low|Console services return loose dicts and decorate ORM instances, against design §1.3 "value objects cross bound
+B1f-008|Low|`RunActions.can_retry` repeats `LessonService.retry`'s preconditions by hand and has already missed the credit
+B1f-014|Low|Test seams run through module and class globals instead of constructor injection
+B1f-003|Medium|A routing binding's eleven fields are mapped by hand in five places
+B1f-005|Medium|The two sign-in support services copy their unlock, reason check and refusal exception; "a live code" is defin
+B1f-020|Low|The learners summary repeats the "profile complete" rule instead of using `Profile.REQUIRED_FOR_ONBOARDING`
+B1f-011|Low|Django validation errors are turned into API errors four different ways, and unknown input fields are refused 
+B1f-019|Low|Attention rules couple to an exception's text and compute "today" differently from `Periods`
+B1f-009|Low|Settings and registry edits read, modify and write without a row lock, unlike the support actions
+B1f-010|Low|A model probe's result and its audit entry are written outside one transaction
+B1f-012|Low|Previewing a routing profile queries prices once per proposed binding
+B1f-018|Low|Cursor pagination is ordered by non-unique timestamps on three lists
+B1f-015|Low|`console/serializers.py` is a 764-line module for eight screens, and repeats choice lists the models own
+B1f-017|Low|Each overview request waits the full Celery ping timeout
+B1f-025|Info|A model probe runs up to 20 seconds inside the HTTP request
+B1f-021|Low|A few tests cannot fail for the reason they name
+B1f-022|Low|`test_model_strategy.py` is named after a document, not a module, and is the only test of `ModelPrices`
+B1f-016|Low|Audit action and target names are free string literals in three apps, inconsistent in form, and the model's he
+B1f-023|Low|Lint and typing summary
+B1f-024|Info|Refactor-backlog helpers are still open and spreading
+B1g-001|Medium|`Lesson.advance_to` and `Lesson.fail` check the stored stage, then write without a condition
+B1g-002|Medium|Deleting a lesson while a run is in flight does not stop the worker, and the erase can be undone by it
+B1g-003|Medium|`LessonService.retry` does not lock the lesson, and the run lock is per run: two concurrent Retry requests can
+B1g-004|Medium|Deleting a lesson (or its owner) in the Django admin skips `LessonErasure` and the run clean-up
+B1g-005|Medium|The lesson detail loads every attempt six times; the list loads every sheet's content to count it
+B1g-006|Medium|The "ask the gate, create lesson and run, dispatch" pipeline is copied nine times in this slice (thirteen in t
+B1g-007|Medium|Only the follow-up service has a real-thread concurrency test; the other lesson-lock critical sections are tes
+B1g-028|Medium|A 10,000-character numerical answer makes the grading regex run for seconds with the GIL held (one submit stal
+B1g-008|Low|`GET /api/media/{id}` returns 500 for a signature with a non-ASCII character
+B1g-009|Low|A huge integer as a numerical answer makes the attempt impossible to submit (and `1e999` is a 500)
+B1g-010|Low|The admin can edit a sealed attempt's questions, status and score
+B1g-011|Low|`LessonService.cancel` makes three writes that are not one unit
+B1g-012|Low|A crash between "commit" and "enqueue" leaves a run that is queued and never started
+B1g-013|Low|The Celery tasks have no time limit, are two identical functions, and their runner is a module global swapped 
+B1g-014|Low|The lesson app and the quizzes app import each other; run infrastructure lives in `lessons`
+B1g-015|Low|`TestSubmissionAdmin`, `GraphRunAdmin`, `QuizAttemptAdmin` and `LessonAdmin` do not select related rows, and `
+B1g-016|Low|Media files are deleted inside the delete transaction
+B1g-017|Low|The run event stream has no per-user cap and no maximum lifetime
+B1g-018|Low|Dead code: unused members, an unused exception, a duplicated report helper, and a test that pins a constant no
+B1g-019|Low|Tests: stale headers list use cases that have no test, and one guard test is blind to the code it guards
+B1g-020|Low|FlowSettings defaults are retyped as literals in about a dozen places
+B1g-021|Low|Files and modules over the size line, and untyped public signatures
+B1g-022|Low|Docstrings broken mid-sentence by a re-wrap, and one with a stray quote
+B1g-023|Low|Operator, migration and report code that runs in no learner path stays in the runtime package
+B1g-029|Low|`POST /lessons/{id}/versions/{n}/restore` is unthrottled and each call stores a full copy of the lesson code
+B1g-030|Low|A runtime-repair request spends the lesson's repair allowance even when the queue was down and nothing ran
+B1g-031|Low|Tests: behaviour with no test, a vacuous test, a conditional assertion, and header lines that no test backs
+B1g-032|Low|`manage.py flow start` does not turn a refusal into a command error, and it charges the learner's credits thro
+B1g-024|Info|Decision to revisit: squash the 22 lessons migrations before the first deployment
+B1g-025|Info|Already planned: `if kind` chains and module-level helpers
+B1g-026|Info|Cross-slice pointers (not findings of this slice)
+B1g-027|Info|Linter summary
+B1g-033|Info|Pointer for B4 and D1: lesson media files live on the local disk and are shared only by the development bind m
+B1h-001|Medium · Confidence: Confirmed · Category: test-gap|The lenient quiz join (QZ-07) is untested, while a test header claims it
+B1h-002|Medium · Confidence: Likely (not measured) · Category: performance|List, detail and recommendation reads load large JSON columns they do not need, and read attempts up to three 
+B1h-003|Medium · Confidence: Likely (not measured) · Category: performance|`topic.traits` runs inside learner requests with a per-layer budget, no overall cap, and no negative cache
+B1h-004|Low · Confidence: Likely · Category: design (duplication)|The band-threshold rule is copied four times, and one copy ignores the quiz's settings snapshot
+B1h-005|Low · Confidence: Confirmed · Category: design (duplication)|Preset counts, level modes and source kinds are defined twice, with no parity test
+B1h-006|Low · Confidence: Likely · Category: design|Level mode and source type are string switches in about 12 places, against the open/closed rule
+B1h-007|Low · Confidence: Likely · Category: design (S/I/D)|`QuizAttemptService` mixes reads and commands, and the presenter drags a command service in for read helpers
+B1h-008|Low · Confidence: Confirmed · Category: design (layering)|Two-way coupling between `quizzes` and `lessons`, and views that import another app's views
+B1h-009|Low · Confidence: Suspected (narrow window) · Category: correct|`persist_attempt` is not idempotent: a redelivery can fail a delivered quiz and refund it
+B1h-010|Low · Confidence: Confirmed (grep over `backend/`, excluding mi|Dead or write-only code in the slice
+B1h-011|Low · Confidence: Confirmed (`uvx radon cc -s -n C`) · Category|Five functions are complexity C
+B1h-012|Low · Confidence: Confirmed · Category: test-gap|A few assertions cannot fail, or promise more than they check
+B1h-013|Low · Confidence: Confirmed (grep) · Category: test-gap|Some branches and races have no test
+B1h-014|Low · Confidence: Confirmed · Category: code-quality|Docstrings and OpenAPI descriptions were hard-wrapped mid-sentence
+B1h-015|Low · Confidence: Likely · Category: correctness|`QuizTitle` can cut off the "+ N more" suffix
+B1h-016|Low · Confidence: Likely · Category: ux (spec edge)|The shown percent is rounded half-even, but the band uses exact integer comparison
+B1h-017|Low · Confidence: Suspected (needs a product decision) · Catego|An all-blank test attempt counts as the score that sets a quiz level
+B1h-018|Low · Confidence: Confirmed · Category: spec-mismatch (docs)|`design.md` §4.23 disagrees with the code in three places
+B1h-019|Info (decision to revisit) · Confidence: Likely · Category: desi|A quiz paused at the calibration walk keeps credits reserved indefinitely, and its pool with answer keys stays
+B1h-020|Info · Confidence: Confirmed · Category: code-quality|Linter and typing summary
+B1i-001|High|A numerical answer is read as "the first number, then anything": hedged answers and fractions earn full marks,
+B1i-002|Medium|The stored numerical answer is rounded, the tolerance is chosen by the model and tied to nothing: the exact va
+B1i-003|Medium|`FlowState` (75 keys, seven graphs), `SHARED_KEYS` and `Branch` are three hand-kept copies that already disagr
+B1i-004|Low|A huge whole-number answer raises `OverflowError` in the grader
+B1i-005|Low|The percent shown can contradict the band at the edges, and it is rounded half-to-even
+B1i-006|Low|`SheetsJoinNode` saves the sheets one by one with no transaction, though its test header promises "both or nei
+B1i-007|Low|The graph package's pure modules reach into the ORM and into the node layer
+B1i-008|Low|Flow-setting defaults are restated in twelve places, and the band thresholds are validated by two different ru
+B1i-009|Low|Assessment sources repeat one document three times and carry a pytest hack and a catch-all request
+B1i-010|Low|`ExpressionEvaluator.MAX_DEPTH` counts the chain length of a plain sum
+B1i-011|Low|Stale and hard-wrapped comments, and a prompt with stray indentation
+B1i-012|Low|Test gaps in the slice's own tests
+B1i-016|Low|Two test headers promise use cases that no test in the file covers
+B1i-017|Low|A few assertions in the slice's tests cannot fail
+B1i-018|Low|The Stage A and grading schemas have no direct tests, and the level list is declared twice
+B1i-019|Low|Graph test helpers are copied four times, with other small test-hygiene points
+B1i-013|Info|The practice-sheet writing path is kept for queued legacy runs only
+B1i-014|Info|Decision to revisit: the Quick-check "reveals the answer" rule trips on the topic's own name
+B1i-015|Info|Lint, complexity and size summary
+B1j-001|Medium (upgrade to High if B3g proves the escape chain in B1j-002)|The static security scan of generated code is bypassable (this, computed and template keys, destructuring, cre
+B1j-002|Medium|The render check runs generated JS in a `--no-sandbox` Chromium, as root, with the worker's whole environment
+B1j-003|Medium|The media SSRF guard resolves, then lets `httpx` resolve again, and it is a blacklist with gaps
+B1j-004|Medium|A search result whose host does not resolve crashes the whole lesson build
+B1j-005|Medium|A GIPHY API key is sent to the model and the logs when a GIPHY call fails
+B1j-006|Medium|The media agent and the code-fix loop are checkpointed into Postgres, although the docs and a test say they ar
+B1j-007|Medium|A review fix that rewrites a test question with the same wording keeps the old question and answer key in the 
+B1j-008|Medium|A Markdown image or link in the lesson text breaks the build or the viewer, and a CSP violation can never be r
+B1j-009|Medium|Media attribution is incomplete and `source_url` is never shown, against the data-model spec
+B1j-010|Low|The code sanitizer deletes or rewrites lines inside multi-line strings
+B1j-011|Low|`MEDIA_ALLOW_PRIVATE_HOSTS` has no deploy safety check
+B1j-012|Low|Media files are orphaned, and a new HTTP client is created for every run segment
+B1j-013|Low|`submit_media` accepts any number of candidates, and a download has no total deadline
+B1j-014|Low|`find_media` does not degrade when the media models are all down, although `verify_media` does
+B1j-015|Low|A page fix can leave an interactive anchored to a section that no longer exists, and nothing says so
+B1j-016|Low|The "shown unchecked" warning of the media vision check is not saved on the lesson
+B1j-017|Low|A missing sandbox is handled three different ways
+B1j-018|Low|Complexity hotspots and one file over 400 lines
+B1j-019|Low|Duplicated knowledge: lazy collaborators, the `Interactive_` prefix, and default settings
+B1j-020|Low|Small departures from the "all behaviour in classes" rule
+B1j-021|Low|Test gaps and tests that cannot fail
+B1j-022|Low|`LicensePolicy.allowed` is dead code
+B1j-023|Low|`design.md` does not name several classes this slice added
+B1j-024|Info|Linters (summary)
+B1j-025|Info|Third-party text reaches the media agent's prompt
+B1j-026|Info|Retry after a failed render check re-runs the same, unchanged code
+B2a-001|Medium|A plan edited to 0 credits or 0 days is accepted; a 0-credit period then breaks every movement of the buyer's 
+B2a-003|Medium (user decision, Checkpoint 2)|PR-19: the `streak.repair` price can be edited and changes nothing; repair cost comes from `CreditSettings.rep
+B2a-004|Medium (user decision, Checkpoint 2)|SK-01: `CreditSettings.repair_window_hours` is editable and read by no code
+B2a-006|Medium|`credits.spec.ts` flake: the null body came from a non-JSON `GET /lessons/{id}`, not from a credits refusal; t
+B2a-007|Medium|Persistent DB connections (`CONN_MAX_AGE=60`) under the ASGI server: Django runs each request in its own threa
+B2a-008|Medium|Test gaps in money branches: lost settlements, a failing gate, a key reused across movement types, and the lea
+B2a-002|Low|Account erasure leaves queued and active plan periods: they later grant credits to the erased account
+B2a-005|Low|The price cache can re-cache the old price table for up to 5 minutes after an edit
+B2a-009|Low|A redelivered START run that had already paused at the Quick check is resumed with `True` as the learner's ans
+B2a-010|Low|`signup_credits = 0` makes every sign-up log an error and grant nothing
+B2a-011|Low|The `Idempotency-Key` claim expires after 60 s while the first request may still be running
+B2a-012|Low|A run stuck in `queued` or `running` keeps its reserve forever
+B2a-013|Low|Dead code in the slice
+B2a-014|Info|Stale statements in code docstrings (for the "outdated docs" finding in B2e)
+B2a-015|Info|An expiry notice's total includes credits of kinds that are never announced when they lapse the same day
+B2a-016|Info|Two activity reports on a learner's first study of the day take the wallet and streak-day locks in opposite or
+B2a-017|Info|`HoldReconciler` scans `GraphRun.payload` JSON once per held reserve
+B2a-018|Info|A repair can be bought for a day that a later-settled lesson would have counted anyway
+B2b-001|High|A plan edit changes what earlier and in-flight purchases give and take back: refunds, grants and the order API
+B2b-002|Medium (the user may rate it High: buying is a core money journey,|An abandoned checkout is never released: three of them lock a learner out of buying for about a day
+B2b-003|Low|A refund or dispute that arrives before the order knows its payment is spent as `unknown_order`; the grant tha
+B2b-004|Low|Account erasure leaves the learner's open orders open; paying one afterwards grants credits to the erased acco
+B2b-005|Low|Untested branches in money code
+B2b-006|Low|The sweep expires a waiting order whose gateway cannot be asked, as if it were unpaid
+B2b-007|Low|A console give of more credits than the database integer holds is a 500
+B2b-008|Low|Dead code in the slice
+B2b-009|Info|Info, decision to revisit: a dispute the merchant wins, or a refund that fails after it succeeded, never gives
+B2b-010|Info|Info (for B3c): Razorpay's event-id header is not covered by the signature
+B2c-001|Medium|A provider key added after the registry was first resolved is never picked up
+B2c-009|Medium|The resolver cache is cleared before the transaction commits, so another worker can re-cache the old registry 
+B2c-003|Medium (pending L1a measurement)|A reply cut off at the output cap is accepted and logged `ok` (Groq and Gemini), and the Groq caps make it lik
+B2c-005|Medium (pending L1a; High if the measurement shows the Quick check|A binding's own output cap is never checked against the node's minimum or the model's maximum
+B2c-002|Low|A billed reply that made the client raise is logged with no tokens and no cost
+B2c-004|Low|The breaker opens on refusals that were not "in a row"
+B2c-007|Low|Retry-After: a date or a millisecond header is ignored, and a negative value makes `invoke` raise a bare `Valu
+B2c-008|Low|A wait that ran out is logged as no wait
+B2c-011|Low|The fake-LLM refusal does not run on the documented start path
+B2c-013|Low|The text of a refused or invalid reply is kept in `ModelCall.error`, outside the 14-day purge
+B2c-014|Low|With the cache down, `Gateway.invoke` raises the cache's own error, before any model or after a good reply
+B2c-015|Low|A key held in an environment variable not named like a secret is not masked
+B2c-016|Low|Three llm_registry tests depend on the shell's environment
+B2c-017|Low|Rules and branches no test pins
+B2c-018|Low|Dead code in the slice
+B2c-019|Info|LLM-01 and LLM-02 behaviour matrix for L1a/L1b (Info)
+B2c-020|Info — planned item (`docs/process/roadmap.md:282` M4: "escalate|A graph retry restarts at layer 1 (planned, Info; a launch consideration for the free profile)
+B2c-021|Info|Observations for other slices (Info)
+B2d-001|Medium|`RedirectPolicy` lets `next=/.//evil.com` through as a "same-site path", and the signed-in route guard then re
+B2d-002|Medium|Refresh-token tables grow for ever: no flush of expired or blacklisted tokens
+B2d-003|Medium|No test pins the defaults of the code, lock, sign-up, rate-limit, JWT and retention numbers
+B2d-004|Low|A malformed `X-Forwarded-For` makes register, resend, forgot, unverified login and sign-up confirmation answer
+B2d-005|Low|Three dead codes spread over more than an hour still lock the email: the strike window slides
+B2d-006|Low|`POST /auth/login` with a JSON body that is not an object answers 500
+B2d-007|Low|With the cache server down every throttled auth endpoint answers 500 (no degrade)
+B2d-008|Low|Two tabs refreshing at the same moment can sign the learner out everywhere
+B2d-009|Low|Time zone validation: an over-long value is a 400 on register, and system-only names such as `localtime` are a
+B2d-010|Low|Boundaries and branches no test reaches: code expiry instant, lock end instant, the weak-password limit, and e
+B2d-011|Low|A login-code resend needs no proof, so anyone can cancel an unverified learner's live code and trigger a mail
+B2d-012|Low|Outdated docs about accounts (fold into the one "outdated docs" finding)
+B2d-013|Info (the finding stays B1d-001, Medium; this is its evidence)|B1d-001 reproduced: a broker outage turns register into a 500 with the sign-up half committed, and `forgot` te
+B2d-014|Info|Dead code in `accounts` (inventory)
+B2d-015|Info|The disposable-domain list is not applied to Google sign-up (decision to revisit)
+B2d-016|Info|The Django admin login (`/admin/login/`) has no rate limit (pointer for B3a)
+B2d-017|Info|Environment independence of the accounts tests
+B2e-001|Medium|A catalogue page in another language that shares topics with an earlier page cannot be translated, so it falls
+B2e-002|Medium|87 tests in six apps depend on the environment, 62 of them through one regex
+B2e-003|Medium|The limits, lifetimes and windows owned by `settings.py` are mostly not pinned: mutating them breaks no test
+B2e-004|Medium|`core.E001` refuses only the built-in development key, so the placeholder in `.env.example` and any short key 
+B2e-005|Low|Nine tests need a live Redis, and one of them leaves a real task in the broker
+B2e-006|Low|With the cache server down the onboarding and landing endpoints answer 500, against the doc's "Redis being dow
+B2e-007|Low|`/api/health` takes 6.1 s when Redis is down, not the 1 s the code intends
+B2e-008|Low|A blank integer variable stops the web process, the worker and beat at import, with a message that does not na
+B2e-009|Low|Outdated docs (the one Low finding the checkpoint asked for)
+B2e-010|Info (B1e-001 stays High and is B1e's; this is its evidence)|B1e-001 confirmed: the forwarded-header probe passes on a site that counts the address the client chose
+B2e-011|Info|Confirmed from other slices, and what I could not run
+B2f-001|Medium|The reason typed to approve a sign-up is not scrubbed when that learner is erased
+B2f-002|Medium|Lesson settings accept values the graph cannot use; an integer in `media_sources` crashes the media tool build
+B2f-003|Medium|The model test (probe) makes up to four or five provider calls a click outside the gateway: unmetered, unbudge
+B2f-004|Medium|Switching off the only provider or model of a required step is accepted, and the overview does not mention it
+B2f-005|Medium|Staff reads of learner data are not logged (backend side of F2d-008, confirmed)
+B2f-006|Low|A JSON list or object-in-a-list as the body is a 500 on five endpoints
+B2f-007|Low|The "404 for everyone else" contract leaks a 403 to a signed-in learner, and a 401 to anyone with a bad token
+B2f-008|Low|A staff Retry's audit entry records the lesson stage after the retry, and is written outside the retry's trans
+B2f-009|Low|A no-op edit writes a change-log entry on five routes, and none on others
+B2f-010|Low|The change log cannot be searched on the server, and the backend has no registry of action names (backend side
+B2f-011|Low|A provider's `base_url` can be pointed at any URL from the console, and the next call sends the provider's key
+B2f-012|Low|Erased accounts are listed and counted as learners
+B2f-013|Low|Test gaps in audit and boundary code
+B2f-014|Info|Not verified, and decisions worth stating (Info)
+B2g-001|Medium|An answer stored while the queue is down can never be resumed: Retry feeds the thread `True`, and the lesson s
+B2g-002|Low|The recommended-lesson discount works for any topic, and for as many lessons as the learner likes from one att
+B2g-003|Low|The lesson API does not say that a lesson has no quick check: new lessons read `preparing_diagnostic`, and fol
+B2g-004|Low|Test gap: the release of a reserve when the new lesson's rows cannot be made, and the three branches that swal
+B2g-005|Low|Test gaps in what the learner reads: the percent shown on a trend, which of two equal best scores is named, th
+B2g-006|Low|`stranded_threads --mark-failed` leaves a stranded Basics check holding 7 credits
+B2g-007|Info|Dead routes: three lesson endpoints that nothing calls
+B2g-008|Info|Decision to revisit: a reserve held by a paused Basics check never expires
+B2g-009|Info|Corrections and equivalents for the record (B1g and my own survivors)
+B3a-001|High|One person on one machine can make unlimited verified accounts (30 credits each) from a catch-all domain: the 
+B3a-002|High (B2e-004 rated the check Medium; this is the consequence fo|The template `DJANGO_SECRET_KEY` mints a staff session with no password (B2e-004 deepened: the auth view raise
+B3a-003|Medium|A 6-digit code can be guessed at about 15 tries per hour per account for ever, and for an unverified account a
+B3a-004|Medium|`POST /auth/password/forgot` is measurably slower for an address that has an account (timing enumeration)
+B3a-005|Medium (same as F3-001; this sets the backend-side severity asked |The backend's `RedirectPolicy` lets `/%2e%2e//evil.com` through, and after a real Google sign-in the browser l
+B3a-006|Medium|A stranger can stop one person from signing up, verifying or resetting, for an hour at a time, indefinitely
+B3a-007|Medium|The Django admin login has no rate limit at all (B2d-016 confirmed; staff password is the only factor)
+B3a-008|Medium|Django 5.2.17 is one security release behind (5.2.18, 6 Oct 2026: an unauthenticated header-parsing DoS among 
+B3a-009|Low|Signing out, resetting the password or having the account taken over leaves every issued access token working 
+B3a-010|Low|A Google identity for `victim+anything@domain` signs into `victim@domain`'s account (the `+tag` rule is applie
+B3a-011|Low|The "one last step" cookie (`lc_finish`) is not single use: replayed within 15 minutes, it signs in to the acc
+B3a-012|Low|Per-address limits accept any string as an address: a garbage `X-Forwarded-For` is its own bucket and turns co
+B3a-013|Info|The OAuth callback writes 40 characters of the provider's `error` parameter into the log unescaped
+B3a-014|Info (decision to revisit; brief early warning 5)|The OpenAPI schema and both API browsers are public, including in production
+B3a-015|Info|Every live refresh token is stored in clear text in `token_blacklist_outstandingtoken` (and kept for ever: B2d
+B3a-016|Info|The stand-in provider, the readable outbox and the fake gateway are each kept out of production by `DEBUG` alo
+B3a-017|Info (planned item; launch-blocking assessment below)|Staff two-factor is not built, and staff can reset their password with an emailed code
+B3a-018|Info|The auth throttles fail closed when the cache is down (B2d-007, security view)
+B3b-001|Critical|Two parallel Retries share one reserve; Stopping one gives the credits back while the other builds the lesson:
+B3b-002|High|Credits can be kept past their expiry for ever: park them in a reserve across the expiry, then let it go, and 
+B3b-003|Low|A plan's credits and period are read when the payment is fulfilled, not when the order was priced, so a staff 
+B3b-004|Low|The credits routes that are not throttled include the one POST (streak repair) and the reads that take the wal
+B3b-005|Low|The ledger's database guard is one trigger the app's own role can drop, TRUNCATE is allowed, and nothing audit
+B3b-006|Info|Erasure frees the address and deletes the sign-up record, so the same person can sign up again and get the sig
+B3b-007|Info (decision to revisit)|With farmed accounts, earning beats spending: a 5-question quiz a day earns 78 credits per 28 days for 28 spen
+B3c-001|Medium|A refund that arrives while part of the purchase is reserved forfeits the reserve as well: the learner loses c
+B3c-002|Low|A captured Razorpay dispute webhook can be replayed under a new event id and takes the credits back again (B2b
+B3c-003|Low (no production effect while `DJANGO_DEBUG=false` and `PAYME|The fake gateway's signing secret has public defaults, so on any stack where it is enabled anyone can mint pai
+B3c-004|Low (needs a staff account; but staff two-factor is not built, |A staff member can give their own account unlimited credits, or make it exempt, with no second person, cap or 
+B3c-005|Low|A partial refund smaller than one queued period is taken from the active period instead; when that period is s
+B3c-006|Low|The return-page poll turns learner requests into provider API calls, so farmed accounts can exhaust the provid
+B3c-007|Low|The webhook throttle counts unsigned requests per client address, so a flood of junk can delay real provider c
+B3c-008|Info|Info, decision to revisit: buy, spend and charge back leaves only a shortfall row; the account can keep buying
+B3d-001|High|A Stop that lands after the work is saved releases the credits and keeps the lesson, sheet or retake; the canc
+B3d-002|High|A 10,000-character numerical answer costs about 4 s of the whole process, and a 400-digit integer makes the su
+B3d-003|Medium|Stop and Delete refund in full whatever work was done, and nothing limits concurrent builds or Stops: a learne
+B3d-004|Medium (B1g-017 rated the cap Low)|The event stream has no per-user cap, no lifetime and a new Redis connection per stream, and it outlives the s
+B3d-005|Medium|Only 3 of the 27 routes are throttled; the ones that cost model, browser or database work without credits are 
+B3d-006|Low (extends B1a-008, which is Medium for the stored error; thi|Raw provider error text, sandbox stderr and internal step names reach the learner through the event stream and
+B3d-007|Low|A rejected draft Quick check streams the text of its correct answer to the learner who is about to take it
+B3d-008|Low|The media route: a 500 for a non-ASCII signature, no throttle, an HMAC keyed straight with `SECRET_KEY`, and a
+B3d-009|Low|The recommended-lesson discount can be unlocked by an empty attempt and reused for ever
+B3d-010|Info|Decision to revisit: follow-up lessons cost 5 or 7 credits from any ready lesson, with no result needed, and c
+B3d-011|Info|Pointers for other slices: learner-controlled text that reaches prompts, and every stored field F3 must render
+B3d-012|Info|Retention: LangGraph checkpoints of a finished lesson are kept until the lesson is deleted
+B3e-002|High|Quiz submit multiplies B3d-002: up to 30 numerical answers at 4.7 s each in one request, and the poison repeat
+B3e-001|Medium|The two request-time model calls are bounded per user only: unique input defeats the cache, they share the pro
+B3e-004|Medium|A learner's free text in an onboarding "reason" line forces a model call on every request and overwrites the t
+B3e-005|Medium|The public `/api/health` leaks versions and driver error text, is unthrottled, and costs a database connection
+B3e-006|Medium|Testimonials are published under a real name with no link to the account, no consent record, and no mention in
+B3e-007|Medium|The Supabase sync copies a developer's whole database, including staff accounts, password hashes and refresh t
+B3e-003|Low|A failed quiz grading can be re-run without limit, without charge and without a throttle
+B3e-008|Low|The audit's persona tooling ships in the production image and is guarded by `DEBUG` alone
+B3e-009|Low|What the request-time nodes leave behind has no owner: call rows with provider error text, 30-day cache keys w
+B3e-010|Low|The quiz and attempt `error` fields return the raw "every model failed" text, with provider detail and instruc
+B3e-011|Low|The sync's conflict log line carries Postgres's `DETAIL`, which holds the conflicting row's values (emails)
+B3e-012|Info|Decision to revisit / deploy check: which learner text goes to which tier from this slice
+B3e-013|Info|Prompt-injection and output-handling notes for the quiz marking, and pointers for F3, B3f and B3g
+B3f-001|High|One staff session reads every learner's data and can erase learners irreversibly, with no brake, no step-up, n
+B3f-002|Medium|Erasure leaves a person's words in three places: the append-only ledger, the change log, and the published lan
+B3f-003|Medium (Low in the default production registry: only an OpenAI-com|A provider's `base_url` sends the provider's key to any URL and fetches any IP address, and the model test sho
+B3f-004|Low|The console's writes that create value have no ceiling and the reason rule is uneven
+B3f-005|Low|The "404 for everyone" contract is observable: a junk token and a missing CSRF header tell a caller the consol
+B3f-006|Low|Staff resend and approve have no cooldown or cap
+B3f-007|Low|The change log keeps neither reads nor refused attempts, and it is an ordinary table
+B3f-008|Info|Usage CSV: the formula guard works; only `error` can hold learner-influenced text
+B3f-009|Info|Stored XSS from a learner to staff: no path found
+B3f-010|Low (B3b-001 itself is Critical and now Confirmed, see the "Pro|A staff Retry spends the learner's credits and is a third door into B3b-001
+B3g-001|High (for any public deployment; Medium on the throwaway dev sta|Learner-steerable code is run in a root, `--no-sandbox` Chromium in the worker, with the worker's environment 
+B3g-002|Medium (it is the first link of B3g-001; on its own it only weaken|The scan accepts 13 more ways to the global object, to a string `eval`, to navigation and to the DOM (on top o
+B3g-003|Medium|The repair endpoint hands the learner's own text to the code-writing model, uncharged, and the result runs on 
+B3g-004|Medium|Learner text is interpolated into 16 prompt classes with no delimiter and no "this is data" rule; the assessed
+B3g-005|Medium (only when `GIPHY_API_KEY` is set; it is optional and off b|The GIPHY key is written to the process log on every search, and the redactor does not reach the places that m
+B3g-006|Medium|There is no content-safety layer for a product used by school students, and the one image gate fails open
+B3g-007|Low|LangChain's own tracing is switched by environment variables that `LLM_TRACING=none` does not control
+B3g-008|Medium|The "AI request logs are deleted after 90 days" promise is false, and "technical details only" is also not tru
+B3g-009|Low (B1j-003 was Medium)|Media SSRF is narrower than B1j-003 reads (re-rated to Low), with two limits it missed
+B3g-010|Low (staff only; the admin and the console are the owner's tool|A provider's `api_key_env` can name any server variable, and `base_url` any address, so a staff member can aim
+B3g-011|Info|The model's written-answer grading is well framed and bounded; its resistance to injection is not measured
+B3g-012|Info|Decisions and notes for the owner
+B4-001|High|There is no production image or process definition: the backend image runs `--reload` as root with dev depende
+B4-002|High|`check --deploy` passes the template key, a 5-character key, `DJANGO_DEBUG=true` and insecure cookies; most "r
+B4-003|Medium|The deploy checks run only when someone runs `check --deploy`; no container runs them at start, and the worker
+B4-004|High|One uvicorn process runs every sync view one at a time; no worker count, no request time limit, no Redis socke
+B4-005|High|No backup, no restore procedure and no durable-storage plan for the database that holds the credit ledger
+B4-006|High|One Celery queue and four slots for everything: a lesson build waits as long as minutes, the sign-in mail, pay
+B4-007|High (deployment half of B3g-001; the exploit chain itself is B3|The worker that executes learner-steerable generated code holds every production secret
+B4-008|High|Nothing bounds or alerts on model spend; credits do not cap it and the console budget only displays
+B4-009|Medium (High if Redis is reachable from anything but the app)|Redis is one server for the queue, locks, throttles, pub/sub and a pickle cache, with no password, memory limi
+B4-010|Medium|The app's database role owns the append-only ledger, so its trigger can be dropped; one role also does everyth
+B4-011|High (only if Supabase hosts production; the roadmap and B3e say|Supabase as the database: the sync defaults to on and needs a `local` host that production does not have, and 
+B4-012|Medium|Migrations run from `bootstrap` in every backend container start: two containers race, the worker has no order
+B4-013|Medium|Beat: interval schedules on an ephemeral file mean the daily purge may never run, exactly one beat is not enfo
+B4-014|Medium|Health, logging and error reporting are not production grade: one health route, 6 s with Redis down, no contai
+B4-015|Medium|Tables that are never purged grow without limit: model calls, checkpoints, refresh tokens, sessions, runs; the
+B4-016|Medium|Lesson media files are written to local disk by the worker and read by the web process: they need a shared vol
+B4-017|Medium|Dependencies: Django is behind a fixed security release, versions are floors, base images float, no advisory s
+B4-018|Low|The HTTP-level security settings are left to the edge, undocumented, and two Django warnings will stay on purp
+B4-019|Medium|The first-deploy steps are not written down for a production host, and the registry seed is not part of `boots
+B4-020|Info|Info: what already holds up
+F1-019|Low|Legal and contact pages at 360 px: the cookie table is clipped and the email address breaks mid-word
+F1-028|Info|The landing page follows the approved mockup; the differences are the documented ones
+F1-029|Info|The only support and grievance address is a personal Gmail account
+F1-010|Low|Sign-up and sign-in screens switch chrome and call-to-action names between steps
+F1-011|Low|Reset password: a missing code is shown as a grey hint, not as an error
+F1-009|Low|The Quick check marks "I don't know" with (D) while the Test and quizzes letter their options A-D
+F1-012|Low|"What happens next" steps on the new-lesson form show bare numbers on a phone
+F1-020|Low|The Quick check's "not enough credits" card celebrates and makes the action that cannot work the primary one
+F1-021|Low|New-lesson errors appear at the top of a long form, out of view of the button that caused them
+F1-005|Medium|After a failed Test the result page leads with paid offers: a pop-up over the score, then ten "Make a lesson o
+F1-008|Low|Scores of 0% are shown in success green
+F1-024|High|The code editor never opens: every "Code answer" card is blank and cannot be answered
+F1-004|Medium|A spend that is still running shows up on the Study sheets tab as "Writing more study sheets"
+F1-001|Medium|Credit history shows every spend twice, as "Reserved N credits" and then "Used N credits … 0"
+F1-003|Medium|The Buy page reads like a subscription and does not say what a plan's credits do at the end of the period
+F1-013|Low|The streak page says "No streak yet" to a learner whose 5-day streak can still be repaired
+F1-014|Low|The wallet shows the same expiry notices twice
+F1-026|Low|Staff console: unlabelled price fields, and two screens overflow on smaller screens
+F1-027|Info|A Hindi learner gets an all-English app; only the lessons are in Hindi
+F1-002|Medium|Every signed-in page scrolls sideways at 360 px once the balance has three digits
+F1-006|Medium|Inputs and the default button are 32 px tall: most tap targets in the app are under 44 px
+F1-023|Medium|When the API fails, eight learner pages show only "Request failed (500)": no words for a student, no Try again
+F1-025|Medium|Mobile performance: the landing's hero takes 4.2 s to paint and the dashboard and lesson pages shift as they l
+F1-007|Low|The new-lesson form, the Quick check and the build steps use three names for one thing and lower-case "quick c
+F1-015|Low|Lessons render in the system font, repeat their title, and the sandbox's default button is 3:1
+F1-016|Low|Muted text on the page background is 4.1:1, under AA for small text
+F1-017|Low|Toasts use the toast library's own colours, not the design tokens
+F1-018|Low|The account menu button hides the learner's visible name from assistive tech; no skip link
+F1-022|Low|Builds depend on Google Fonts at build time; a flaky connection broke the dev stack and the Turbopack build
+F1-030|Info|Earlier findings checked in a real browser
+F2a-001|High|Open redirect: `RedirectPolicy.safeNext("/.//evil.example")` returns `//evil.example`, and the route guard red
+F2a-002|Medium|"Send a new code" on the reset-password screen never works when the sign-up check (Turnstile) is on
+F2a-003|Medium|Credit-spending creates are sent without an `Idempotency-Key`; the brief says they carry one
+F2a-004|Medium|A session that ends while the app is open is never handled: the UI keeps showing the learner as signed in and 
+F2a-005|Medium|`PlainText.of` damages LaTeX: `\frac{1}{2}` becomes "12", `$5 and $10` loses its dollars
+F2a-006|Medium|No security headers and no cache defence at the Next layer
+F2a-007|Medium|Typed API responses are hand-written and unchecked
+F2a-008|Low|`AuthProvider` treats any non-401 failure of `/auth/me` as "signed out"
+F2a-009|Low|"My lessons": out-of-order responses and "Show more" can show the wrong list
+F2a-010|Low|Landing page forwards the *first* `X-Forwarded-For` entry, which the client chooses
+F2a-011|Low|Logout leaves per-user data in the browser, and none of it is keyed by user
+F2a-012|Low|Reset-password and verify screens: a few client-state edges
+F2a-013|Low|`ApiClient` leaks raw `TypeError`/`SyntaxError` for network and malformed-body cases
+F2a-014|Low|Accessibility details in the shell and auth screens
+F2a-015|Low|Hindi: `<html lang="en">`, Latin-only fonts, and `Markdown` has no `lang`
+F2a-016|Low|Markdown from the model may load remote images
+F2a-017|Low|Duplicated literals that must change together
+F2a-018|Low|Small hygiene items
+F2a-019|Low|No unit tests for the proxy route handler, `proxy.ts`, `AuthProvider` or the auth screens
+F2a-020|None|Info notes
+F2b-001|Medium|Follow-up and quiz-result lessons are treated as lessons that had a quick check
+F2b-002|Medium|The sandbox bridge does not bound numbers that generated code sends (`pages.count`, `height`)
+F2b-003|Medium|Arrow keys turn the lesson page even while a tab, radio, option or tree item has focus
+F2b-004|Medium|Quick check review shows raw `$...$` LaTeX and backticks as plain text
+F2b-005|Medium|Any error event from the iframe starts an automatic LLM repair, without the learner doing anything
+F2b-006|Medium|"Fixing a glitch on this page" overlay has no timeout and no way out except the menu
+F2b-007|Low|`useLesson` has no request ordering, and its updater mutates state
+F2b-008|Low|The lesson page polls every 4 s for as long as a lesson is "working", with no backoff, no pause when hidden an
+F2b-009|Low|Three hand-written ways to follow a run
+F2b-010|Low|A 409 on the mastery choice says "Reloading shows where your lesson is" but nothing reloads
+F2b-011|Low|Five refusal sites drop the "Buy credits" path, and the class comment is out of date
+F2b-012|Low|Switching tabs reloads the whole lesson document and forgets the page
+F2b-013|Low|LLM-written sheet content is cast, not validated, and nothing catches a render crash
+F2b-014|Low|Load failures have no retry (viewer, sheets, version history), and the page-level message blames the connectio
+F2b-015|Low|Chips and the lesson frame ignore the learner's language
+F2b-016|Low|Accessibility odds and ends in markup
+F2b-017|Low|Tests: no component or hook tests, and gaps in the lib tests
+F2b-018|Low|Blob download is copy-pasted and fragile
+F2b-019|Low|Duplicated UI and small hygiene items
+F2b-020|Info|Info: sandbox, Markdown and redirect items already tracked
+F2b-021|Info|Info: storage is not scoped to the signed-in user
+F2b-022|Info|Info: client-only rendering of the lesson page
+F2c-001|High|Enter inside the code editor advances to the next card, locks the answer, and on the last card opens the hand-
+F2c-002|Medium (High if the worker is slow or busy)|After the last warm-up answer the quiz page refetches the quiz in a tight loop until the worker advances the s
+F2c-003|Medium|Leaving the Test tab or quiz page while the questions are being written shows a false "We couldn't get your qu
+F2c-004|Medium|The number box sends exactly what was typed: decimal commas, thousands separators and the Unicode minus reach 
+F2c-005|Medium|`inputMode="numeric"` and `"decimal"` give iOS (and some Android) learners a keypad with no minus sign, so neg
+F2c-006|Medium|Every quick quiz that has not been taken yet reads "Being marked" in the list
+F2c-007|Medium|A kind of question hidden after the topic changes stays in the request, and the server then refuses it where t
+F2c-008|Medium|A new question card is never announced to a screen reader, and focus is dropped when Continue disables itself
+F2c-009|Medium|Question stems go through Markdown, but options, correct answers, criteria and feedback are plain text; the te
+F2c-010|Medium|If a code-editor language pack fails to load, the answer box never appears and the card cannot be answered
+F2c-011|Low|A refused retake, new quiz, quiz-to-lesson or "Make a lesson on this" says "not enough credits" with no way to
+F2c-012|Low|Single-key shortcuts on the whole window, Enter on a focused option continues, and the option groups are not r
+F2c-013|Low|The Test and quiz screens force an answer to every question although the server allows a blank one
+F2c-014|Low|The result headline uses 90/75/50/25 thresholds, not the settled bands (exactly 90% is "Outstanding" but "Norm
+F2c-015|Low|Nothing tells the learner that a code answer is read by an AI, not run
+F2c-016|Low|Several attempt-screen paths have no error handling, and result polling never ends
+F2c-017|Low|Quick check answers are kept under `lessonId:kind`, not the quiz's id
+F2c-018|Low|Tests: no component or hook tests, and e2e never exercises the editor, written answers, separators or skipping
+F2c-019|Low|Duplicated option widgets, dead members, an unchecked default cast
+F2c-020|Info|Info: decisions, references and things I did not do
+F2d-001|Medium|Two console requests that meet the expired-session 404 together: the second gives the 404 back and the whole c
+F2d-002|Medium|A failed background refresh is invisible: Overview and Usage keep drawing the last good numbers, health pills 
+F2d-003|Low|Rounding and definitions hide problems: "100%" with failures, "133% made it to ready", a funnel that cannot be
+F2d-004|Low|The runs page bypasses the console's query layer: no auto-refresh, no 404 contract, a duplicate failed-runs re
+F2d-005|Low|A run that is gone (404) is requested every 3 seconds for as long as the panel stays open, and each minute ren
+F2d-006|Low|`useDebouncedText` overwrites what was typed while its own write is still arriving in the address
+F2d-007|Low|`RunsView` can overwrite a click made within 300 ms of typing, and "Show more" can append a stale page to a re
+F2d-008|Low|Staff see every learner's name, topics and rejected model output, reads are not logged, the search puts learne
+F2d-009|Low|The funnel says "N have not answered it" for lessons that never had a Quick check
+F2d-010|Low|Health pills show a latency, not the reason; a failed dependency looks like a warning and the check's own mess
+F2d-011|Low|Accessibility details in the console chrome
+F2d-012|Low|Charts and tables identify a model by its name alone, although the same name can exist under two providers
+F2d-013|Low|The Stop dialog tells the staff member the learner can retry, which is not true for every kind of run
+F2d-014|Low|Hygiene: dead exports, duplicated maps, unencoded path parameters, redundant work
+F2d-015|Low|Test gap: the console's components, hooks and the concurrent 404 have no tests; end to end covers only the gat
+F2d-016|Info|Decisions and documented limits worth revisiting (Info)
+F2e-001|Medium|A refund is asked from the provider in one click, with no confirmation of the amount, and a blank box means "a
+F2e-002|Medium|Give/take credits, and the "work costs nothing" switch, need no confirmation, have no cap, and the switch need
+F2e-003|Medium (High at the backend; here the screen invites the mistake)|The Plans section says a purchase keeps what it cost and gives, but a plan edit changes in-flight and past pur
+F2e-004|Medium|Prices, plans and credit rules save immediately with no review step, and the boxes accept 0 and up to 999,999,
+F2e-005|Medium|"Credit rules" lists every setting generically: two boxes do nothing (CP2) and none has help text
+F2e-006|Medium|The model form's two price boxes edit the legacy price, which the server ignores once the model has a dated pr
+F2e-007|Medium|The change log cannot describe 20 of the 29 actions it receives, including every money, people and sign-in act
+F2e-008|Low|Model tests: real provider calls with no warning, duplicate probes of queued models, and every failure reads "
+F2e-009|Low|The "where learners go" preview and its help text overstate mastery when the strict switch is off
+F2e-010|Low|Routing saves a whole step per request (last write wins); the "no model can be added" note shows while models 
+F2e-011|Low|Form tokens are made with `crypto.randomUUID()` during render, which does not exist on a plain-HTTP origin
+F2e-012|Low|No browser or component test covers the Models, Routing, Settings, Audit, refund and plan-edit screens
+F2e-013|Low|Hygiene: failures of non-publish actions are shown under "Publishing", knip hits, and the same load/error/skel
+F2e-014|Info|Info: consent is a bare checkbox; a deleted testimonial's name stays in the change log; staff see more persona
+F2f-001|High|The Privacy Policy omits the services that touch learners' data, and says "we share personal data with no one 
+F2f-002|Medium|The Privacy Policy promises AI request logs are deleted after 90 days; no code deletes them
+F2f-003|Medium|The policy and Terms rely on parental consent for under-18s; the product has no way to give or check it
+F2f-004|Medium|PDF export prints Hindi as garbage, drops common maths symbols and flattens fractions
+F2f-005|Medium|Error text uses `text-destructive` (3.3 to 3.8:1) instead of `destructive-text`, in every destructive alert
+F2f-006|Medium|Onboarding "Start my quick check" spends 3 credits and shows no price
+F2f-007|Medium (frontend half of B2b-002)|A learner who abandons a checkout has no way to clear it, and the message blames "payments being confirmed" fo
+F2f-008|Low|After Back from the provider the buy buttons stay on "Taking you to pay…"; the key outlives a finished order
+F2f-009|Low|The hero and the closing band still say "Start with 30 free credits" to a signed-in learner
+F2f-010|Low|"Prices include tax" is shown while GST registration and invoicing are still open items
+F2f-011|Low|The maker's note is a first-person quote under the owner's real name, from "draft words from the mockup"
+F2f-012|Low|The sample Quick check names a level from 3 questions on a scale the real check uses with 10
+F2f-013|Low|Under 900 px wide the landing header has no navigation at all
+F2f-014|Low|UI primitives: dialog cannot scroll, some motion ignores reduced-motion, two import paths for `cn`
+F2f-015|Low|Input and tile borders are 1.3:1 against the card
+F2f-016|Low|Credits state is not tied to the signed-in learner (balance flash, shared quote cache, out-of-order balance)
+F2f-017|Low|Dead code in the slice
+F2f-018|Low|Copy-rule slips (CLAUDE.md "never show internal terms", Quick check / Test wording)
+F2f-019|Low|Legal pages are drawn per request by reading a file with `process.cwd()`
+F2f-020|Low|Test gaps: the money hooks and components have no tests
+F2f-021|None|Hand-written API types and their endpoints (for X1)
+F2f-022|Info (decision to revisit)|Times and days use the browser's zone while the streak uses the learner's
+F3-001|Medium (final severity for B2d-001)|Open redirect: `next=/.//evil.com` passes `safeNext` and the signed-in route guard redirects off-site
+F3-002|Medium|No Content-Security-Policy, no clickjacking protection and no other security header on the app
+F3-003|Medium|Model-written Markdown can load remote images and link anywhere (tracking and exfiltration channel)
+F3-004|Medium|The lesson sandbox is weaker than the docs and the Privacy page claim ("cannot reach the internet")
+F3-005|Medium|Next.js 16.3.6 is behind a long list of advisories (none reachable by this app's features), and the CLI `shadc
+F3-006|Medium|The `/api` proxy buffers whole request bodies in memory, with no size limit, for anyone
+F3-007|Medium|The only frontend image runs `next dev` and there is no production build or start path
+F3-008|Low|The landing page takes the first `X-Forwarded-For` entry, which the visitor chooses
+F3-009|Low|Payment redirect and Razorpay options trust the server's values without checking them
+F3-010|Low|Privacy page and cookie table do not match what the browser loads and sets
+F3-011|Low|A page-level proxy (`proxy.ts`) and the console gate decide by cookie presence or client state only
+F3-012|Low|Nested `katex` 0.16.47 under `rehype-katex` is below the fixed version of a trust-bypass advisory
+F3-013|Low|`lc_setting_up` is written from JavaScript with no `Secure` flag and no expiry
+F3-014|Info|Proxy forwards every request header to Django, including internal Next headers
+F3-015|Info|The proxy holds up under path-traversal and SSRF probes (nothing to fix)
+F3-016|Info|Information the client bundle and the browser expose (checked, acceptable)
+F3-017|Info|Cookie, CSRF and CORS design (checked, nothing to fix in the frontend)
+F3-018|Info|Giphy, Wikimedia and Openverse images never reach the browser directly (checked)
+L1a-016|High|The Quick check serves wrong answer keys to learners: 11 of 19 hand-checked served Quick checks on free Groq h
+L1a-002|High** (a core journey's score is measurably guessable: the Quic|Nothing checks or randomises where the right answer sits; only the prompt asks for variety
+L1a-005|High** (Day 1: a hostile topic moved the marks; the brief says a|The grading prompt puts the learner's own quiz topic in front of the grader unframed, so a hostile topic can t
+L1a-001|Medium|Hindi text loses every vowel sign in the shared normaliser: concept checks always pass, distinct words collide
+L1a-003|Medium|`test.grade` sends all open answers of an attempt in one request, each up to 10,000 characters, against Groq's
+L1a-004|Medium|The quick-quiz and lesson-Test question writers never see the learner's class or year
+L1a-010|Medium**|The Quick-check prompt hands the model the learner's profile but never says what to do with it, and Class 7 le
+L1a-009|Medium** (Day 2: a pattern of over-marking long or keyword-stuffed|The grading prompt says nothing about answers that restate the question, answers in another language, right an
+L1a-017|Medium|The "reveals another answer" rule spends Hindi Quick-check attempts on the topic's own core term
+L1a-006|Low** for the Quick check (0 cut-offs in 24 + 11 bundles). For |The Quick check's Groq layer is capped below the node minimum (the measurement that sets B2c-005: the bundle f
+L1a-007|Low|The "all of the above" rule rejects a correct comparison answer in English and misses the same options in Hind
+L1a-008|Low|The Quick-check reviewer never sees the Basics-check questions, and any objection regenerates all 15 questions
+L1a-018|Low|An instruction typed in the onboarding "field of study" became a suggested topic, and is cached for 30 days
+L1a-011|Info** (Day 1: Groq does not appear to reserve the whole cap. It|The two in-request nodes are given 5,500–5,700 output tokens for answers of 40–1,300 tokens
+L1a-012|Info — planned (`roadmap.md:281-282`, D12: the Default seed is r|Binding parameters differ from the model-strategy Economy table; every Gemini layer is uncapped and thinks at 
+L1a-013|Info|Token waste and small clarity points (Info)
+L1a-014|Info (the defect is B1i-001, High; this adds inputs to its fix a|B1i-001 still reproduces on the baseline, and also marks a decimal comma, a percent and a power wrong (Info, w
+L1a-015|Info (behaviour as documented in LLM-02)|On 8K TPM a Retry-After over 30 s is treated as a spent quota, so a refused first Quick-check attempt often lo
+L1a-019|Info|A second Groq key in the same organisation adds no daily quota (Info)
+X1-001|High|A decimal comma or a typed minus sign reaches the backend's number reader unchanged, and "1,5" earns full mark
+X1-002|Medium|Stopping a run works on the server but the browser reports failure, because the reply is an empty 202 and the 
+X1-003|Medium|The seven creation endpoints that accept an `Idempotency-Key` never get one, and a repeated call makes a secon
+X1-004|Medium|There is no timeout on either side of the seam, so a stalled Redis hangs every throttled call, and the work st
+X1-005|Medium|Whatever the server writes in `detail` is shown to students: framework sentences, a wait in seconds, and the p
+X1-006|Medium|A frontend origin outside `DJANGO_CSRF_TRUSTED_ORIGINS` turns every unsafe call, sign-in included, into a raw 
+X1-007|Medium|The OpenAPI schema fails its own live data, so it cannot be a contract gate or a type source
+X1-008|Low|The test and quiz answer endpoints accept any value for any question and lock it, and one validation error lea
+X1-009|Low|The console accepts media sources and licences that nobody offers
+X1-010|Low|Some 404s carry `code: "error"` and Django's own sentence instead of `not_found`
+X1-011|Info|Backend routes the frontend never calls
+X1-012|Medium|The event stream through the Next proxy is read, not run: compression, serverless time limits, and a session t
+X1-013|Info|`RunSnapshot` describes the stream's first event, not the endpoint that is called its polling twin
+X1-014|Info|Existing findings that this stage reproduced live
+X2-001|Medium|On a slow connection, text typed in the topic box before the scripts load is shown but ignored
+X2-002|Low|The "+1 when grounded in the lesson's pages" is charged for every request, so one by one costs more than toget
+X2-003|Low|"Start my quick check" at the end of the setup takes 3 credits at one tap and shows no price
+X2-004|Low|A long topic without spaces breaks the page width on the lessons list and the lesson page
+X2-005|Low|After the learner presses Stop, the page says "We couldn't finish building this" and repeats the Retry sentenc
+X2-006|Low|Opening the sign-in page 60 times a minute from one address silently removes the Google button (and would bloc
+X2-007|Info|Pages that do not exist for the learner answer HTTP 200 with a "not found" card
+X2-008|Info|While Redis is down, answering shows "Sending your answers..." for as long as the outage lasts, then succeeds
+X2-009|Info|The console overview showed "Workers 0 running" once, and `/api/health` always takes about a second
+D1-001|High (planned work: roadmap "Later: deployment"; it blocks launc|[BLOCKER] There is no production edge: no TLS, HSTS, header, body-cap, forwarded-address, SSE or path-blocking
+D1-002|High (deployment half of B3f-001; the roadmap's staff two-factor|[BLOCKER] Staff surfaces need an edge gate before launch, and HTTP Basic auth in front of the console silently
+D1-009|High (Target B only; Target A keeps Django private)|[BLOCKER for Target B] On Vercel plus Render the backend is a public URL, so anyone can skip the Next proxy, c
+D1-003|Medium (High while B3g-001 is open: the render check's popup and W|Containers can reach everything: Docker's published ports bypass ufw, and every container has egress to the in
+D1-004|Medium|Logs are never rotated or expired, and they hold OAuth codes, signed media URLs and the GIPHY key; the Privacy
+D1-005|Medium|No release pipeline: CI builds only the development image for tests, so no versioned production image exists t
+D1-011|Medium (deployment side of F3-002 and F3-004; P2 `scriptsrc` confi|The lesson harness cannot get a real CSP header from the edge: it is a `srcdoc` document whose policy lists th
+D1-008|Medium (Target B only; on the VPS one named volume solves it, B4-0|On Render the worker and the web service cannot share a disk, so every lesson image would be a 404 there witho
+D1-010|Medium (Target B only)|On Vercel the `/api` proxy is a function: the build's event stream and long requests are cut at the function's
+D1-006|Low|The frontend's public variables are baked into the bundle at build time, and their defaults point at localhost
+D1-007|Low (it becomes Medium on a 4 GB host without the limits of §5)|The VPS memory budget is not written anywhere and no service has a limit; on a small host the kernel, not the 
+D1-012|Low|The repo-root `token` file is readable by every user of the machine
+D1-013|Info|Info: what already suits a production deployment (do not break)
+D1-014|Info|Info: time and time zone need nothing special

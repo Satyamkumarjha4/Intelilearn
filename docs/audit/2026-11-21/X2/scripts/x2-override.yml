@@ -1,0 +1,23 @@
+# Scratch override for the X2 stack (project socra-x2): reuse the already-built audit image, no sandbox-build writes, no
+# bytecode written into the repo bind mount. Not part of the repo's compose files.
+services:
+  sandbox-build:
+    image: socra-audit-backend:latest
+    command: ["true"]
+    volumes: !reset []
+  backend:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+  worker:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+  beat:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+  fake-llm:
+    image: socra-audit-backend:latest
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"

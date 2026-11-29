@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/quizzes/diagnostic/review",
+ "persona": "history",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That quiz does not exist (yet).",
+  "code": "not_found"
+ }
+}

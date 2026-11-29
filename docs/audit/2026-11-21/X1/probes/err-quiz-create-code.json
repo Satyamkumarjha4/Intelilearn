@@ -1,0 +1,33 @@
+{
+ "request": "POST /api/quick-quizzes",
+ "persona": "new-learner",
+ "body_sent": {
+  "source": {
+   "type": "topic",
+   "topic": "Fractions"
+  },
+  "num_questions": 5,
+  "types": [
+   "code"
+  ],
+  "level": {
+   "mode": "self_rating",
+   "rating": 3
+  }
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "types": [
+    "Not a kind of question: code."
+   ]
+  }
+ }
+}

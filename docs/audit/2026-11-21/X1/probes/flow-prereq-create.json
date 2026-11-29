@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "pro-plus",
+ "body_sent": {
+  "topic": "Wrong path topic"
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "97410f00-3c0a-4036-8c95-f702af1f42ff",
+  "run_id": "caf5e410-1fcc-48be-8d46-38e9c923ac3a"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "request": "GET /api/auth/providers",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "providers": [
+   {
+    "key": "fake",
+    "label": "Google (test)"
+   }
+  ]
+ }
+}

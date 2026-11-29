@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/console/signups/d929360b-4453-48fb-aa93-d3642c0ccaeb/unlock",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "unlocked": true,
+  "note": "Now send a new code: the old one was cancelled."
+ }
+}

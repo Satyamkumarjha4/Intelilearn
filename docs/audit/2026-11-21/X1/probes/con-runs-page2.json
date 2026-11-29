@@ -1,0 +1,48 @@
+{
+ "request": "GET /api/console/runs?page_size=2",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": "http://localhost:7310/api/console/runs?cursor=cD0yMDI2LTExLTI4KzE1JTNBNDYlM0E0Mi45NDM3ODQlMkIwMCUzQTAw&page_size=2",
+  "previous": null,
+  "results": [
+   {
+    "id": "efd2d982-537e-46a4-95a9-3d5792ad4edf",
+    "lesson_id": null,
+    "quiz_id": "bf82df7b-6ba6-4910-a1a8-f27476bd55e4",
+    "topic": "Dup quiz",
+    "learner_name": "Mona Monthly",
+    "graph": "quick_quiz",
+    "trigger": "start",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 0.328304,
+    "calls": 1,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:46:43.000946Z"
+   },
+   {
+    "id": "7c579d68-b448-478e-b855-286d3a36ca6d",
+    "lesson_id": null,
+    "quiz_id": "5fe78dd9-81cd-4cad-a499-ba31d25fc9f5",
+    "topic": "Dup quiz",
+    "learner_name": "Mona Monthly",
+    "graph": "quick_quiz",
+    "trigger": "start",
+    "status": "succeeded",
+    "stage": "ready",
+    "duration_s": 0.321483,
+    "calls": 1,
+    "cost": "0.000000",
+    "created_at": "2026-11-28T15:46:42.943784Z"
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification/resend",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "This account's email is already verified.",
+  "code": "already_verified"
+ }
+}

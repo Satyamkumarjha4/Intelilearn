@@ -1,0 +1,178 @@
+ Container lessoncrafter-redis-1 Running 
+ Container lessoncrafter-db-1 Running 
+ Container lessoncrafter-sandbox-build-1 Starting 
+ Container lessoncrafter-sandbox-build-1 Started 
+ Container lessoncrafter-db-1 Waiting 
+ Container lessoncrafter-redis-1 Waiting 
+ Container lessoncrafter-sandbox-build-1 Waiting 
+ Container lessoncrafter-sandbox-build-1 Exited 
+ Container lessoncrafter-redis-1 Healthy 
+ Container lessoncrafter-db-1 Healthy 
+ Container lessoncrafter-backend-run-36f2fdfdedb4 Creating 
+ Container lessoncrafter-backend-run-36f2fdfdedb4 Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  5%]
+........................................................................ [ 11%]
+........................................................................ [ 16%]
+........................................................................ [ 22%]
+........................................................................ [ 27%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 44%]
+........................................................................ [ 49%]
+........................................................................ [ 55%]
+........................................................................ [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 72%]
+........................................................................ [ 77%]
+........................................................................ [ 83%]
+........................................................................ [ 88%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+...                                                                      [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                               Stmts   Miss  Cover   Missing
+------------------------------------------------------------------------------------------------
+credits/__init__.py                                                    0      0   100%
+credits/activity.py                                                   26      0   100%
+credits/admin.py                                                     153      2    99%   149-150
+credits/apps.py                                                        6      0   100%
+credits/audit.py                                                      43      0   100%
+credits/clock.py                                                       7      0   100%
+credits/earning/__init__.py                                            0      0   100%
+credits/earning/bonuses.py                                            26      1    96%   25
+credits/earning/daily.py                                              11      0   100%
+credits/earning/days.py                                               24      0   100%
+credits/earning/localday.py                                           27      0   100%
+credits/earning/repair.py                                             54      0   100%
+credits/earning/signup.py                                             33      0   100%
+credits/earning/streak.py                                             59      0   100%
+credits/earning/zone.py                                                7      0   100%
+credits/erasure.py                                                   146      1    99%   215
+credits/errors.py                                                     14      0   100%
+credits/exempt.py                                                      4      0   100%
+credits/expiry.py                                                     31      0   100%
+credits/forms.py                                                      48      2    96%   37, 65
+credits/gate.py                                                       49      0   100%
+credits/ledger.py                                                    254      1    99%   143
+credits/management/__init__.py                                         0      0   100%
+credits/management/commands/__init__.py                                0      0   100%
+credits/management/commands/credits_audit.py                          28      0   100%
+credits/management/commands/erase_account.py                          45      0   100%
+credits/management/commands/grant_signup_credits.py                   19      0   100%
+credits/migrations/0001_ledger.py                                      9      0   100%
+credits/migrations/0002_ledger_append_only.py                          6      0   100%
+credits/migrations/0003_action_price.py                                4      0   100%
+credits/migrations/0004_price_seed.py                                 13      0   100%
+credits/migrations/0005_streak_days.py                                 6      0   100%
+credits/migrations/0006_plans.py                                       7      0   100%
+credits/migrations/0007_plan_seed.py                                  11      0   100%
+credits/migrations/0008_retire_paise_per_credit.py                     4      0   100%
+credits/migrations/0009_raise_plan_prices.py                          13      0   100%
+credits/migrations/__init__.py                                         0      0   100%
+credits/models.py                                                    258      2    99%   323, 340
+credits/notices.py                                                    94      0   100%
+credits/planner.py                                                    46      0   100%
+credits/plans/__init__.py                                              0      0   100%
+credits/plans/activator.py                                            52      0   100%
+credits/plans/chain.py                                                22      0   100%
+credits/plans/desk.py                                                 36      0   100%
+credits/plans/errors.py                                               16      0   100%
+credits/plans/fulfilment.py                                           40      0   100%
+credits/plans/pricing.py                                              36      0   100%
+credits/plans/seed.py                                                  8      0   100%
+credits/pricing/__init__.py                                            0      0   100%
+credits/pricing/book.py                                               55      0   100%
+credits/pricing/hints.py                                              44      3    93%   28, 59, 67
+credits/pricing/journey.py                                            26      0   100%
+credits/pricing/public.py                                             50      0   100%
+credits/pricing/quoter.py                                              8      0   100%
+credits/pricing/rules.py                                             115      0   100%
+credits/pricing/seed.py                                               15      0   100%
+credits/pricing/values.py                                             14      0   100%
+credits/quotes.py                                                     10      0   100%
+credits/reconcile.py                                                  46      1    98%   71
+credits/refusals.py                                                   23      0   100%
+credits/retry.py                                                      16      0   100%
+credits/serializers.py                                               121      0   100%
+credits/signals.py                                                    17      0   100%
+credits/tasks.py                                                       5      0   100%
+credits/tick.py                                                       45      0   100%
+credits/urls.py                                                        3      0   100%
+credits/views.py                                                     136      0   100%
+credits/words.py                                                      77      7    91%   45, 109-113, 122
+lessons/__init__.py                                                    0      0   100%
+lessons/activity.py                                                   32      0   100%
+lessons/admin.py                                                      67      5    93%   26, 40, 64, 88-89
+lessons/apps.py                                                        6      0   100%
+lessons/attempts.py                                                  196     48    76%   76, 88, 91, 93, 98, 131-137, 147-152, 155-158, 162-165, 180, 225, 227, 275-285, 291, 293, 310-311, 316, 322-325, 329, 336-337
+lessons/bank.py                                                       43     18    58%   50-56, 65, 70-72, 77-79, 88-91
+lessons/checkpoints.py                                                21      1    95%   24
+lessons/concept_backfill.py                                           33     33     0%   3-50
+lessons/concept_links.py                                              18     10    44%   19-22, 26-33
+lessons/document.py                                                   32      6    81%   57, 94, 99-100, 103-104
+lessons/effects.py                                                    29      2    93%   49-50
+lessons/erasure.py                                                    26      0   100%
+lessons/errors.py                                                     95      2    98%   93-94
+lessons/events.py                                                    116     64    45%   37, 40, 43, 47-48, 58, 70-78, 86, 97-99, 102-105, 116-117, 120-147, 151-161, 175, 178-179
+lessons/first_sets.py                                                 40     31    22%   22-38, 42-56, 64-73
+lessons/followups.py                                                  64     12    81%   35, 42-43, 52-57, 85, 87, 89
+lessons/gradable.py                                                   41      2    95%   60, 87
+lessons/idempotency.py                                                70      0   100%
+lessons/management/__init__.py                                         0      0   100%
+lessons/management/commands/__init__.py                                0      0   100%
+lessons/management/commands/backfill_concept_index.py                 13     13     0%   1-22
+lessons/management/commands/flow.py                                  158    158     0%   15-248
+lessons/management/commands/setup_checkpointer.py                      7      7     0%   1-11
+lessons/management/commands/stranded_threads.py                       21     21     0%   1-37
+lessons/media_urls.py                                                 23     13    43%   17-19, 22-23, 26-32, 35
+lessons/metering.py                                                  211      6    97%   307-308, 319-320, 358-359
+lessons/migrations/0001_initial.py                                    10      0   100%
+lessons/migrations/0002_test_submissions.py                            6      0   100%
+lessons/migrations/0003_one_test_submission_per_lesson_data.py         7      0   100%
+lessons/migrations/0004_one_test_submission_per_lesson.py              4      0   100%
+lessons/migrations/0005_graphrun_node_timings.py                       4      0   100%
+lessons/migrations/0006_level_and_difficulty_names.py                  9      1    89%   11
+lessons/migrations/0007_attempts_question_record_and_settings.py       8      0   100%
+lessons/migrations/0008_attempt_backfill.py                           38     22    42%   16-22, 26, 36-42, 49-64
+lessons/migrations/0009_graphrun_retake_choices.py                     4      0   100%
+lessons/migrations/0010_many_attempts_per_lesson.py                   10      5    50%   13-17
+lessons/migrations/0011_lesson_entry_columns.py                        5      0   100%
+lessons/migrations/0012_level_source_backfill.py                       8      1    88%   16
+lessons/migrations/0013_lesson_mastery_options.py                      4      0   100%
+lessons/migrations/0014_lesson_followup_link.py                        6      0   100%
+lessons/migrations/0015_flowsettings_quiz_settings.py                  5      0   100%
+lessons/migrations/0016_graphrun_quick_quiz.py                         7      1    86%   9
+lessons/migrations/0017_lesson_concept_index.py                        4      0   100%
+lessons/migrations/0018_question_first_set.py                          4      0   100%
+lessons/migrations/0019_first_set_backfill.py                          9      1    89%   16
+lessons/migrations/0020_contract_final_test.py                         4      0   100%
+lessons/migrations/0021_retire_three_sheets.py                        12      3    75%   19-21
+lessons/migrations/0022_retire_retakes_per_day.py                      4      0   100%
+lessons/migrations/__init__.py                                         0      0   100%
+lessons/models.py                                                    305     23    92%   39, 122, 138, 172, 178, 189, 204, 208, 240, 259, 301, 329, 431, 455, 526, 534-541
+lessons/offers.py                                                     23      3    87%   27, 29, 31
+lessons/origins.py                                                    52     31    40%   33, 35-41, 44-61, 66-82, 86
+lessons/outcome.py                                                    37      1    97%   60
+lessons/renames.py                                                    75     39    48%   27, 30, 34-36, 39-42, 52, 55, 59-71, 75-79, 117, 124-134, 137-140
+lessons/reports.py                                                   125    125     0%   4-191
+lessons/runner.py                                                    164      2    99%   43, 222
+lessons/serializers.py                                               419     64    85%   33, 88-93, 95, 103-112, 114, 116, 124, 126-129, 194, 199, 203-204, 209-210, 214, 219-220, 225-232, 235, 238, 241, 303, 312, 316, 322-323, 328-329, 332-334, 337, 340-341, 344, 348-354, 418, 421, 672, 676-677
+lessons/services.py                                                  307     82    73%   147, 154, 194-196, 202, 229, 248, 250, 270, 313-314, 388-404, 415-416, 444, 450, 510, 513, 517-524, 528-548, 552-557, 567-568, 571-573, 578-597, 600, 605-624
+lessons/sheet_requests.py                                             25      1    96%   29
+lessons/signals.py                                                     7      2    71%   10-11
+lessons/stages.py                                                     47      0   100%
+lessons/stop_point.py                                                 31      3    90%   30, 33, 49
+lessons/stranded.py                                                   61     61     0%   9-99
+lessons/subjects.py                                                   10      0   100%
+lessons/submissions_cleanup.py                                        18      5    72%   15, 27-30
+lessons/tasks.py                                                      25      9    64%   19, 24, 34-39, 46
+lessons/urls.py                                                        3      0   100%
+lessons/views.py                                                     301     85    72%   78-79, 88-89, 107, 111-116, 132, 172, 182-183, 196-197, 250, 283, 307, 319, 375-376, 392-394, 411, 430-436, 448-449, 462-463, 484-485, 495, 506-507, 550, 572-573, 597-603, 670-671, 693-694, 708, 713-716, 725, 737, 744-747, 760-765, 778-780, 802-813
+------------------------------------------------------------------------------------------------
+TOTAL                                                               6190   1042    83%
+1299 passed in 47.75s

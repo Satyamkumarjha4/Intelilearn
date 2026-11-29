@@ -1,0 +1,23 @@
+{
+ "request": "PATCH /api/console/credits/settings",
+ "persona": "staff",
+ "body_sent": {
+  "bonus_notice_days": "x"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "bonus_notice_days": [
+    "A valid integer is required."
+   ]
+  }
+ }
+}

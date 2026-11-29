@@ -1,0 +1,93 @@
+ Container socra-b2e-redis-1 Running 
+ Container socra-b2e-db-1 Running 
+ Container socra-b2e-sandbox-build-1 Starting 
+ Container socra-b2e-sandbox-build-1 Started 
+ Container socra-b2e-sandbox-build-1 Waiting 
+ Container socra-b2e-db-1 Waiting 
+ Container socra-b2e-redis-1 Waiting 
+ Container socra-b2e-sandbox-build-1 Exited 
+ Container socra-b2e-db-1 Healthy 
+ Container socra-b2e-redis-1 Healthy 
+ Container socra-b2e-backend-run-d93f2ed265fb Creating 
+ Container socra-b2e-backend-run-d93f2ed265fb Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 22%]
+........................................................................ [ 45%]
+........................................................................ [ 67%]
+........................................................................ [ 90%]
+...............................                                          [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                                        Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------------------------------------------
+config/__init__.py                                              2      0      0      0   100%
+config/asgi.py                                                  4      4      0      0     0%   1-7
+config/celery.py                                                6      0      0      0   100%
+config/databases.py                                            21      0      4      0   100%
+config/settings.py                                            127      0      2      1    99%   114->117
+config/urls.py                                                  7      0      0      0   100%
+core/__init__.py                                                0      0      0      0   100%
+core/apps.py                                                    6      0      0      0   100%
+core/audit/__init__.py                                          0      0      0      0   100%
+core/audit/accounts.py                                         56      0      6      0   100%
+core/audit/api.py                                              57      0     10      0   100%
+core/audit/errors.py                                            1      0      0      0   100%
+core/audit/personas.py                                        105      0      6      0   100%
+core/audit/seeder.py                                           52      0     18      0   100%
+core/audit/spend.py                                            37      0      4      0   100%
+core/audit/world.py                                            11      0      0      0   100%
+core/checks.py                                                 26      1      4      0    97%   19
+core/exceptions.py                                             26      0      4      0   100%
+core/health.py                                                 67      2      2      0    97%   74-75
+core/management/__init__.py                                     0      0      0      0   100%
+core/management/commands/__init__.py                            0      0      0      0   100%
+core/management/commands/audit_seed.py                         22      0      4      0   100%
+core/management/commands/audit_spend.py                        15      1      4      1    89%   24
+core/management/commands/bootstrap.py                          12      0      2      0   100%
+core/management/commands/probe_forwarded_header.py             16      0      4      0   100%
+core/management/commands/sync_to_supabase.py                   16     16      6      0     0%   1-26
+core/migrations/__init__.py                                     0      0      0      0   100%
+core/proxy_probe.py                                            56      0      4      0   100%
+core/sync.py                                                   73      5     18      4    90%   43, 58-59, 66, 87, 109->exit
+core/tasks.py                                                   4      4      0      0     0%   1-7
+core/urls.py                                                    3      0      0      0   100%
+core/views.py                                                  14      0      0      0   100%
+marketing/__init__.py                                           0      0      0      0   100%
+marketing/admin.py                                              7      0      0      0   100%
+marketing/apps.py                                               6      0      0      0   100%
+marketing/management/__init__.py                                0      0      0      0   100%
+marketing/management/commands/__init__.py                       0      0      0      0   100%
+marketing/management/commands/seed_sample_testimonials.py      20      0      6      0   100%
+marketing/migrations/0001_initial.py                            6      0      0      0   100%
+marketing/migrations/0002_seed_demo_questions.py               20      2      2      0    91%   156-157
+marketing/migrations/0003_testimonial.py                        4      0      0      0   100%
+marketing/migrations/0004_drop_demo_question.py                 4      0      0      0   100%
+marketing/migrations/__init__.py                                0      0      0      0   100%
+marketing/models.py                                            33      0     12      0   100%
+marketing/serializers.py                                       39      0      0      0   100%
+marketing/signals.py                                            7      0      0      0   100%
+marketing/testimonials.py                                      15      0      2      0   100%
+marketing/urls.py                                               3      0      0      0   100%
+marketing/views.py                                             28      1      2      0    97%   67
+onboarding/__init__.py                                          0      0      0      0   100%
+onboarding/apps.py                                              4      0      0      0   100%
+onboarding/cache.py                                            58      1      4      1    97%   89
+onboarding/catalogue.py                                        87      2     20      2    96%   82, 128
+onboarding/domain.py                                           68      0      2      0   100%
+onboarding/pager.py                                             9      0      0      0   100%
+onboarding/prompts.py                                          20      0      0      0   100%
+onboarding/reasons.py                                          34      0      0      0   100%
+onboarding/router.py                                           46      0     12      0   100%
+onboarding/schemas.py                                           8      0      0      0   100%
+onboarding/serializers.py                                      20      0      0      0   100%
+onboarding/service.py                                          48      1      8      0    98%   33
+onboarding/topic_model.py                                      53      0      8      0   100%
+onboarding/translation.py                                      23      0      6      0   100%
+onboarding/urls.py                                              3      0      0      0   100%
+onboarding/views.py                                            18      0      0      0   100%
+-------------------------------------------------------------------------------------------------------
+TOTAL                                                        1533     40    186      9    97%
+319 passed in 26.99s

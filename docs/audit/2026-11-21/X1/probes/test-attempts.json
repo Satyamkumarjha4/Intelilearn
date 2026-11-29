@@ -1,0 +1,58 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test/attempts",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempts": [
+   {
+    "id": "e3e1dfce-cd46-45c9-bd69-eb1753ca7eea",
+    "attempt_no": 1,
+    "status": "graded",
+    "awarded": 0,
+    "available": 20,
+    "percent": 0,
+    "band": "fail",
+    "duration_s": 0,
+    "submitted_at": "2026-11-28T15:29:30.783249Z"
+   },
+   {
+    "id": "566a1261-6731-4deb-8f93-fe0c57e0f045",
+    "attempt_no": 2,
+    "status": "graded",
+    "awarded": 0,
+    "available": 20,
+    "percent": 0,
+    "band": "fail",
+    "duration_s": 0,
+    "submitted_at": "2026-11-28T15:29:31.841357Z"
+   }
+  ],
+  "trend": {
+   "series": [
+    {
+     "attempt_no": 1,
+     "awarded": 0,
+     "available": 20,
+     "percent": 0,
+     "delta_previous": null,
+     "delta_best": null
+    },
+    {
+     "attempt_no": 2,
+     "awarded": 0,
+     "available": 20,
+     "percent": 0,
+     "delta_previous": 0,
+     "delta_best": 0
+    }
+   ],
+   "best_attempt_no": 1
+  }
+ }
+}
