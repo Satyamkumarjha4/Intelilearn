@@ -1,0 +1,4 @@
+'"<b>x</b>\\r\\nBcc: v@example.test"@example.test' -> 400 ['Enter a valid email address.']
+'audit-b3a-mi@example.test\r\nBcc: v@example.test' -> 400 ['Enter a valid email address.']
+'"<script>alert(1)</script>"@example.test' -> 202 {'status': 'verification_required'}
+   mail subject: Your Socra code | body mentions the name or address: False

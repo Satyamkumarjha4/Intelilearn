@@ -1,0 +1,4 @@
+payments/admin.py:18: unused variable 'obj' (100% confidence)
+payments/admin.py:21: unused variable 'obj' (100% confidence)
+payments/checks.py:12: unused variable 'app_configs' (100% confidence)
+payments/checks.py:108: unused variable 'app_configs' (100% confidence)

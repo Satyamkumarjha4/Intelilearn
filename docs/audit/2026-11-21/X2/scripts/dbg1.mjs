@@ -1,0 +1,14 @@
+import { chromium, shot, settle, sleep } from "./lib.mjs";
+import { newLearner } from "./flow.mjs";
+const b = await chromium.launch();
+const { ctx, page, mail } = await newLearner(b, "dbg");
+await ctx.clearCookies();
+await page.goto("/auth/forgot"); await settle(page);
+await page.locator("#email").fill(mail);
+const rs = []; page.on("response", (r) => { if (r.url().includes("/api/")) rs.push(r.status() + " " + r.url().replace("http://localhost:7400", "")); });
+await page.locator("form button[type=submit]").click();
+await sleep(4000);
+console.log(page.url(), rs);
+console.log((await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 300));
+await shot(page, "dbg-forgot");
+await b.close();

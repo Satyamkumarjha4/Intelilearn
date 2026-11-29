@@ -1,0 +1,7 @@
+create quiz: 202 {"quiz_id":"84134676-f89b-4357-a0da-98b4777db124","run_id":"68c2b08f-eeac-4b4d-9e2b-75936aec1e8d"}
+questions served: 10 types: ['numerical']
+submit #1: 500 after 35.7 s
+   attempt status afterwards: in_progress
+submit #2: 500 after 38.1 s
+   attempt status afterwards: in_progress
+cheap public call during the two submits: max 37.9 s over 3 calls (idle it is a few ms)

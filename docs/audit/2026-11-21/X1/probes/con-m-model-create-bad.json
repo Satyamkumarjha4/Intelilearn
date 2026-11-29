@@ -1,0 +1,27 @@
+{
+ "request": "POST /api/console/models",
+ "persona": "staff",
+ "body_sent": {
+  "provider": "zzz",
+  "name": ""
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "provider": [
+    "Object with key=zzz does not exist."
+   ],
+   "name": [
+    "This field may not be blank."
+   ]
+  }
+ }
+}

@@ -1,0 +1,15 @@
+hindi /onboarding -> /lessons [200] els=15 vis=15 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons -> /lessons [200] els=15 vis=15 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons/new -> /lessons/new [200] els=19 vis=19 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c -> /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c [200] els=12 vis=12 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=test -> /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=test [200] els=12 vis=12 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=sheets -> /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=sheets [200] els=12 vis=12 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=answers -> /lessons/473e7815-55b2-41b6-9278-fe2d804b7f6c?tab=answers [200] els=12 vis=12 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /quizzes -> /quizzes [200] els=7 vis=7 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /quizzes/new -> /quizzes/new [200] els=10 vis=10 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /wallet -> /wallet [200] els=8 vis=8 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /wallet/history -> /wallet/history [200] els=6 vis=6 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /streak -> /streak [200] els=5 vis=5 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /buy -> /buy [200] els=16 vis=16 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /buy/return -> /buy/return [200] els=6 vis=6 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+hindi /profile -> /profile [200] els=36 vis=36 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}

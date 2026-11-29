@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "new-learner",
+ "body_sent": {
+  "topic": "Fractions two",
+  "user_context": ""
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "b2f609df-95a6-43bc-825b-c0fac0cce9d2",
+  "run_id": "eaee55ae-a62a-4fcc-be62-4f6a7a5198a4"
+ }
+}

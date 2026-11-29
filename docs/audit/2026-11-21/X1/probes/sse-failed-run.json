@@ -1,0 +1,36 @@
+{
+ "request": "GET /api/runs/dc0b41a8-2938-4c9f-8915-a79d414ffce1/events",
+ "status": 200,
+ "headers": {
+  "content-type": "text/event-stream"
+ },
+ "response": [
+  {
+   "name": "snapshot",
+   "data": {
+    "status": "failed",
+    "stage": "failed",
+    "lesson_id": "93d6c860-3174-490b-99ec-d1e3c875992f",
+    "quiz_id": null,
+    "node_status": {
+     "level_gate": "done",
+     "plan_lesson": "running",
+     "entry_router": "done",
+     "load_context": "done",
+     "intent_router": "done",
+     "assess_from_source": "done"
+    },
+    "error": "Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan failed: fake/fake-model: OpenAIAuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided.', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}",
+    "awaiting": null,
+    "started_at": "2026-11-28T15:39:24.046824+00:00"
+   }
+  },
+  {
+   "name": "error",
+   "data": {
+    "message": "Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan failed: fake/fake-model: OpenAIAuthenticationError: Error code: 401 - {'error': {'message': 'Incorrect API key provided.', 'type': 'invalid_request_error', 'code': 'invalid_api_key'}}",
+    "code": "failed"
+   }
+  }
+ ]
+}

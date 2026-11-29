@@ -1,0 +1,24 @@
+  followup lesson: entry followup stage ready followup_of {
+  id: '3dd3216f-d814-4915-9a69-9f25a3ca794d',
+  title: 'Photosynthesis',
+  level: 'foundation'
+}
+  stepper/text: My lessons Foundations of Photosynthesis Foundations of Photosynthesis Beginner level Made from: Photosynthesis Diagnose (done) Your level (done) 3 Learn (you are here) 4 Test 5 Revisit Lesson Test To do Study sheets Quick check answers PAGE 1 OF 3 · INTRODUCT
+  tabs: Lesson | Test
+To do | Study sheets | Quick check answers
+FAIL F2b-001: a follow-up lesson (no quick check) does not show a Quick check step or tab tabs=Lesson | Test
+To do | Study sheets | Quick check answers
+  F2b-003: page before Page 1 of 3, after ArrowRight on the focused Lesson tab: Page 1 of 3; selected tab "Lesson"; url /lessons/3dd3216f-d814-4915-9a69-9f25a3ca794d?tab=lesson
+PASS F2b-003: ArrowRight on the focused tab moves the tab focus, not the book page Page 1 of 3 -> Page 1 of 3
+  iframes/frames: 2 sandbox attr: allow-scripts
+  repair requests after a benign ResizeObserver error inside the lesson: ["POST /lessons/3dd3216f-d814-4915-9a69-9f25a3ca794d/repair"]
+  overlay text: undefined
+FAIL F2b-005: a benign ResizeObserver message does not start an automatic repair ["POST /lessons/3dd3216f-d814-4915-9a69-9f25a3ca794d/repair"]
+  ledger bal=14 txsum=14 consistent held=[["quiz.create",2]] last=hold-2@quiz.create(held) commit+0@lesson.followup(committed) hold-5@lesson.followup(committed)
+  repair requests: ["POST /lessons/3dd3216f-d814-4915-9a69-9f25a3ca794d/repair"]
+  at 5 s: no overlay
+  buttons while the overlay is up:  | AL Asha Learner | PDF | | Introduction | Core | Advanced | ← Previous page | Next page →
+  keyboard focus (Tab x2) lands on: A:Quizzes
+  at 35 s: overlay gone
+  lesson stage ready ledger bal=14 txsum=14 consistent held=[["quiz.create",2]] last=hold-2@quiz.create(held) commit+0@lesson.followup(committed) hold-5@lesson.followup(committed)
+j16-lessonui {"steps":[{"n":"F2b-001: a follow-up lesson (no quick check) does not show a Quick check step or tab","pass":false,"extra":"tabs=Lesson | Test\nTo do | Study sheets | Quick check answers"},{"n":"F2b-003: ArrowRight on the focused tab moves the tab focus, not the book page","pass":true,"extra":"Page 1 of 3 -> Page 1 of 3"},{"n":"F2b-005: a benign ResizeObserver message does not start an automatic r

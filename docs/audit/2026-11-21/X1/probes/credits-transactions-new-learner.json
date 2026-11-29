@@ -1,0 +1,269 @@
+{
+ "request": "GET /api/credits/transactions",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "next": null,
+  "previous": null,
+  "results": [
+   {
+    "id": 62,
+    "kind": "used",
+    "text": "Used 2 credits for \u201cFractions\u201d",
+    "amount": 0,
+    "balance_after": 0,
+    "created_at": "2026-11-28T15:46:43.105725Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 59,
+    "kind": "reserved",
+    "text": "Reserved 2 credits for \u201cFractions\u201d",
+    "amount": -2,
+    "balance_after": 0,
+    "created_at": "2026-11-28T15:46:42.725427Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 43,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cFractions\u201d",
+    "amount": 0,
+    "balance_after": 2,
+    "created_at": "2026-11-28T15:37:58.225282Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 42,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cFractions\u201d",
+    "amount": -3,
+    "balance_after": 2,
+    "created_at": "2026-11-28T15:37:57.762431Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 41,
+    "kind": "used",
+    "text": "Used 5 credits for \u201cFoundations of Fractions\u201d",
+    "amount": 0,
+    "balance_after": 5,
+    "created_at": "2026-11-28T15:37:56.420826Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+     "title": "Foundations of Fractions"
+    }
+   },
+   {
+    "id": 40,
+    "kind": "reserved",
+    "text": "Reserved 5 credits for \u201cFoundations of Fractions\u201d",
+    "amount": -5,
+    "balance_after": 5,
+    "created_at": "2026-11-28T15:37:49.925942Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+     "title": "Foundations of Fractions"
+    }
+   },
+   {
+    "id": 39,
+    "kind": "used",
+    "text": "Used 2 credits for \u201cFractions\u201d",
+    "amount": 0,
+    "balance_after": 10,
+    "created_at": "2026-11-28T15:37:33.795884Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 38,
+    "kind": "reserved",
+    "text": "Reserved 2 credits for \u201cFractions\u201d",
+    "amount": -2,
+    "balance_after": 10,
+    "created_at": "2026-11-28T15:37:33.443576Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 37,
+    "kind": "used",
+    "text": "Used 7 credits for \u201cFractions\u201d",
+    "amount": 0,
+    "balance_after": 12,
+    "created_at": "2026-11-28T15:36:01.837883Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 36,
+    "kind": "reserved",
+    "text": "Reserved 7 credits for \u201cFractions\u201d",
+    "amount": -7,
+    "balance_after": 12,
+    "created_at": "2026-11-28T15:35:55.517733Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 35,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cFractions two\u201d",
+    "amount": 0,
+    "balance_after": 19,
+    "created_at": "2026-11-28T15:34:59.594779Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "b2f609df-95a6-43bc-825b-c0fac0cce9d2",
+     "title": "Fractions two"
+    }
+   },
+   {
+    "id": 34,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cFractions\u201d",
+    "amount": 0,
+    "balance_after": 19,
+    "created_at": "2026-11-28T15:34:59.310694Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 33,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cFractions two\u201d",
+    "amount": -3,
+    "balance_after": 19,
+    "created_at": "2026-11-28T15:34:59.280868Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "b2f609df-95a6-43bc-825b-c0fac0cce9d2",
+     "title": "Fractions two"
+    }
+   },
+   {
+    "id": 32,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cFractions\u201d",
+    "amount": -3,
+    "balance_after": 22,
+    "created_at": "2026-11-28T15:34:59.032331Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+     "title": "Fractions"
+    }
+   },
+   {
+    "id": 31,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cPhotosynthesis\u201d",
+    "amount": 0,
+    "balance_after": 25,
+    "created_at": "2026-11-28T15:34:54.314624Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "83d5697f-10ae-49c0-a551-26dffeb57b82",
+     "title": "Photosynthesis"
+    }
+   },
+   {
+    "id": 30,
+    "kind": "earned",
+    "text": "Earned 1 credit for studying today",
+    "amount": 1,
+    "balance_after": 25,
+    "created_at": "2026-11-28T15:34:53.667210Z",
+    "subject": null
+   },
+   {
+    "id": 29,
+    "kind": "used",
+    "text": "Used 3 credits for \u201cPhotosynthesis\u201d",
+    "amount": 0,
+    "balance_after": 24,
+    "created_at": "2026-11-28T15:34:53.645730Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "46a74d4c-d0d4-4134-8207-3d3514202627",
+     "title": "Photosynthesis"
+    }
+   },
+   {
+    "id": 28,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cPhotosynthesis\u201d",
+    "amount": -3,
+    "balance_after": 24,
+    "created_at": "2026-11-28T15:34:53.274441Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "83d5697f-10ae-49c0-a551-26dffeb57b82",
+     "title": "Photosynthesis"
+    }
+   },
+   {
+    "id": 27,
+    "kind": "reserved",
+    "text": "Reserved 3 credits for \u201cPhotosynthesis\u201d",
+    "amount": -3,
+    "balance_after": 27,
+    "created_at": "2026-11-28T15:34:53.273945Z",
+    "subject": {
+     "kind": "lesson",
+     "id": "46a74d4c-d0d4-4134-8207-3d3514202627",
+     "title": "Photosynthesis"
+    }
+   },
+   {
+    "id": 1,
+    "kind": "earned",
+    "text": "Welcome gift: 30 credits",
+    "amount": 30,
+    "balance_after": 30,
+    "created_at": "2026-11-28T15:27:24.655544Z",
+    "subject": null
+   }
+  ]
+ }
+}

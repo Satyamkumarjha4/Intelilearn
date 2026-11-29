@@ -1,0 +1,132 @@
+{
+ "request": "GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/attempts/800fd7fd-7ba4-43e4-bea5-57eff4203cc1",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "800fd7fd-7ba4-43e4-bea5-57eff4203cc1",
+  "attempt_no": 1,
+  "status": "in_progress",
+  "error": "",
+  "questions": [
+   {
+    "id": "t1",
+    "type": "mcq",
+    "question": "Case wf25 w26f w3ce wfa9: a easy mcq question number 1 in set 0 about Photosynthesis?",
+    "marks": 1,
+    "options": [
+     "Wrong 1A",
+     "Wrong 1B",
+     "Right 1",
+     "Wrong 1C"
+    ]
+   },
+   {
+    "id": "t2",
+    "type": "msq",
+    "question": "Case w590 w9d5 w673 w8d3: a basic msq question number 2 in set 0 about Photosynthesis?",
+    "marks": 2,
+    "options": [
+     "Right 2A",
+     "Wrong 2B",
+     "Right 2C",
+     "Wrong 2D"
+    ]
+   },
+   {
+    "id": "t3",
+    "type": "short_answer",
+    "question": "Case w5d1 wb50 wddd w37f: a basic short_answer question number 3 in set 0 about Photosynthesis?",
+    "marks": 2
+   },
+   {
+    "id": "t4",
+    "type": "mcq",
+    "question": "Case wdec wa6e wa79 wec6: a basic mcq question number 4 in set 0 about Photosynthesis?",
+    "marks": 1,
+    "options": [
+     "Wrong 4A",
+     "Wrong 4B",
+     "Right 4",
+     "Wrong 4C"
+    ]
+   },
+   {
+    "id": "t5",
+    "type": "msq",
+    "question": "Case w681 wa32 w711 w813: a standard msq question number 5 in set 0 about Photosynthesis?",
+    "marks": 2,
+    "options": [
+     "Right 5A",
+     "Wrong 5B",
+     "Right 5C",
+     "Wrong 5D"
+    ]
+   },
+   {
+    "id": "t6",
+    "type": "short_answer",
+    "question": "Case we40 w61d w4a5 wcc2: a standard short_answer question number 1 in set 0 about Photosynthesis?",
+    "marks": 2
+   },
+   {
+    "id": "t7",
+    "type": "mcq",
+    "question": "Case wc15 wd2d waf3 wb7a: a standard mcq question number 2 in set 0 about Photosynthesis?",
+    "marks": 1,
+    "options": [
+     "Wrong 2A",
+     "Wrong 2B",
+     "Right 2",
+     "Wrong 2C"
+    ]
+   },
+   {
+    "id": "t8",
+    "type": "msq",
+    "question": "Case wd10 w571 w228 w23d: a standard msq question number 3 in set 0 about Photosynthesis?",
+    "marks": 2,
+    "options": [
+     "Right 3A",
+     "Wrong 3B",
+     "Right 3C",
+     "Wrong 3D"
+    ]
+   },
+   {
+    "id": "t9",
+    "type": "short_answer",
+    "question": "Case wf11 w7ff w08a w97c: a difficult short_answer question number 4 in set 0 about Photosynthesis?",
+    "marks": 3
+   },
+   {
+    "id": "t10",
+    "type": "mcq",
+    "question": "Case w66a we38 w57c w43a: a difficult mcq question number 5 in set 0 about Photosynthesis?",
+    "marks": 2,
+    "options": [
+     "Wrong 5A",
+     "Wrong 5B",
+     "Right 5",
+     "Wrong 5C"
+    ]
+   }
+  ],
+  "total_marks": 18,
+  "answers": {},
+  "result": null,
+  "awarded": null,
+  "available": null,
+  "band": "",
+  "duration_s": null,
+  "recommendations": null,
+  "started_at": "2026-11-28T15:42:53.682702Z",
+  "submitted_at": null,
+  "graded_at": null
+ }
+}

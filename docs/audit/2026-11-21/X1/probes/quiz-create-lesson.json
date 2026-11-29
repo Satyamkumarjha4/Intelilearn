@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/create-lesson",
+ "persona": "monthly",
+ "body_sent": {
+  "attempt_id": "800fd7fd-7ba4-43e4-bea5-57eff4203cc1"
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "03794af6-5a9c-48d7-ad8d-62998c12996a",
+  "run_id": "dc86ab70-a166-4f2e-b1b0-4020c112171a"
+ }
+}

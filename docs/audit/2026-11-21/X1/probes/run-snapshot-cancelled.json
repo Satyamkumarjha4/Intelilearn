@@ -1,0 +1,28 @@
+{
+ "request": "GET /api/runs/d4186f7e-8ace-493c-a2bd-ca3cc3172e0d",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "d4186f7e-8ace-493c-a2bd-ca3cc3172e0d",
+  "lesson_id": "c9dc5eb7-1be0-4d93-a673-49e8e1db8adf",
+  "quiz_id": null,
+  "graph": "flow",
+  "trigger": "start",
+  "status": "cancelled",
+  "node_status": {
+   "level_gate": "done",
+   "plan_lesson": "running",
+   "entry_router": "done",
+   "load_context": "done",
+   "intent_router": "done",
+   "assess_from_source": "done"
+  },
+  "error": ""
+ }
+}

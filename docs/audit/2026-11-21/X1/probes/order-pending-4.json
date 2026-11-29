@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/payments/orders",
+ "persona": "hindi",
+ "body_sent": {
+  "plan": "one_time",
+  "credits": 50
+ },
+ "status": 429,
+ "headers": {
+  "content-type": "application/json",
+  "retry-after": "3586",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Request was throttled. Expected available in 3586 seconds.",
+  "code": "throttled"
+ }
+}

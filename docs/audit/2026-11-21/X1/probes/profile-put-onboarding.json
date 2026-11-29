@@ -1,0 +1,38 @@
+{
+ "request": "PUT /api/profile",
+ "persona": "new-learner",
+ "body_sent": {
+  "education_level": "school",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "learning_preference": "visual",
+  "goal": "exam_prep",
+  "preferred_language": "en",
+  "notes": ""
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, PATCH, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [
+  "05 Dec 2026 15:43:28 GMT; HttpOnly; Max-Age",
+  "lc_onboarded"
+ ],
+ "response": {
+  "name": "Nia New",
+  "email": "audit-new-learner@example.test",
+  "education_level": "school",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "preferred_language": "en",
+  "learning_preference": "visual",
+  "goal": "exam_prep",
+  "notes": "",
+  "timezone": "",
+  "effective_timezone": "Asia/Kolkata",
+  "timezone_locked_until": null,
+  "profile_complete": true,
+  "updated_at": "2026-11-28T15:43:28.093638Z"
+ }
+}

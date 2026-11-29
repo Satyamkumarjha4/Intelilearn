@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/choice",
+ "persona": "new-learner",
+ "body_sent": {
+  "choice": "lesson"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The lesson is not waiting for a study sheet choice.",
+  "code": "wrong_stage"
+ }
+}

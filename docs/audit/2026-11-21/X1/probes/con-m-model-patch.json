@@ -1,0 +1,70 @@
+{
+ "request": "PATCH /api/console/models/1",
+ "persona": "staff",
+ "body_sent": {
+  "label": "Fake model"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": 1,
+  "provider": "fake",
+  "name": "fake-model",
+  "label": "Fake model",
+  "enabled": true,
+  "api_key_set": true,
+  "default_params": {},
+  "supports_structured_output": true,
+  "structured_output_method": "json_schema",
+  "supports_tool_calling": true,
+  "supports_parallel_tool_calls": false,
+  "supports_vision": true,
+  "supports_reasoning": false,
+  "reasoning_control": "none",
+  "reasoning_disables_sampling": false,
+  "context_window": 1000000,
+  "max_output_tokens": 65536,
+  "rpm_limit": null,
+  "input_cost_per_mtok": null,
+  "output_cost_per_mtok": null,
+  "bound_nodes": [
+   "alignment.judge",
+   "code.repair",
+   "diagnostic.generate",
+   "diagnostic.review",
+   "interactive.generate",
+   "interactive.plan",
+   "learner.assess",
+   "lesson.plan",
+   "media.search",
+   "media.verify",
+   "page.compile",
+   "page.generate",
+   "prerequisites.plan",
+   "runtime.repair",
+   "study.generate",
+   "test.generate",
+   "test.grade",
+   "topic.traits"
+  ],
+  "last_probe": null,
+  "tier": "",
+  "status": "stable",
+  "shutdown_on": null,
+  "reasoning_levels": [],
+  "reasoning_off": "",
+  "strict_structured": false,
+  "min_cache_tokens": null,
+  "max_request_tokens": null,
+  "price": null,
+  "next_price": null,
+  "warnings": [
+   "No price: its calls have no cost."
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+start balance 0
+order 201 pending 10000
+no signature header       400
+wrong signature           400
+empty signature           400
+settings.py default secret 400
+sig of body A, body B sent 400
+uppercase hex signature    400
+unknown gateway 'stripe'   404
+unknown gateway 'paypal'   404
+body 256 KB + 1            413
+balance after forgeries 0 pending
+amount 1 paisa   {'received': 1} 0
+amount USD       {'received': 1} 0
+amount x2        {'received': 1} 0
+refund while pending {'received': 1} pending
+20 x same event: [200] balance 50
+20 x distinct success events: [200] balance 50
+failed after fulfilled 200 fulfilled 50
+10 x full refund at once: [200] refunded 10000 of 10000 balance 0
+refund over the amount again 200 0

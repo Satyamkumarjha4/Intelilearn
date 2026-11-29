@@ -1,0 +1,13 @@
+code 1 (resend 202): 20 parallel wrong guesses -> [400]
+code 1: the RIGHT code after the parallel burst -> 400 (dead after 5 tries)
+code 2 (resend 202, mailed=True): 5 wrong guesses -> [429, 429, 429, 429, 429]
+code 3 (resend 202, mailed=True): 5 wrong guesses -> [429, 429, 429, 429, 429]
+code 4 (resend 202, mailed=True): 5 wrong guesses -> [429, 429, 429, 429, 429]
+code 4: the RIGHT code -> 429 throttled
+52 objects imported automatically (use -v 2 for details).
+
+code login attempts 5 dead 
+code login attempts 0 dead 
+code login attempts 0 dead 
+code login attempts 0  
+lock strikes 1 locked_until set False

@@ -1,0 +1,51 @@
+theme | pair | ratio | need | verdict
+light | text-destructive on bg-card (Alert destructive, form errors, profile/onboarding) | 3.83 | 4.5 | FAIL
+dark | text-destructive on bg-card (Alert destructive, form errors, profile/onboarding) | 5.67 | 4.5 | ok
+light | text-destructive on bg-background | 3.68 | 4.5 | FAIL
+dark | text-destructive on bg-background | 6.31 | 4.5 | ok
+light | text-destructive/90 on bg-card (AlertDescription destructive) | 3.28 | 4.5 | FAIL
+dark | text-destructive/90 on bg-card (AlertDescription destructive) | 4.78 | 4.5 | ok
+light | Badge destructive: text-destructive on destructive/10 | 3.42 | 4.5 | FAIL
+dark | Badge destructive: text-destructive on destructive/10 | 4.97 | 4.5 | ok
+light | tab trigger: text-foreground/60 on bg-muted (TabsList default) | 4.51 | 4.5 | ok
+dark | tab trigger: text-foreground/60 on bg-muted (TabsList default) | 5.03 | 4.5 | ok
+light | text-muted-foreground on bg-muted | 4.94 | 4.5 | ok
+dark | text-muted-foreground on bg-muted | 6.13 | 4.5 | ok
+light | text-muted-foreground on bg-card | 5.44 | 4.5 | ok
+dark | text-muted-foreground on bg-card | 7.04 | 4.5 | ok
+light | text-marigold-text on bg-marigold-soft (cost label, notices) | 5.34 | 4.5 | ok
+dark | text-marigold-text on bg-marigold-soft (cost label, notices) | 7.81 | 4.5 | ok
+light | text-muted-foreground on bg-marigold-soft (pricing 'what credits buy' caption) | 4.72 | 4.5 | ok
+dark | text-muted-foreground on bg-marigold-soft (pricing 'what credits buy' caption) | 5.31 | 4.5 | ok
+light | text-destructive-text on bg-destructive-soft (short cost label) | 5.70 | 4.5 | ok
+dark | text-destructive-text on bg-destructive-soft (short cost label) | 6.63 | 4.5 | ok
+light | text-success-text on bg-success-soft | 6.12 | 4.5 | ok
+dark | text-success-text on bg-success-soft | 7.44 | 4.5 | ok
+light | text-insight-text on bg-insight-soft | 6.10 | 4.5 | ok
+dark | text-insight-text on bg-insight-soft | 7.13 | 4.5 | ok
+light | text-primary-text on bg-primary-soft | 5.29 | 4.5 | ok
+dark | text-primary-text on bg-primary-soft | 7.15 | 4.5 | ok
+light | text-primary-text on bg-card | 6.05 | 4.5 | ok
+dark | text-primary-text on bg-card | 9.78 | 4.5 | ok
+light | text-primary-text on bg-background | 5.81 | 4.5 | ok
+dark | text-primary-text on bg-background | 10.88 | 4.5 | ok
+light | text-marigold-foreground on bg-marigold (CTA band, badge) | 8.41 | 4.5 | ok
+dark | text-marigold-foreground on bg-marigold (CTA band, badge) | 9.02 | 4.5 | ok
+light | text-muted-foreground on bg-background | 5.22 | 4.5 | ok
+dark | text-muted-foreground on bg-background | 7.83 | 4.5 | ok
+light | landing progress panel dark: text-foreground on primary-soft | 13.48 | 4.5 | ok
+dark | landing progress panel dark: text-foreground on primary-soft | 10.29 | 4.5 | ok
+light | landing progress panel dark: eyebrow/icon marigold-text on primary-soft | 5.38 | 4.5 | ok
+dark | landing progress panel dark: eyebrow/icon marigold-text on primary-soft | 7.57 | 4.5 | ok
+light | landing progress panel light: marigold-soft icon on primary-deep (large icon, 3:1) | 4.39 | 3 | ok
+dark | landing progress panel light: marigold-soft icon on primary-deep (large icon, 3:1) | 3.02 | 3 | ok
+light | streak 'pending' day: text-primary-text on bg-card | 6.05 | 4.5 | ok
+dark | streak 'pending' day: text-primary-text on bg-card | 9.78 | 4.5 | ok
+light | streak repaired: marigold-text on marigold-soft | 5.34 | 4.5 | ok
+dark | streak repaired: marigold-text on marigold-soft | 7.81 | 4.5 | ok
+light | streak missed: muted-foreground on muted | 4.94 | 4.5 | ok
+dark | streak missed: muted-foreground on muted | 6.13 | 4.5 | ok
+light | border (border-border) on card, non-text 3:1 (inputs, tiles) | 1.34 | 3 | FAIL
+dark | border (border-border) on card, non-text 3:1 (inputs, tiles) | 1.43 | 3 | FAIL
+light | input border on card, non-text 3:1 | 1.34 | 3 | FAIL
+dark | input border on card, non-text 3:1 | 1.43 | 3 | FAIL

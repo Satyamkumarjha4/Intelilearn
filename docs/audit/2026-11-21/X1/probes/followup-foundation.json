@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/followups",
+ "persona": "new-learner",
+ "body_sent": {
+  "level": "foundation"
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+  "run_id": "03a4317c-f112-4c07-9672-334ea4dc7ade"
+ }
+}

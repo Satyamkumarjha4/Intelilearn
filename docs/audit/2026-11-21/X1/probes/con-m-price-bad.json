@@ -1,0 +1,23 @@
+{
+ "request": "PATCH /api/console/credits/prices/followup.advanced",
+ "persona": "staff",
+ "body_sent": {
+  "credits": -1
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "credits": [
+    "Ensure this value is greater than or equal to 0."
+   ]
+  }
+ }
+}

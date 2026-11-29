@@ -1,0 +1,10 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.isEnabled: Target page, context or browser has been closed
+    at /home/satyamkumarjha/WebDev/Lesson Crafter/docs/audit/2026-11-21/X2/scripts/j12c-slow.mjs:16:82 {
+  log: []
+}
+
+Node.js v22.22.2

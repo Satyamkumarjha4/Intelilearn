@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt",
+ "persona": "new-learner",
+ "body_sent": {
+  "answers": {
+   "q1": 9
+  }
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Answer every question (missing: q2, q3, q4, q5, q6, q7, q8, q9, q10).",
+  "code": "invalid_answers"
+ }
+}

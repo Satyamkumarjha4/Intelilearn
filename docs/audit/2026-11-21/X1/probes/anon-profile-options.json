@@ -1,0 +1,94 @@
+{
+ "request": "GET /api/profile/options",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "cache-control": "public, max-age=3600",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "education_level": [
+   {
+    "value": "school",
+    "label": "School"
+   },
+   {
+    "value": "undergraduate",
+    "label": "Undergraduate"
+   },
+   {
+    "value": "postgraduate",
+    "label": "Postgraduate"
+   },
+   {
+    "value": "professional",
+    "label": "Working professional"
+   },
+   {
+    "value": "self_learner",
+    "label": "Self-learner"
+   }
+  ],
+  "learning_preference": [
+   {
+    "value": "visual",
+    "label": "Visual"
+   },
+   {
+    "value": "reading",
+    "label": "Reading"
+   },
+   {
+    "value": "hands_on",
+    "label": "Hands-on"
+   },
+   {
+    "value": "mixed",
+    "label": "Mixed"
+   }
+  ],
+  "goal": [
+   {
+    "value": "exam_prep",
+    "label": "Exam preparation"
+   },
+   {
+    "value": "deep_understanding",
+    "label": "Deep understanding"
+   },
+   {
+    "value": "quick_overview",
+    "label": "Quick overview"
+   },
+   {
+    "value": "interview_prep",
+    "label": "Interview preparation"
+   }
+  ],
+  "preferred_language": [
+   {
+    "value": "en",
+    "label": "English"
+   },
+   {
+    "value": "hi",
+    "label": "Hindi"
+   },
+   {
+    "value": "es",
+    "label": "Spanish"
+   },
+   {
+    "value": "fr",
+    "label": "French"
+   },
+   {
+    "value": "de",
+    "label": "German"
+   }
+  ]
+ }
+}

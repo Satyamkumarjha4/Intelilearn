@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/quick-quizzes/topic-traits",
+ "persona": "new-learner",
+ "body_sent": {
+  "topic": "Solve quadratic equations numerically"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "numerical": true,
+  "code": false,
+  "source": "model"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/payments/orders",
+ "persona": "hindi",
+ "body_sent": {
+  "plan": "nope"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That plan is not available.",
+  "code": "invalid_plan"
+ }
+}

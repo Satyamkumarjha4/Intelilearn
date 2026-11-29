@@ -1,0 +1,27 @@
+{
+ "request": "PATCH /api/console/flow-settings",
+ "persona": "staff",
+ "body_sent": {
+  "band_fail_below": 500,
+  "question_batch_size": "abc"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PATCH, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "band_fail_below": [
+    "Ensure this value is less than or equal to 100."
+   ],
+   "question_batch_size": [
+    "A valid integer is required."
+   ]
+  }
+ }
+}

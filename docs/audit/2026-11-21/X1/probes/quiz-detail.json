@@ -1,0 +1,62 @@
+{
+ "request": "GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+  "topic": "Binary search",
+  "source_type": "lessons",
+  "stage": "ready",
+  "error": "",
+  "level": "proficient",
+  "level_source": "self_rating",
+  "config": {
+   "num_questions": 5,
+   "types": [
+    "mcq"
+   ],
+   "level_mode": "self_rating",
+   "self_rating": 4.0
+  },
+  "sources": [
+   {
+    "lesson_id": "7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+    "title": "Binary search",
+    "level": "proficient",
+    "share": 5
+   }
+  ],
+  "attempts": [
+   {
+    "id": "2b70021e-8aa7-46db-b20b-007fa7330e73",
+    "attempt_no": 1,
+    "status": "in_progress",
+    "awarded": null,
+    "available": null,
+    "percent": null,
+    "band": "",
+    "duration_s": null,
+    "submitted_at": null
+   }
+  ],
+  "trend": {
+   "series": [],
+   "best_attempt_no": null
+  },
+  "open_attempt": {
+   "id": "2b70021e-8aa7-46db-b20b-007fa7330e73",
+   "attempt_no": 1,
+   "status": "in_progress"
+  },
+  "run_id": null,
+  "can_create_lesson": false,
+  "created_at": "2026-11-28T15:29:32.956312Z",
+  "updated_at": "2026-11-28T15:29:33.242485Z"
+ }
+}

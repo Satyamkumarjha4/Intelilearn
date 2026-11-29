@@ -1,0 +1,1 @@
+{"request": "GET /api/auth/oauth/finish", "status": 200, "response": {"email": "fake-06de6d1ab835@example.com", "name": "Fake Person"}}

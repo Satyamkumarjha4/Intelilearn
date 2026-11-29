@@ -1,0 +1,27 @@
+{
+ "request": "GET /api/console/revenue",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "range": "7d",
+  "period": {
+   "start": "2026-11-22T00:00:00Z",
+   "end": "2026-11-28T15:41:04.950440Z"
+  },
+  "orders": 3,
+  "paid": "1581.00",
+  "refunded": "0.00",
+  "net": "1581.00",
+  "model_cost_usd": "0.0000",
+  "model_cost": "0.00",
+  "after_model_cost": "1581.00",
+  "usd_inr_rate": "90"
+ }
+}

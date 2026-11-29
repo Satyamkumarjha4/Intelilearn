@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/submit",
+ "persona": "new-learner",
+ "body_sent": {},
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That attempt is over. Its answers and score cannot be changed.",
+  "code": "attempt_sealed"
+ }
+}

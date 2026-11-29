@@ -1,0 +1,28 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic/attempt",
+ "persona": "new-learner",
+ "body_sent": {
+  "answers": {
+   "q1": 0,
+   "q2": 1,
+   "q3": 2,
+   "q4": 3,
+   "q5": 0,
+   "q6": "dont_know",
+   "q7": "dont_know",
+   "q8": "dont_know",
+   "q9": "dont_know",
+   "q10": "dont_know"
+  }
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "This quiz was already answered.",
+  "code": "already_attempted"
+ }
+}

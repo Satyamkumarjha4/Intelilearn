@@ -1,0 +1,13 @@
+{
+ "request": "GET /api/console/payments/shortfalls",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": []
+}

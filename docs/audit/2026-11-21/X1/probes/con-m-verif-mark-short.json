@@ -1,0 +1,23 @@
+{
+ "request": "POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/verification/mark-verified",
+ "persona": "staff",
+ "body_sent": {
+  "reason": "short"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "reason": [
+    "Say why, in at least 10 characters."
+   ]
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "request": "GET /api/profile",
+ "persona": "hindi",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, PATCH, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "name": "Hari Hindi",
+  "email": "audit-hindi@example.test",
+  "education_level": "school",
+  "grade_or_year": "9",
+  "field_of_study": "",
+  "preferred_language": "hi",
+  "learning_preference": "mixed",
+  "goal": "exam_prep",
+  "notes": "",
+  "timezone": "",
+  "effective_timezone": "Asia/Kolkata",
+  "timezone_locked_until": null,
+  "profile_complete": true,
+  "updated_at": "2026-11-28T15:29:37.969507Z"
+ }
+}

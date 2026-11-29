@@ -1,0 +1,30 @@
+{
+ "request": "GET /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/erasure",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "learner": {
+   "id": "dabf972b-fe10-4dd2-99db-a3d7f73a1b1a",
+   "name": "Hana History",
+   "email": "audit-history@example.test"
+  },
+  "erased": false,
+  "blocked": "",
+  "lessons": 1,
+  "quizzes": 1,
+  "open_reserves": 0,
+  "credits_to_forfeit": 300,
+  "refresh_tokens": 1,
+  "sessions": 0,
+  "ledger_rows_kept": 12,
+  "purchases_kept": 0,
+  "orders_kept": 0
+ }
+}

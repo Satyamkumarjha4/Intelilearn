@@ -1,0 +1,65 @@
+{
+ "request": "GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "06ea15d5-ae68-4364-bc46-198787d05dbb",
+  "topic": "Sheets only topic",
+  "stage": "ready",
+  "route": "",
+  "title": "",
+  "level": "foundation",
+  "entry": "self_rating",
+  "intent": "sheets",
+  "sheets_only": true,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:47:49.935125Z",
+  "updated_at": "2026-11-28T15:47:50.432501Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 2,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "self_rating",
+  "self_rating": 2.5,
+  "sheets_asked": [
+   "cheat_sheet",
+   "revision_sheet"
+  ],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": {
+   "level": "foundation",
+   "source": "self_rating",
+   "known_concepts": [],
+   "gaps": [],
+   "start_point": "Begin with the basics the learner has probably met, then move quickly to the core ideas.",
+   "confidence": "low"
+  },
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": null,
+   "prerequisite": null
+  },
+  "materials": [
+   "cheat_sheet",
+   "revision_sheet"
+  ]
+ }
+}

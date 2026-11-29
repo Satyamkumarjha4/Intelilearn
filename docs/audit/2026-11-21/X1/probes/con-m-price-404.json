@@ -1,0 +1,18 @@
+{
+ "request": "PATCH /api/console/credits/prices/nope",
+ "persona": "staff",
+ "body_sent": {
+  "credits": 1
+ },
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "error"
+ }
+}

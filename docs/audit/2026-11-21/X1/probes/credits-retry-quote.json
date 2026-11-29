@@ -1,0 +1,20 @@
+{
+ "request": "GET /api/credits/retry-quote?lesson=7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "action": "lesson.retry",
+  "lines": [],
+  "due_now": 0,
+  "later_lines": [],
+  "later": 0,
+  "total": 0,
+  "exempt": false
+ }
+}

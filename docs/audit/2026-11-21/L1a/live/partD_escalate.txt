@@ -1,0 +1,9 @@
+Mock, monthly persona, Quick check "Binary search", fake rule {"mode":"rejected","schema":"DiagnosticBundle","times":1}; chain [K(keyless, skipped), A, B, C]
+node                provider attempt fallback status       rejection
+diagnostic.generate fakea    1       0        ok           Question q1: options must all be different.   <- validator refused the bundle
+diagnostic.generate fakea    1       0        fatal_error  (OptionRepair: fake has no canned DiagnosticQuestion -> 400)
+diagnostic.generate fakeb    1       1        fatal_error  (OptionRepair, layer 2)
+diagnostic.generate fakec    1       2        fatal_error  (OptionRepair, layer 3) -> AllModelsFailed caught, question left as it was
+diagnostic.generate fakea    1       0        ok           <- graph retry (attempt 2) starts again at layer 1: escalate-on-retry not built (M4, roadmap.md:282)
+diagnostic.review   fakea    1       0        ok
+Lesson reached awaiting_diagnostic in 3 s.

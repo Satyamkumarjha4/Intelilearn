@@ -1,0 +1,22 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/followups",
+ "persona": "new-learner",
+ "body_sent": {
+  "level": "bogus"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "level": [
+    "\"bogus\" is not a valid choice."
+   ]
+  }
+ }
+}

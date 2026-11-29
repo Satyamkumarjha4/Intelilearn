@@ -1,0 +1,29 @@
+{
+ "request": "POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer",
+ "persona": "monthly",
+ "body_sent": {
+  "question_id": "q7",
+  "answer": null
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "done": false,
+  "step": 3,
+  "total": 5,
+  "question": {
+   "id": "q6",
+   "question": "(moderate) Which statement about idea 6 of Photosynthesis is true?",
+   "options": [
+    "A false claim X about idea 6",
+    "The true statement about idea 6",
+    "A false claim Y about idea 6",
+    "A false claim Z about idea 6"
+   ]
+  }
+ }
+}

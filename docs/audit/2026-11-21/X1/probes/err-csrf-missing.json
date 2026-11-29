@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "history",
+ "body_sent": {
+  "topic": "x"
+ },
+ "status": 403,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "CSRF Failed: CSRF token missing.",
+  "code": "permission_denied"
+ }
+}

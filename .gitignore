@@ -41,3 +41,5 @@ docs/audit/*/personas.local
 docs/audit/**/*.zip
 docs/audit/**/*.webm
 docs/audit/**/*.trace
+# test-run output over 1 MB each (docs/audit/RUNBOOK.md): the summaries are in the reports
+docs/audit/**/*-junit.xml

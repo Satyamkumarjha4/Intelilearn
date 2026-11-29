@@ -1,0 +1,21 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "zero-credits",
+ "body_sent": {
+  "topic": "Fractions",
+  "entry": "self_rating",
+  "self_rating": 3
+ },
+ "status": 402,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "You need 10 credits for this and have 0.",
+  "code": "insufficient_credits",
+  "required": 10,
+  "available": 0
+ }
+}

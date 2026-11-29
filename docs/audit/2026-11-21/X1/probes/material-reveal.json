@@ -1,0 +1,92 @@
+{
+ "request": "GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials/cheat_sheet?reveal=q1",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "kind": "cheat_sheet",
+  "content": {
+   "title": "Fractions: cheat sheet",
+   "summary": "The essentials of Fractions.",
+   "sections": [
+    {
+     "items": [
+      {
+       "kind": "formula",
+       "label": "What Fractions is (0)",
+       "content": "Remember: What Fractions is works like this in Fractions.",
+       "formula": "T(n) = O(\\log n)",
+       "variables": [
+        {
+         "symbol": "n",
+         "meaning": "size of the input"
+        }
+       ],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Why Fractions matters (1)",
+       "content": "Remember: Why Fractions matters works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The vocabulary of Fractions (2)",
+       "content": "Remember: The vocabulary of Fractions works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The main idea of Fractions (3)",
+       "content": "Remember: The main idea of Fractions works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Key ideas"
+    },
+    {
+     "items": [
+      {
+       "kind": "rule",
+       "label": "A worked example of Fractions (4)",
+       "content": "Remember: A worked example of Fractions works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "The usual steps of Fractions (5)",
+       "content": "Remember: The usual steps of Fractions works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      },
+      {
+       "kind": "rule",
+       "label": "Limits of Fractions (6)",
+       "content": "Remember: Limits of Fractions works like this in Fractions.",
+       "formula": "",
+       "variables": [],
+       "when_to_use": "Whenever the input is ordered."
+      }
+     ],
+     "heading": "Watch out for"
+    }
+   ]
+  },
+  "solutions": {}
+ }
+}

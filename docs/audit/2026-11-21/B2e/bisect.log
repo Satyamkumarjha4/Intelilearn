@@ -1,0 +1,13 @@
+A_AUTH_CODE_DIGITS 62
+B_code_and_signup_rules 9
+C_oauth_cookie_minutes 2
+D_code_send_check_rates 3
+E_other_throttle_rates 6
+F_llm_reasoning_budgets 3
+G_contact_and_mail 1
+H_retention_days 2
+I_console_budget_and_fx 3
+J_payments_flags 1
+K_action_gate_and_sink 1
+L_provider_keys_present 0
+M_misc_runtime 0

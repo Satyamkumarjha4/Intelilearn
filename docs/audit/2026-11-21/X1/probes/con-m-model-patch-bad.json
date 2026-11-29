@@ -1,0 +1,23 @@
+{
+ "request": "PATCH /api/console/models/1",
+ "persona": "staff",
+ "body_sent": {
+  "context_window": 0
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "context_window": [
+    "Ensure this value is greater than or equal to 1."
+   ]
+  }
+ }
+}

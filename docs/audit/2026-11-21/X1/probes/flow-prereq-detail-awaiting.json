@@ -1,0 +1,79 @@
+{
+ "request": "GET /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "97410f00-3c0a-4036-8c95-f702af1f42ff",
+  "topic": "Wrong path topic",
+  "stage": "awaiting_prerequisite",
+  "route": "prerequisite",
+  "title": "",
+  "level": "",
+  "entry": "diagnostic",
+  "intent": "lesson",
+  "sheets_only": false,
+  "followup_level": "",
+  "created_at": "2026-11-28T15:47:21.320580Z",
+  "updated_at": "2026-11-28T15:47:23.164146Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 0,
+  "followup_of": null,
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "direct",
+  "level_source": "",
+  "self_rating": null,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": null,
+  "prerequisites_to_cover": [],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": {
+    "correct": 0,
+    "total": 10,
+    "dont_know": 10,
+    "by_band": {
+     "hard": [
+      0,
+      2
+     ],
+     "basic": [
+      0,
+      2
+     ],
+     "moderate": [
+      0,
+      2
+     ],
+     "easy_moderate": [
+      0,
+      2
+     ],
+     "moderate_hard": [
+      0,
+      2
+     ]
+    },
+    "route": "prerequisite"
+   },
+   "prerequisite": null
+  },
+  "materials": []
+ }
+}

@@ -1,0 +1,20 @@
+round  0 offset   0 ms -> cancelled  stage=ready    free_lesson=True
+round  1 offset  20 ms -> done       stage=ready    free_lesson=False
+round  2 offset  40 ms -> done       stage=ready    free_lesson=False
+round  3 offset  80 ms -> done       stage=ready    free_lesson=False
+round  4 offset 120 ms -> done       stage=ready    free_lesson=False
+round  5 offset 200 ms -> done       stage=ready    free_lesson=False
+round  6 offset   0 ms -> cancelled  stage=ready    free_lesson=True
+round  7 offset  20 ms -> done       stage=ready    free_lesson=False
+round  8 offset  40 ms -> done       stage=ready    free_lesson=False
+round  9 offset  80 ms -> done       stage=ready    free_lesson=False
+round 10 offset 120 ms -> done       stage=ready    free_lesson=False
+round 11 offset 200 ms -> done       stage=ready    free_lesson=False
+
+win rate per offset (lesson delivered, credits back):
+    0 ms: 2/2
+   20 ms: 0/2
+   40 ms: 0/2
+   80 ms: 0/2
+  120 ms: 0/2
+  200 ms: 0/2

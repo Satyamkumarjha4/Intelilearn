@@ -1,0 +1,12 @@
+{
+ "request": "DELETE /api/console/testimonials/1",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 204,
+ "headers": {
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": ""
+}

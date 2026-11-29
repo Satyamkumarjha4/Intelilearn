@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "done": true,
+  "level": "foundation"
+ }
+}

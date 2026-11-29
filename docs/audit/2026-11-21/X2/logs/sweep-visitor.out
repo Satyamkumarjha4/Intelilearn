@@ -1,0 +1,10 @@
+visitor / -> / [200] els=37 vis=37 dead=0 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+visitor /auth -> /auth [200] els=10 vis=10 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":1}
+visitor /auth?mode=register -> /auth?mode=register [200] els=13 vis=13 dead=0 overflow360=0 ev={"console":4,"pageerrors":0,"failed":0,"http":3}
+visitor /auth/forgot -> /auth/forgot [200] els=9 vis=9 dead=0 overflow360=0 ev={"console":3,"pageerrors":0,"failed":0,"http":2}
+visitor /auth/reset -> /auth/reset [200] els=7 vis=7 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+visitor /auth/verify -> /auth/verify [200] els=8 vis=8 dead=0 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+visitor /privacy -> /privacy [200] els=38 vis=27 dead=1 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":2}
+visitor /terms -> /terms [200] els=44 vis=30 dead=1 overflow360=0 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+visitor /contact -> /contact [200] els=30 vis=30 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+visitor /does-not-exist -> /does-not-exist [404] els=5 vis=5 dead=0 overflow360=0 ev={"console":5,"pageerrors":0,"failed":0,"http":5}

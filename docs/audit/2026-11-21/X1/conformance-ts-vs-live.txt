@@ -1,0 +1,107 @@
+[ok] lessons-list vs Page
+[ok] lesson-detail vs LessonDetail
+[ok] lesson-detail-awaiting-diagnostic vs LessonDetail
+[ok] lesson-detail-ready-after-diag vs LessonDetail
+[ok] lesson-detail-followup vs LessonDetail
+[ok] lesson-detail-failed vs LessonDetail
+[ok] lesson-detail-cancelled vs LessonDetail
+[ok] flow-prereq-detail-awaiting vs LessonDetail
+[ok] flow-prereq-detail-ready vs LessonDetail
+[ok] flow-mastery-detail-awaiting-choice vs LessonDetail
+[ok] flow-mastery-detail-sheets vs LessonDetail
+[ok] flow-sheets-detail vs LessonDetail
+[ok] materials-list vs ('ref', 'MaterialSummary', [])
+[ok] material-cheat_sheet vs StudyMaterial
+[ok] flow-sheets-cheat_sheet vs StudyMaterial
+[ok] flow-sheets-revision_sheet vs StudyMaterial
+[ok] lesson-document vs LessonDocument
+      extra keys not in TS: ['$.data.title', '$.data.topic', '$.data.level', '$.data.pages', '$.data.final_test']
+[ok] lesson-versions vs ('ref', 'LessonVersion', [])
+[ok] lesson-quiz-diagnostic-live vs QuizForLearner
+[ok] flow-prereq-review vs QuizReview
+      extra keys not in TS: ['$.result.by_concept', '$.result.consistent', '$.result.per_question', '$.result.highest_band_fully_correct']
+[ok] flow-prereq-review2 vs QuizReview
+      extra keys not in TS: ['$.result.by_concept', '$.result.consistent', '$.result.per_question', '$.result.highest_band_fully_correct']
+[ok] quiz-submit-ok vs {'result': (False, ('ref', 'QuizResultSummary', [])), 'run_id': (False, ('prim', 'string'))}
+[ok] lesson-test vs LearnerTest
+[ok] test-none vs LearnerTest
+[ok] test-open vs LearnerTest
+[ok] test-attempts vs AttemptHistory
+[ok] test-attempts-live vs AttemptHistory
+[ok] test-attempt-1 vs TestSubmission
+[ok] test-attempt-fail vs TestSubmission
+[ok] test-attempt-start vs AttemptStarted
+[ok] test-retake-start vs AttemptStarted
+[ok] test-answer-save vs AnswerSaved
+[ok] test-submit vs AttemptSubmitted
+[ok] test-submit-fail vs AttemptSubmitted
+[ok] quizzes-list vs Page
+[ok] quiz-detail vs QuizDetail
+[ok] quiz-detail-awaiting-calibration vs QuizDetail
+[ok] quiz-detail-ready vs QuizDetail
+[ok] quiz-calibration-1 vs Calibration
+[ok] quiz-attempt-open vs QuizAttempt
+[ok] quiz-attempt-graded vs QuizAttempt
+[ok] quiz-submit vs QuizSubmitted
+[ok] quiz-attempts vs AttemptHistory
+[ok] quiz-topic-traits vs TopicTraits
+[ok] credits-wallet vs Wallet
+[ok] credits-balance vs Balance
+[ok] credits-notices vs {'notices': (False, ('arr', ('ref', 'Notice', [])))}
+[ok] credits-transactions vs Page
+[ok] credits-transactions-weekly vs Page
+[ok] credits-streak vs Streak
+[ok] credits-plans vs Plans
+[ok] credits-retry-quote vs Quote
+[ok] credits-retry-quote-failed vs Quote
+[ok] quote-lesson-create vs Quote
+[ok] streak-repair vs Repaired
+[ok] payments-gateways vs Gateways
+[ok] payments-orders-2 vs {'orders': (False, ('arr', ('ref', 'Order', [])))}
+[ok] order-create-one-time vs CreatedOrder
+[ok] order-get vs Order
+[ok] profile-get vs Profile
+[ok] profile-put-onboarding vs Profile
+[ok] profile-put-tz vs Profile
+[ok] auth-me vs User
+[ok] auth-me-newuser vs User
+[ok] anon-public-pricing vs PublicPricing
+[ok] anon-auth-captcha vs CaptchaConfig
+[ok] con-overview vs ConsoleOverview
+[ok] con-overview-30d vs ConsoleOverview
+[ok] con-usage vs ConsoleUsage
+      extra keys not in TS: ['$.usd_inr_rate']
+[ok] con-runs vs Page
+[ok] con-run-detail vs RunDetail
+[ok] con-run-detail-failed vs RunDetail
+[ok] con-providers vs Page
+[ok] con-models vs Page
+[ok] con-nodes vs ConsoleRouting
+[ok] con-profiles vs ('ref', 'RoutingProfile', [])
+[ok] con-flow-settings vs ConsoleFlowSettings
+[ok] con-learners vs LearnerPage
+[ok] con-wallet vs WalletPanel
+[ok] con-erasure vs ErasurePreview
+[ok] con-verification vs VerificationPanel
+[ok] con-signups-live vs PendingSignupPage
+[ok] con-abuse vs AbuseReport
+[ok] con-auth-settings vs ChallengeState
+[ok] con-credits vs CreditsConfig
+[ok] con-payments vs PaymentPage
+[ok] con-shortfalls vs ('ref', 'Shortfall', [])
+[ok] con-revenue vs Revenue
+[ok] con-testimonials vs TestimonialList
+[ok] con-audit vs Page
+[ok] con-m-provider-patch vs ConsoleProvider
+[ok] con-m-model-patch vs ConsoleModel
+[ok] con-m-model-create vs ConsoleModel
+[ok] con-m-model-probe vs ProbeResult
+[ok] con-m-flow-patch vs ConsoleFlowSettings
+[ok] con-m-price-patch vs ConsolePrice
+[ok] con-m-plan-patch vs ConsolePlan
+[ok] con-m-settings-patch vs ConsoleCreditSettings
+[ok] con-m-wallet-adjust vs WalletPanel
+[ok] con-m-testimonial-create vs ConsoleTestimonial
+[ok] con-m-testimonial-reorder vs TestimonialList
+[ok] con-m-signup-resend vs SignupActionResult
+[ok] con-m-signup-approve vs SignupApproved

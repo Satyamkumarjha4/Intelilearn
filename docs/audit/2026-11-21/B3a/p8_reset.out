@@ -1,0 +1,8 @@
+login with the old password: 200
+forgot: 202
+reset: 200 session set: True
+same code again: 400 invalid_code
+old refresh token after the reset: 401 session_expired
+old ACCESS token after the reset: 200
+forgot for the Google-only persona: 429
+   it was mailed: use_google_notice

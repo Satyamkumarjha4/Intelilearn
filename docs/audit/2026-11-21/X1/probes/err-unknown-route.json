@@ -1,0 +1,11 @@
+{
+ "request": "GET /api/nonexistent",
+ "persona": "history",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "text/html; charset=utf-8"
+ },
+ "set_cookie_names": [],
+ "response": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta http-equiv=\"content-type\" content=\"text/html; charset=utf-8\">\n  <title>Page not found at /api/nonexistent</title>\n  <meta name=\"robots\" content=\"NONE,NOARCHIVE\">\n  <style>\n    html * { padding:0; margin:0; }\n    body * { padding:10px 20px; }\n    body * * { padding:0; }\n    body { font-family: sans-serif; background:#eee; color:#000; }\n    body > :where(header, main, footer) { border-bottom:1px solid #ddd; }\n    h1 { font-weight:normal; margin-bottom:.4em; }\n    h1 small { font-size:60%; color:#666; font-weight:normal; }\n    table { border:none; b"
+}

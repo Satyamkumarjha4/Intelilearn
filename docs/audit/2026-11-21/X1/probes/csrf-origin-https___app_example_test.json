@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "zero-credits",
+ "body_sent": {
+  "topic": "Origin probe"
+ },
+ "status": 403,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "CSRF Failed: Origin checking failed - https://app.example.test does not match any trusted origins.",
+  "code": "permission_denied"
+ }
+}

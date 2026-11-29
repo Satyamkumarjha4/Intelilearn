@@ -1,0 +1,146 @@
+{
+ "request": "GET /api/console/abuse",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "days": [
+   {
+    "day": "2026-11-15",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-16",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-17",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-18",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-19",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-20",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-21",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-22",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-23",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-24",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-25",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-26",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-27",
+    "accounts_made": 0,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   },
+   {
+    "day": "2026-11-28",
+    "accounts_made": 10,
+    "codes_sent": 0,
+    "failed_checks": 0,
+    "disposable_refused": 0,
+    "captcha_failed": 0
+   }
+  ],
+  "top_addresses": [],
+  "top_domains": [
+   {
+    "name": "example.test",
+    "count": 10
+   }
+  ],
+  "locked_emails": 0,
+  "waiting_signups": 0,
+  "challenge": {
+   "captcha_enabled": false,
+   "configured": false,
+   "missing": [
+    "TURNSTILE_SITE_KEY",
+    "TURNSTILE_SECRET_KEY"
+   ],
+   "provider": ""
+  }
+ }
+}

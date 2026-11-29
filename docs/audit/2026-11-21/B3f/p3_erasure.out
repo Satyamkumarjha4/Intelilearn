@@ -1,0 +1,26 @@
+target verified: 200
+profile patch: 400 {"detail":"Please correct the highlighted fields.","code":"invalid","fields":{"goal":["Please choose one of the options."]}}
+lesson create: 202
+approve: 200
+adjust: 200
+testimonial: 201
+BEFORE hits: {'email': ['accounts_outboundmail', 'accounts_user'], 'name': ['accounts_user'], 'pending email': ['accounts_outboundmail', 'accounts_user'], 'pending name': ['accounts_user'], 'topic': ['checkpoints', 'lessons_lesson', 'lessons_question'], 'approve reason': ['console_auditentry'], 'testimonial': ['console_auditentry', 'marketing_testimonial'], 'credit reason': ['console_auditentry', 'credits_credittransaction']}
+preview: {'erased': False, 'blocked': '', 'lessons': 1, 'quizzes': 0, 'open_reserves': 1, 'credits_to_forfeit': 35, 'refresh_tokens': 1, 'sessions': 0, 'ledger_rows_kept': 3, 'purchases_kept': 0, 'orders_kept': 0}
+wrong email -> 400
+blank body -> 400
+erase target: 200 {'learner': 'cf4f79e4-ff65-4439-8582-65048795e770', 'erased': True, 'lessons': 1, 'quizzes': 0, 'open_reserves_released': 1, 'credits_forfeited': 35, 'refresh_tokens': 1, 'sessions': 0, 'admin_log_rows': 0, 'change_log_entries_cleaned': 1}
+erase approved: 200
+erase again -> 409
+AFTER hits (marker -> tables still holding it):
+  email            none
+  pending email    none
+  name             none
+  topic            none
+  notes            none
+  credit reason    {'credits_credittransaction': 2}
+  approve reason   {'console_auditentry': 2}
+  testimonial      {'console_auditentry': 2, 'marketing_testimonial': 2}
+  pending name     none
+target still signs in?  403
+old access cookie still works? 401
+

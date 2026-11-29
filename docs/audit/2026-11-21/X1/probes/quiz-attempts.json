@@ -1,0 +1,30 @@
+{
+ "request": "GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d/attempts",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempts": [
+   {
+    "id": "2b70021e-8aa7-46db-b20b-007fa7330e73",
+    "attempt_no": 1,
+    "status": "in_progress",
+    "awarded": null,
+    "available": null,
+    "percent": null,
+    "band": "",
+    "duration_s": null,
+    "submitted_at": null
+   }
+  ],
+  "trend": {
+   "series": [],
+   "best_attempt_no": null
+  }
+ }
+}

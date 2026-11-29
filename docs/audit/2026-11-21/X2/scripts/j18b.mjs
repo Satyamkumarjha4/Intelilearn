@@ -1,0 +1,15 @@
+import { chromium, newContext, api, sleep } from "./lib.mjs";
+import { PW, sh, ledger, compact } from "./flow.mjs";
+const mail = sh(`from accounts.models import User\nu = User.objects.filter(email__startswith='x2-j4b-').order_by('-date_joined').first()\nprint('WHO', u.email)`).split("\n").find((l) => l.startsWith("WHO")).split(" ")[1];
+const b = await chromium.launch(); const ctx = await newContext(b); const page = await ctx.newPage(); await page.goto("/auth"); await api(page, "POST", "/auth/login", { email: mail, password: PW });
+const all = (await api(page, "GET", "/lessons")).body.results;
+const les = all.filter((l) => l.stage === "ready" && !l.sheets_only);
+console.log("ready non-sheet lessons", les.length, all.map((l) => `${l.stage}/${l.sheets_only}`).join(","));
+const b0 = ledger(mail, 1).buckets;
+const lq = await api(page, "POST", "/quick-quizzes", { source: { type: "lessons", lesson_ids: [les[0].id] }, num_questions: 5, types: ["mcq"], level: { mode: "self_rating", rating: 3 } }, { "Idempotency-Key": "x2-lq-" + Date.now() });
+await sleep(2000); const b1 = ledger(mail, 1).buckets;
+console.log("lessons-sourced quiz 5 q:", lq.status, JSON.stringify(lq.body).slice(0, 80), "cost", b0 - b1, "(expect tier 1 + 1 = 2)");
+const lq2 = await api(page, "POST", "/quick-quizzes", { source: { type: "lessons", lesson_ids: [les[0].id] }, num_questions: 5, types: ["mcq"], level: { mode: "calibration" } }, { "Idempotency-Key": "x2-lq2-" + Date.now() });
+await sleep(2000); const b2 = ledger(mail, 1).buckets;
+console.log("lessons-sourced + warm-up 5 q:", lq2.status, "cost", b1 - b2, "(expect 2: the +1 does not stack)");
+await b.close();

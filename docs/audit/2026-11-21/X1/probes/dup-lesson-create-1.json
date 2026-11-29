@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "new-learner",
+ "body_sent": {
+  "topic": "Photosynthesis",
+  "user_context": ""
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "46a74d4c-d0d4-4134-8207-3d3514202627",
+  "run_id": "0f95e6f7-c7e9-4114-a1a8-374d351badb1"
+ }
+}

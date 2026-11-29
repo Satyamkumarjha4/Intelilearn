@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/auth/logout",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 403,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "CSRF Failed: CSRF cookie not set.",
+  "code": "permission_denied"
+ }
+}

@@ -1,0 +1,4 @@
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+A) truncated JSON, MAX_TOKENS  {'http_calls': 1, 'logged': [(1, 'ok')], 'result': Answer(value=7)}
+C) prose, not JSON             {'http_calls': 2, 'logged': [(1, 'invalid_output'), (1, 'ok')], 'result': Answer(value=7)}
+D) JSON, wrong shape           {'http_calls': 2, 'logged': [(1, 'invalid_output'), (1, 'ok')], 'result': Answer(value=7)}

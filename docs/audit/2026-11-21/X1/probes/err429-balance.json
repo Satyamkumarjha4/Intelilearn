@@ -1,0 +1,16 @@
+{
+ "request": "GET /api/credits/balance",
+ "persona": "history",
+ "body_sent": null,
+ "status": 429,
+ "headers": {
+  "content-type": "application/json",
+  "retry-after": "54",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Request was throttled. Expected available in 54 seconds.",
+  "code": "throttled"
+ }
+}

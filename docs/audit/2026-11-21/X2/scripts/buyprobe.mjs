@@ -1,0 +1,10 @@
+import { chromium, shot, settle } from "./lib.mjs";
+import { newLearner } from "./flow.mjs";
+const b = await chromium.launch();
+const { ctx, page } = await newLearner(b, "buy0");
+await page.goto("/buy"); await settle(page, 1500);
+await shot(page, "buy-page", { full: true });
+console.log((await page.locator("main").innerText()).replace(/\s+/g, " ").slice(0, 1500));
+console.log("buttons:", (await page.getByRole("button").allInnerTexts()).join(" | ").replace(/\s+/g, " "));
+console.log("inputs:", await page.locator("input").evaluateAll((els) => els.map((e) => `${e.type}#${e.id}:${e.getAttribute("aria-label") ?? e.name}`)));
+await b.close();

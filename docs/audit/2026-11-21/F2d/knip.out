@@ -1,0 +1,89 @@
+Unused files (3)
+public/sandbox/runtime.css
+public/sandbox/runtime.js 
+public/sandbox/tailwind.js
+Unused devDependencies (1)
+@types/katex  package.json:47:6
+Unused exports (29)
+Legend                    function  components/console/chart-card.tsx:53:17 
+GAP                                 components/console/chart-parts.tsx:9:14 
+Segment                   function  components/console/chart-parts.tsx:14:17
+errorId                             components/console/field-row.tsx:16:14  
+FLAP                                components/lessons/lesson-book.tsx:10:14
+LanguageIcon                        components/profile/tile-icons.ts:38:14  
+AlertAction                         components/ui/alert.tsx:75:47           
+badgeVariants                       components/ui/badge.tsx:29:17           
+CardFooter                          components/ui/card.tsx:97:3             
+CardAction                          components/ui/card.tsx:99:3             
+ChartTooltipContent                 components/ui/chart.tsx:368:3           
+ChartLegend                         components/ui/chart.tsx:369:3           
+ChartLegendContent                  components/ui/chart.tsx:370:3           
+ChartStyle                          components/ui/chart.tsx:371:3           
+DialogClose                         components/ui/dialog.tsx:106:3          
+DialogOverlay                       components/ui/dialog.tsx:111:3          
+DialogPortal                        components/ui/dialog.tsx:112:3          
+DialogTrigger                       components/ui/dialog.tsx:114:3          
+DropdownMenuPortal                  components/ui/dropdown-menu.tsx:253:3   
+DropdownMenuCheckboxItem            components/ui/dropdown-menu.tsx:259:3   
+DropdownMenuShortcut                components/ui/dropdown-menu.tsx:263:3   
+DropdownMenuSub                     components/ui/dropdown-menu.tsx:264:3   
+DropdownMenuSubTrigger              components/ui/dropdown-menu.tsx:265:3   
+DropdownMenuSubContent              components/ui/dropdown-menu.tsx:266:3   
+tabsListVariants                    components/ui/tabs.tsx:81:52            
+CreditQueries             class     lib/console-credits/queries.ts:9:14     
+TestimonialQueries        class     lib/console-testimonials/queries.ts:8:14
+CheckoutUnavailable                 lib/payments/checkout-adapters.ts:5:10  
+EVENT_NAMES                         lib/run-events.ts:6:14                  
+Unused exported types (51)
+LegendItem           type  components/console/chart-card.tsx:8:13
+PriceHistoryRow      type  lib/console-credits/types.ts:3:13     
+PaymentsSummary      type  lib/console-credits/types.ts:73:13    
+ErasureBlock         type  lib/console-credits/types.ts:101:13   
+VerificationSource   type  lib/console-signin/types.ts:4:13      
+CodeState            type  lib/console-signin/types.ts:5:13      
+VerificationState    type  lib/console-signin/types.ts:7:13      
+PriceLine            type  lib/credits/types.ts:3:13             
+TransactionKind      type  lib/credits/types.ts:32:13            
+BandCell             type  lib/flow-bands.ts:10:13               
+BandLegend           type  lib/flow-bands.ts:11:13               
+FollowupLink         type  lib/followup-links.ts:3:13            
+JourneyStepState     type  lib/journey.ts:3:13                   
+AnswerPart           type  lib/landing/faq-content.ts:5:13       
+Tone                 type  lib/landing/testimonial-view.ts:3:13  
+Section              type  lib/legal-document.ts:2:13            
+ProviderTone         type  lib/model-catalog.ts:8:13             
+TestState            type  lib/model-catalog.ts:17:13            
+QuizTone             type  lib/quiz-list.ts:3:13                 
+ProgressState        type  lib/quiz-progress.ts:3:13             
+PhaseGroup           type  lib/run-timeline.ts:20:13             
+SheetTabState        type  lib/study-sheets.ts:65:13             
+LessonLink           type  lib/types.ts:63:13                    
+Origin               type  lib/types.ts:64:13                    
+LevelSource          type  lib/types.ts:65:13                    
+RunSnapshot          type  lib/types.ts:167:13                   
+WorkedExample        type  lib/types.ts:206:13                   
+QuestionDifficulty   type  lib/types.ts:222:13                   
+Criterion            type  lib/types.ts:224:13                   
+LessonMedia          type  lib/types.ts:264:13                   
+TestScore            type  lib/types.ts:352:13                   
+AttemptRef           type  lib/types.ts:366:13                   
+QuizSourceType       type  lib/types.ts:428:13                   
+QuizSourceRow        type  lib/types.ts:452:13                   
+CalibrationQuestion  type  lib/types.ts:475:13                   
+ConceptLink          type  lib/types.ts:497:13                   
+QuizSourceRequest    type  lib/types.ts:528:13                   
+RunTrigger           type  lib/types.ts:550:13                   
+HealthComponent      type  lib/types.ts:567:13                   
+ConsoleHealth        type  lib/types.ts:568:13                   
+AttentionKind        type  lib/types.ts:577:13                   
+ProbeCheck           type  lib/types.ts:750:13                   
+ModelCapabilities    type  lib/types.ts:752:13                   
+ModelPrice           type  lib/types.ts:763:13                   
+NextPrice            type  lib/types.ts:774:13                   
+ModelTier            type  lib/types.ts:775:13                   
+ModelStatus          type  lib/types.ts:776:13                   
+ConsoleModelFields   type  lib/types.ts:777:13                   
+ModelInUseExtra      type  lib/types.ts:817:13                   
+BindingOverrides     type  lib/types.ts:819:13                   
+BindingInput         type  lib/types.ts:831:13                   
+exit 1

@@ -1,0 +1,11 @@
+{
+ "request": "POST /api/runs/d4186f7e-8ace-493c-a2bd-ca3cc3172e0d/cancel",
+ "persona": "monthly",
+ "body_sent": null,
+ "status": 202,
+ "headers": {
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": ""
+}

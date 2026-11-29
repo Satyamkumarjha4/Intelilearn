@@ -1,0 +1,12 @@
+ledger rows still holding the staff-typed reason:
+29|admin_adjust|5|{"actor": "audit-staff@example.test", "reason": "ZZREASONADJUST Mr Target phoned on 98765 43210"}
+36|admin_adjust|5|{"actor": "audit-staff@example.test", "reason": "ZZREASONADJUST Mr Target phoned on 98765 43210"}
+audit rows still holding free text of the erased learners:
+1|signup.approved|signup|{"reason": "ZZREASONAPPROVE phoned her mother 98765", "source": "staff", "learner_id": "81e343a8-f334-449c-a96c-5be7eb5683eb"}
+3|testimonial.create|testimonial|{"name": "ZZErase T.", "quote": "ZZTESTIMONIAL loved it", "rating": null, "context": "Class 10", "position": 1, "is_sample": false, "is_published": tr
+6|signup.approved|signup|{"reason": "ZZREASONAPPROVE phoned her mother 98765", "source": "staff", "learner_id": "99e016b9-661f-4062-857b-e0942914e473"}
+8|testimonial.create|testimonial|{"name": "ZZErase T.", "quote": "ZZTESTIMONIAL loved it", "rating": null, "context": "Class 10", "position": 2, "is_sample": false, "is_published": tr
+signup records / codes / tokens left for the erased accounts:
+0|0|0
+auth events (visitor address, kept 30 days): 0|
+public landing testimonials containing the marker: ['ZZTESTIMONIAL loved it', 'ZZTESTIMONIAL loved it']

@@ -1,0 +1,43 @@
+{
+ "request": "POST /api/console/models/1/probe",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "ok": false,
+  "latency_s": 0.005,
+  "error": "text: OpenAIInvalidRequestError: Error code: 400 - {'error': {'message': 'The fake LLM has no canned text output for this prompt.'}}",
+  "checks": [
+   {
+    "capability": "text",
+    "ok": false,
+    "latency_s": 0.005,
+    "detail": "OpenAIInvalidRequestError: Error code: 400 - {'error': {'message': 'The fake LLM has no canned text output for this prompt.'}}"
+   },
+   {
+    "capability": "structured_output",
+    "ok": false,
+    "latency_s": 0.046,
+    "detail": "OpenAIInvalidRequestError: Error code: 400 - {'error': {'message': \"The fake LLM has no canned output for '_Ping'.\"}}"
+   },
+   {
+    "capability": "tool_calling",
+    "ok": false,
+    "latency_s": 0.011,
+    "detail": "OpenAIConnectionError: Connection error."
+   },
+   {
+    "capability": "vision",
+    "ok": false,
+    "latency_s": 0.012,
+    "detail": "OpenAIConnectionError: Connection error."
+   }
+  ]
+ }
+}

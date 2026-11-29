@@ -1,0 +1,11 @@
+import { chromium, newContext, login, api, wallet, txns, snap } from "./lib.mjs";
+const b = await chromium.launch();
+const ctx = await newContext(b, { tag: "probe0" });
+const page = await ctx.newPage();
+await page.goto("/auth");
+await login(page, "history");
+console.log(JSON.stringify(await wallet(page)).slice(0, 800));
+const t = await api(page, "GET", "/credits/transactions");
+console.log(JSON.stringify(t.body).slice(0, 1200));
+console.log(JSON.stringify((await api(page, "GET", "/credits/balance")).body));
+await b.close();

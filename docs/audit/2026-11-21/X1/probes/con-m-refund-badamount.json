@@ -1,0 +1,24 @@
+{
+ "request": "POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund",
+ "persona": "staff",
+ "body_sent": {
+  "token": "44444444-4444-4444-8444-444444444444",
+  "amount": "abc"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "amount": [
+    "Enter the amount in rupees, like 12.50."
+   ]
+  }
+ }
+}

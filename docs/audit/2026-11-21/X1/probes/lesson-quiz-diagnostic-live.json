@@ -1,0 +1,128 @@
+{
+ "request": "GET /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/quizzes/diagnostic",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "quiz_id": "db88bae1-2981-437c-8a05-fc891006acd1",
+  "kind": "diagnostic",
+  "questions": [
+   {
+    "id": "q1",
+    "band": "basic",
+    "question": "(basic) Which statement about idea 1 of Fractions is true?",
+    "options": [
+     "The true statement about idea 1",
+     "A false claim X about idea 1",
+     "A false claim Y about idea 1",
+     "A false claim Z about idea 1"
+    ]
+   },
+   {
+    "id": "q2",
+    "band": "basic",
+    "question": "(basic) Which statement about idea 2 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 2",
+     "The true statement about idea 2",
+     "A false claim Y about idea 2",
+     "A false claim Z about idea 2"
+    ]
+   },
+   {
+    "id": "q3",
+    "band": "easy_moderate",
+    "question": "(easy_moderate) Which statement about idea 3 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 3",
+     "A false claim Y about idea 3",
+     "The true statement about idea 3",
+     "A false claim Z about idea 3"
+    ]
+   },
+   {
+    "id": "q4",
+    "band": "easy_moderate",
+    "question": "(easy_moderate) Which statement about idea 4 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 4",
+     "A false claim Y about idea 4",
+     "A false claim Z about idea 4",
+     "The true statement about idea 4"
+    ]
+   },
+   {
+    "id": "q5",
+    "band": "moderate",
+    "question": "(moderate) Which statement about idea 5 of Fractions is true?",
+    "options": [
+     "The true statement about idea 5",
+     "A false claim X about idea 5",
+     "A false claim Y about idea 5",
+     "A false claim Z about idea 5"
+    ]
+   },
+   {
+    "id": "q6",
+    "band": "moderate",
+    "question": "(moderate) Which statement about idea 6 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 6",
+     "The true statement about idea 6",
+     "A false claim Y about idea 6",
+     "A false claim Z about idea 6"
+    ]
+   },
+   {
+    "id": "q7",
+    "band": "moderate_hard",
+    "question": "(moderate_hard) Which statement about idea 7 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 7",
+     "A false claim Y about idea 7",
+     "The true statement about idea 7",
+     "A false claim Z about idea 7"
+    ]
+   },
+   {
+    "id": "q8",
+    "band": "moderate_hard",
+    "question": "(moderate_hard) Which statement about idea 8 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 8",
+     "A false claim Y about idea 8",
+     "A false claim Z about idea 8",
+     "The true statement about idea 8"
+    ]
+   },
+   {
+    "id": "q9",
+    "band": "hard",
+    "question": "(hard) Which statement about idea 9 of Fractions is true?",
+    "options": [
+     "The true statement about idea 9",
+     "A false claim X about idea 9",
+     "A false claim Y about idea 9",
+     "A false claim Z about idea 9"
+    ]
+   },
+   {
+    "id": "q10",
+    "band": "hard",
+    "question": "(hard) Which statement about idea 10 of Fractions is true?",
+    "options": [
+     "A false claim X about idea 10",
+     "The true statement about idea 10",
+     "A false claim Y about idea 10",
+     "A false claim Z about idea 10"
+    ]
+   }
+  ],
+  "allow_dont_know": true
+ }
+}

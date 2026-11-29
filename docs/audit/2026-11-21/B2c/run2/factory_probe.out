@@ -1,0 +1,4 @@
+groq ChatGroq {'timeout': '-', 'request_timeout': 4.0, 'max_retries': 0, 'max_tokens': 777, 'max_output_tokens': '-', 'n': 1}
+google_genai ChatGoogleGenerativeAI {'timeout': 4.0, 'request_timeout': '-', 'max_retries': 0, 'max_tokens': '-', 'max_output_tokens': 777, 'n': 1}
+openai_compatible ChatOpenAI {'timeout': '-', 'request_timeout': 4.0, 'max_retries': 0, 'max_tokens': 777, 'max_output_tokens': '-', 'n': None}
+openai ChatOpenAI {'timeout': '-', 'request_timeout': 4.0, 'max_retries': 0, 'max_tokens': 777, 'max_output_tokens': '-', 'n': None}

@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/test/attempts",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The test can be taken once the lesson is ready.",
+  "code": "wrong_stage"
+ }
+}

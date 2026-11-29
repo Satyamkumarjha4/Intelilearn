@@ -1,0 +1,23 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/test",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "questions": [],
+  "total_marks": 0,
+  "attempt": null,
+  "answers": {},
+  "next_attempt_no": 3,
+  "submission": {
+   "id": "566a1261-6731-4deb-8f93-fe0c57e0f045",
+   "status": "graded",
+   "submitted_at": "2026-11-28T15:29:31.841357Z"
+  }
+ }
+}

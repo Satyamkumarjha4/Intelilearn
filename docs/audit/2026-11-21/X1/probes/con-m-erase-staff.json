@@ -1,0 +1,18 @@
+{
+ "request": "DELETE /api/console/learners/101119a2-2372-48de-85ca-1744deae102d/erasure",
+ "persona": "staff",
+ "body_sent": {
+  "confirm_email": "audit-staff@example.test"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "You cannot erase your own account from the console.",
+  "code": "cannot_erase_self"
+ }
+}

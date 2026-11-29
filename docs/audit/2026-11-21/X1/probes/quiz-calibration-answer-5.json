@@ -1,0 +1,18 @@
+{
+ "request": "POST /api/quick-quizzes/1bfb09af-3a4b-4874-bc15-5fb1aee19aea/calibration/answer",
+ "persona": "monthly",
+ "body_sent": {
+  "question_id": "q1",
+  "answer": 0
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "done": true,
+  "level": "foundation"
+ }
+}

@@ -1,0 +1,73 @@
+ Container lessoncrafter-redis-1 Running 
+ Container lessoncrafter-db-1 Running 
+ Container lessoncrafter-sandbox-build-1 Starting 
+ Container lessoncrafter-sandbox-build-1 Started 
+ Container lessoncrafter-sandbox-build-1 Waiting 
+ Container lessoncrafter-db-1 Waiting 
+ Container lessoncrafter-redis-1 Waiting 
+ Container lessoncrafter-sandbox-build-1 Exited 
+ Container lessoncrafter-redis-1 Healthy 
+ Container lessoncrafter-db-1 Healthy 
+ Container lessoncrafter-backend-run-b3a216593827 Creating 
+ Container lessoncrafter-backend-run-b3a216593827 Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [ 12%]
+........................................................................ [ 24%]
+........................................................................ [ 36%]
+........................................................................ [ 48%]
+........................................................................ [ 60%]
+........................................................................ [ 72%]
+........................................................................ [ 85%]
+........................................................................ [ 97%]
+................                                                         [100%]
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                              Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------------------------
+console/serializers_credits.py                      161      0      2      0   100%
+console/services/credit_config.py                    57      0     10      0   100%
+console/services/erasure.py                          50      0     12      0   100%
+console/services/payments.py                         23      0      6      0   100%
+console/services/prices.py                           62     44     22      0    21%   23, 26-47, 50-53, 60-79, 82, 85-91, 94-95, 99, 103-109
+console/services/revenue.py                          26      0      0      0   100%
+console/services/wallets.py                          50      0      6      0   100%
+console/views/credits.py                             44      1      2      1    96%   131
+console/views/erasure.py                             19      0      0      0   100%
+console/views/payments.py                            73      0      8      1    99%   48->50
+payments/__init__.py                                  0      0      0      0   100%
+payments/admin.py                                    61      0      4      0   100%
+payments/apps.py                                     13      0      0      0   100%
+payments/checkout.py                                 50      0      2      0   100%
+payments/checks.py                                   39      0     12      0   100%
+payments/clawback.py                                 36      1      8      1    95%   36
+payments/config.py                                   14      0      0      0   100%
+payments/errors.py                                   27      0      0      0   100%
+payments/events.py                                  100      0     26      1    99%   107->111
+payments/fake.py                                     41      1      4      0    98%   78
+payments/fulfilment.py                               25      0      6      0   100%
+payments/gateway.py                                 104      0      2      0   100%
+payments/lifecycle.py                                21      0      2      0   100%
+payments/migrations/0001_initial.py                   8      0      0      0   100%
+payments/migrations/0002_refundattempt.py             5      0      0      0   100%
+payments/migrations/0003_refundattempt_state.py       4      0      0      0   100%
+payments/migrations/__init__.py                       0      0      0      0   100%
+payments/models.py                                   76      2      0      0    97%   89, 118
+payments/presenters.py                               12      0      0      0   100%
+payments/razorpay_events.py                          52      0     16      0   100%
+payments/razorpay_gateway.py                        124      5     24      2    95%   67-68, 93-94, 217
+payments/reconcile.py                                73      2     20      2    96%   59, 62
+payments/refund_reconcile.py                         58      0      8      0   100%
+payments/refunds.py                                 121      0     20      0   100%
+payments/registry.py                                 43      0      8      0   100%
+payments/serializers.py                              38      0      0      0   100%
+payments/stripe_events.py                            63      1     22      1    98%   128
+payments/stripe_gateway.py                          128      4     24      1    97%   72-73, 97-98
+payments/tasks.py                                    12      0      2      0   100%
+payments/urls.py                                      3      0      0      0   100%
+payments/views.py                                    82      0      8      0   100%
+---------------------------------------------------------------------------------------------
+TOTAL                                              1998     61    286     10    96%
+592 passed in 23.39s

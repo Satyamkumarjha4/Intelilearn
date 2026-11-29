@@ -1,0 +1,29 @@
+{
+ "request": "POST /api/quick-quizzes",
+ "persona": "monthly",
+ "body_sent": {
+  "source": {
+   "type": "topic",
+   "topic": "Photosynthesis"
+  },
+  "num_questions": 10,
+  "types": [
+   "mcq",
+   "msq",
+   "short_answer"
+  ],
+  "level": {
+   "mode": "calibration"
+  }
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "quiz_id": "1bfb09af-3a4b-4874-bc15-5fb1aee19aea",
+  "run_id": "32f452a6-31ef-4aa0-b86d-846eb9b2147f"
+ }
+}

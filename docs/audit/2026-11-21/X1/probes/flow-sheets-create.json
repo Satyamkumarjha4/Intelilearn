@@ -1,0 +1,24 @@
+{
+ "request": "POST /api/lessons",
+ "persona": "pro-plus",
+ "body_sent": {
+  "topic": "Sheets only topic",
+  "entry": "self_rating",
+  "self_rating": 2.5,
+  "intent": "sheets",
+  "sheets": [
+   "cheat_sheet",
+   "revision_sheet"
+  ]
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "lesson_id": "06ea15d5-ae68-4364-bc46-198787d05dbb",
+  "run_id": "3d09adc3-bbe0-4018-bc4d-06127704e693"
+ }
+}

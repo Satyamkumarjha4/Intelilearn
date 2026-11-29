@@ -1,0 +1,2 @@
+QuizCreateSerializer: 600,000 entries in `types` (3.00 MB of JSON, limit 2.62 MB): is_valid() = True after 0.5 s of one thread holding the GIL
+AttemptSubmitSerializer: 120,000 keys in `answers` (1.93 MB): is_valid() = True after 0.0 s

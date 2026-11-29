@@ -1,0 +1,19 @@
+{
+ "request": "PUT /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/test/attempts/c004f4a1-0fab-4bb2-bd79-851557947e45/answers/t2",
+ "persona": "new-learner",
+ "body_sent": {
+  "answer": "x"
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PUT, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "attempt_id": "c004f4a1-0fab-4bb2-bd79-851557947e45",
+  "question_id": "t2",
+  "locked": true,
+  "answered": 2
+ }
+}

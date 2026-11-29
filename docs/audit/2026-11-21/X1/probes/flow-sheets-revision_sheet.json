@@ -1,0 +1,115 @@
+{
+ "request": "GET /api/lessons/06ea15d5-ae68-4364-bc46-198787d05dbb/materials/revision_sheet",
+ "persona": "pro-plus",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "kind": "revision_sheet",
+  "content": {
+   "title": "Sheets only topic: revision",
+   "overview": "Every part of Sheets only topic.",
+   "subtopics": [
+    {
+     "title": "Sheets only topic",
+     "summary": "Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Work through a small example before moving on, then explain it back in your own words.",
+     "key_points": [
+      "Know the definition.",
+      "Know when it applies.",
+      "Know the usual pitfall."
+     ],
+     "common_mistakes": [
+      "Skipping the boundary case."
+     ],
+     "worked_examples": [
+      {
+       "problem": "Apply Sheets only topic once.",
+       "solution": "Step 1, then step 2."
+      }
+     ]
+    },
+    {
+     "title": "Sheets only topic",
+     "summary": "Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Work through a small example before moving on, then explain it back in your own words.",
+     "key_points": [
+      "Know the definition.",
+      "Know when it applies.",
+      "Know the usual pitfall."
+     ],
+     "common_mistakes": [
+      "Skipping the boundary case."
+     ],
+     "worked_examples": [
+      {
+       "problem": "Apply Sheets only topic once.",
+       "solution": "Step 1, then step 2."
+      }
+     ]
+    },
+    {
+     "title": "Sheets only topic",
+     "summary": "Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Work through a small example before moving on, then explain it back in your own words.",
+     "key_points": [
+      "Know the definition.",
+      "Know when it applies.",
+      "Know the usual pitfall."
+     ],
+     "common_mistakes": [
+      "Skipping the boundary case."
+     ],
+     "worked_examples": [
+      {
+       "problem": "Apply Sheets only topic once.",
+       "solution": "Step 1, then step 2."
+      }
+     ]
+    },
+    {
+     "title": "Sheets only topic",
+     "summary": "Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Work through a small example before moving on, then explain it back in your own words.",
+     "key_points": [
+      "Know the definition.",
+      "Know when it applies.",
+      "Know the usual pitfall."
+     ],
+     "common_mistakes": [
+      "Skipping the boundary case."
+     ],
+     "worked_examples": [
+      {
+       "problem": "Apply Sheets only topic once.",
+       "solution": "Step 1, then step 2."
+      }
+     ]
+    },
+    {
+     "title": "Sheets only topic",
+     "summary": "Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Sheets only topic is a central part of Sheets only topic. Work through a small example before moving on, then explain it back in your own words.",
+     "key_points": [
+      "Know the definition.",
+      "Know when it applies.",
+      "Know the usual pitfall."
+     ],
+     "common_mistakes": [
+      "Skipping the boundary case."
+     ],
+     "worked_examples": [
+      {
+       "problem": "Apply Sheets only topic once.",
+       "solution": "Step 1, then step 2."
+      }
+     ]
+    }
+   ],
+   "final_tips": [
+    "Explain each idea aloud.",
+    "Redo the mistakes."
+   ]
+  },
+  "solutions": {}
+ }
+}

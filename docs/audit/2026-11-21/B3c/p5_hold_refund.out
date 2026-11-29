@@ -1,0 +1,10 @@
+[A full refund] paid 10 (start 0); reserved 3, spendable 7
+[A full refund] refunded 2000/2000 paise; spendable 0, reserved 3
+[A full refund] release of the reserve -> (amount, balance_after): 52 objects imported automatically (use -v 2 for details).
+[A full refund] after the release: spendable 0, reserved 0
+[A full refund] recorded shortfall: [3]
+[B half refund] paid 10 (start 0); reserved 8, spendable 2
+[B half refund] refunded 1000/2000 paise; spendable 0, reserved 8
+[B half refund] release of the reserve -> (amount, balance_after): 52 objects imported automatically (use -v 2 for details).
+[B half refund] after the release: spendable 0, reserved 0
+[B half refund] recorded shortfall: [3]

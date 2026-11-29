@@ -1,0 +1,34 @@
+{
+ "request": "GET /api/runs/fdbe6af7-2abd-417b-bd40-4d259b5904db/events",
+ "status": 200,
+ "headers": {
+  "content-type": "text/event-stream"
+ },
+ "response": [
+  {
+   "name": "snapshot",
+   "data": {
+    "status": "succeeded",
+    "stage": "ready",
+    "lesson_id": null,
+    "quiz_id": "1bfb09af-3a4b-4874-bc15-5fb1aee19aea",
+    "node_status": {
+     "grade_open": "done",
+     "persist_grade": "done",
+     "validate_grade": "done",
+     "load_submission": "done"
+    },
+    "error": "",
+    "awaiting": null,
+    "started_at": "2026-11-28T15:43:09.772479+00:00"
+   }
+  },
+  {
+   "name": "done",
+   "data": {
+    "quiz_id": "1bfb09af-3a4b-4874-bc15-5fb1aee19aea",
+    "stage": "ready"
+   }
+  }
+ ]
+}

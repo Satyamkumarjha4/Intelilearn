@@ -1,0 +1,3 @@
+open orders before: 0
+8 parallel buys: Counter({(409, 'too_many_pending'): 5, (201, 'created'): 3})
+open orders after: 3

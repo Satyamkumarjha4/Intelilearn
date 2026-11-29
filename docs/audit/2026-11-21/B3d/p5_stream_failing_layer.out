@@ -1,0 +1,11 @@
+rule: {"rules": [{"mode": "rate_limit", "schema": "*", "times": -1, "delay_s": 0}], "calls": {"LessonPlan"
+create: 202
+node -> {"node": "load_context", "status": "running"}
+node -> {"node": "load_context", "status": "done"}
+node -> {"node": "entry_router", "status": "running"}
+node -> {"node": "entry_router", "status": "done"}
+node -> {"node": "assess_from_source", "status": "running"}
+node -> {"node": "assess_from_source", "status": "done"}
+node -> {"node": "level_gate", "status": "running"}
+node -> {"node": "level_gate", "status": "done"}
+lesson stage: failed | error shown to the learner: Every AI model for the step 'lesson.plan' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for lesson.plan failed: fake/fake-model: OpenAIRateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for requests; please retry short

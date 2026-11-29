@@ -1,0 +1,388 @@
+{
+ "request": "GET /api/console/credits",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "prices": [
+   {
+    "key": "followup.advanced",
+    "label": "Advanced lesson",
+    "credits": 7,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 7,
+      "label": "Advanced lesson",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "followup.foundation",
+    "label": "Foundation lesson",
+    "credits": 5,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 5,
+      "label": "Foundation lesson",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.check",
+    "label": "Quick check",
+    "credits": 3,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 3,
+      "label": "Quick check",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.check_recommended",
+    "label": "Quick check (recommended lesson)",
+    "credits": 2,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 2,
+      "label": "Quick check (recommended lesson)",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.full",
+    "label": "Your lesson",
+    "credits": 10,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 10,
+      "label": "Your lesson",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.full_from_quiz",
+    "label": "Lesson from your quiz result",
+    "credits": 9,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 9,
+      "label": "Lesson from your quiz result",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.full_recommended",
+    "label": "Your lesson (recommended)",
+    "credits": 9,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 9,
+      "label": "Your lesson (recommended)",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "lesson.rest",
+    "label": "Your lesson, after the Quick check",
+    "credits": 7,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 7,
+      "label": "Your lesson, after the Quick check",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "quiz.extra",
+    "label": "Quiz from your lessons, or with a warm-up",
+    "credits": 1,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 1,
+      "label": "Quiz from your lessons, or with a warm-up",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "quiz.tier_10",
+    "label": "Quick quiz, 10 or 15 questions",
+    "credits": 2,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 2,
+      "label": "Quick quiz, 10 or 15 questions",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "quiz.tier_20",
+    "label": "Quick quiz, 20 to 30 questions",
+    "credits": 3,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 3,
+      "label": "Quick quiz, 20 to 30 questions",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "quiz.tier_5",
+    "label": "Quick quiz, 5 questions",
+    "credits": 1,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 1,
+      "label": "Quick quiz, 5 questions",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "sheet.each",
+    "label": "Study sheet",
+    "credits": 2,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 2,
+      "label": "Study sheet",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "sheet.grounded_extra",
+    "label": "Built from your lesson's pages",
+    "credits": 1,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 1,
+      "label": "Built from your lesson's pages",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "sheets.after_check",
+    "label": "Both study sheets, after the Quick check",
+    "credits": 2,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 2,
+      "label": "Both study sheets, after the Quick check",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "sheets.after_check_single",
+    "label": "One study sheet, after the Quick check",
+    "credits": 0,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 0,
+      "label": "One study sheet, after the Quick check",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "streak.repair",
+    "label": "Repair a missed day",
+    "credits": 1,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 1,
+      "label": "Repair a missed day",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   },
+   {
+    "key": "test.retake",
+    "label": "Take the test again with new questions",
+    "credits": 2,
+    "available": true,
+    "updated_by": "",
+    "updated_at": "2026-11-28T15:25:01.944189Z",
+    "history": [
+     {
+      "credits": 2,
+      "label": "Take the test again with new questions",
+      "active": true,
+      "updated_by": "",
+      "updated_at": "2026-11-28T15:25:01.944189Z"
+     }
+    ]
+   }
+  ],
+  "plans": [
+   {
+    "key": "one_time",
+    "name": "One-time credits",
+    "credits": 0,
+    "period_days": 365,
+    "price_paise": 200,
+    "max_quantity": 1,
+    "active": true,
+    "sort": 1
+   },
+   {
+    "key": "weekly_pro",
+    "name": "Weekly Pro",
+    "credits": 100,
+    "period_days": 7,
+    "price_paise": 14700,
+    "max_quantity": 12,
+    "active": true,
+    "sort": 2
+   },
+   {
+    "key": "monthly_pro",
+    "name": "Monthly Pro",
+    "credits": 500,
+    "period_days": 28,
+    "price_paise": 59700,
+    "max_quantity": 1,
+    "active": true,
+    "sort": 3
+   },
+   {
+    "key": "pro_plus",
+    "name": "Pro Plus",
+    "credits": 750,
+    "period_days": 28,
+    "price_paise": 83700,
+    "max_quantity": 1,
+    "active": true,
+    "sort": 4
+   }
+  ],
+  "settings": {
+   "signup_credits": 30,
+   "daily_credits": 1,
+   "weekly_streak_bonus": 10,
+   "monthly_streak_bonus": 10,
+   "bonus_valid_days": 90,
+   "purchased_valid_days": 365,
+   "refund_valid_days": 30,
+   "repair_cost": 1,
+   "repair_window_hours": 48,
+   "repair_limit_week": 1,
+   "repair_limit_month": 3,
+   "weekly_notice_days": 2,
+   "monthly_notice_days": 7,
+   "bonus_notice_days": 7,
+   "purchased_notice_days": 30,
+   "purchased_notice_show_days": 3,
+   "purchased_final_notice_days": 7,
+   "min_one_time_credits": 10,
+   "max_one_time_credits": 5000,
+   "max_queued_periods": 12,
+   "max_pending_orders": 3,
+   "orphan_minutes": 30
+  }
+ }
+}

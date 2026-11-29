@@ -1,0 +1,124 @@
+▲ Next.js 16.3.6 (webpack)
+✓ Running next.config.ts took 23ms
+
+  Creating an optimized production build ...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 1/3...
+
+
+Retrying 2/3...
+
+
+Retrying 2/3...
+
+
+Retrying 2/3...
+✓ Compiled successfully in 25.5s
+  Running TypeScript ...
+  Finished TypeScript in 2.9s ...
+  Collecting page data using 11 workers ...
+  Generating static pages using 11 workers (0/37) ...
+  Generating static pages using 11 workers (9/37) 
+  Generating static pages using 11 workers (18/37) 
+  Generating static pages using 11 workers (27/37) 
+✓ Generating static pages using 11 workers (37/37) in 677ms
+  Finalizing page optimization ...
+  Collecting build traces ...
+Error: ENOENT: no such file or directory, open '/home/satyamkumarjha/WebDev/socra-x2-build/frontend/.next/server/proxy.js.nft.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/satyamkumarjha/WebDev/socra-x2-build/frontend/.next/server/proxy.js.nft.json'
+}
+
+> Build error occurred
+Error: ENOENT: no such file or directory, open '/home/satyamkumarjha/WebDev/socra-x2-build/frontend/.next/server/proxy.js.nft.json'
+    at ignore-listed frames {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/home/satyamkumarjha/WebDev/socra-x2-build/frontend/.next/server/proxy.js.nft.json'
+}
+/runs
+├ ○ /console/settings
+├ ○ /console/signups
+├ ○ /console/testimonials
+├ ○ /console/usage
+├ ƒ /contact
+├ ○ /icon.svg
+├ ○ /lessons
+├ ƒ /lessons/[id]
+├ ○ /lessons/new
+├ ƒ /onboarding
+├ ƒ /privacy
+├ ○ /profile
+├ ○ /quizzes
+├ ƒ /quizzes/[id]
+├ ○ /quizzes/new
+├ ○ /streak
+├ ƒ /terms
+├ ○ /wallet
+└ ○ /wallet/history
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

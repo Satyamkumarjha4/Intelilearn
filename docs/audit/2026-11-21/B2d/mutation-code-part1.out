@@ -1,0 +1,10 @@
+('M01 sixth try allowed (attempts lte)', 'CAUGHT', 'FAILED verification/test_locks_issuer_checker.py::test_the_try_is_counted_before_the_code_is_compared')
+('M02 code valid at its expiry instant', 'SURVIVED', '')
+('M03 lock needs a 4th strike', 'CAUGHT', 'FAILED verification/test_locks_issuer_checker.py::test_three_dead_codes_lock_the_email_and_the_lock_ends')
+('M04 lock lasts to its expiry instant', 'SURVIVED', '')
+('M05 strike window doubled', 'CAUGHT', 'FAILED verification/test_locks_issuer_checker.py::test_two_dead_codes_do_not_lock_and_old_strikes_are_forgotten')
+('M06 signup ticket not matched to the row', 'CAUGHT', 'FAILED test_views_verify.py::test_an_attacker_who_re_registers_the_victims_address_cannot_plant_their_password')
+('M07 legacy counts as proved', 'CAUGHT', 'FAILED test_views_oauth.py::test_an_account_nobody_proved_is_taken_over_its_old_password_and_old_sessions_fail[legacy]')
+('M08 staff may be linked', 'CAUGHT', 'FAILED test_views_oauth.py::test_no_takeover_notice_for_a_new_person_a_link_or_a_refusal')
+('M09 closed account may sign in', 'CAUGHT', 'FAILED test_views_oauth.py::test_a_closed_account_is_refused - AssertionError...')
+

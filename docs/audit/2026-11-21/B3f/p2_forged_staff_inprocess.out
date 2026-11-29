@@ -1,0 +1,15 @@
+forged token for staff: {'overview': 200, 'learners': 200, 'audit': 200, 'credits': 200, 'payments': 200, 'erasure-preview': 200}
+Not Found: /api/console/overview
+Not Found: /api/console/overview
+Not Found: /api/console/learners
+Not Found: /api/console/learners
+Not Found: /api/console/audit
+Not Found: /api/console/audit
+Not Found: /api/console/credits
+Not Found: /api/console/credits
+Not Found: /api/console/payments
+Not Found: /api/console/payments
+forged token for learner: {'overview': 404, 'learners': 404, 'audit': 404, 'credits': 404, 'payments': 404, 'erasure-preview': 404}
+Not Found: /api/console/learners/c3d4bcfc-bae6-4c30-8e21-565288010796/erasure
+Not Found: /api/console/learners/c3d4bcfc-bae6-4c30-8e21-565288010796/erasure
+forged staff: learners listed: 10 of 10 | fields per row: ['education_level', 'email', 'email_locked', 'email_verified', 'goal', 'grade_or_year', 'id', 'is_staff', 'joined_at', 'last_active_at', 'lessons_count', 'name', 'preferred_language', 'profile_complete', 'verification_source']

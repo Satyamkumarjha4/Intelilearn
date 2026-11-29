@@ -1,0 +1,27 @@
+{
+ "request": "PATCH /api/console/testimonials/1",
+ "persona": "staff",
+ "body_sent": {
+  "is_published": true
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": 1,
+  "name": "Test Person",
+  "context": "Class 9",
+  "quote": "Synthetic quote for the audit.",
+  "rating": 4,
+  "position": 1,
+  "is_published": true,
+  "consent_confirmed": true,
+  "is_sample": false,
+  "created_at": "2026-11-28T15:42:11.641166Z",
+  "updated_at": "2026-11-28T15:42:11.672993Z"
+ }
+}

@@ -1,0 +1,13 @@
+create 202 {"quiz_id":"abb91b5f-1557-4dd9-9c81-7d135a529ab6","run_id":"e39ffa94-5e64-418d-a090-45a0f68f7678"}
+quiz preparing {"id":"e8186e1b-8eb6-4581-80c7-bf31d68a521c","attempt_no":1,"status":"generating"}
+requestfailed: http://localhost:7200/?_rsc=AO5m7y54HlouJP_2 net::ERR_ABORTED
+requestfailed: http://localhost:7200/?_rsc=1JuEAOzMFrNrG8gq net::ERR_ABORTED
+pageerror: Error: Unrecognized extension value in extension set ([object Object]). This sometimes happens because multiple instances of @codemirror/state are loaded, breaking instanceof checks.
+console: The resource http://localhost:7200/_next/static/css/b13113d82c63d743.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an app
+page text: My quizzes QUICK QUIZ Python for loops Foundation level · 10 questions Quick quiz · See where you are Attempt 1 1 / 10 Code answer 2 marks Case w04f wdb5 wd03 w537: a easy short_answer question number 1 in set 0 about Python for loops? Write your code in the editor Press Esc then Tab to leave the editor. Your answer locks when you continue Continue
+no .cm-editor after 15 s; html: 
+editors: 0 contenteditable: 0
+console: The resource http://localhost:7200/_next/static/css/b13113d82c63d743.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an app
+console: The resource http://localhost:7200/_next/static/css/b13113d82c63d743.css was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an app
+F2c-001: no code editor card appeared in this quiz
+exit=0

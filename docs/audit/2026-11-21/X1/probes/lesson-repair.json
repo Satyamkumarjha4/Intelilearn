@@ -1,0 +1,20 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/repair",
+ "persona": "new-learner",
+ "body_sent": {
+  "error": {
+   "message": "boom",
+   "page": "core"
+  },
+  "code_version": 1
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "run_id": "51047598-2a36-4f83-bbf2-f72cdbaa732c"
+ }
+}

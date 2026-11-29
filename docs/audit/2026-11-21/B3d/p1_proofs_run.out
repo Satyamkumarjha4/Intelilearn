@@ -1,0 +1,10 @@
+============================= test session starts ==============================
+django: version: 5.2.17, settings: config.settings (from ini)
+collected 50 items / 47 deselected / 3 selected
+. B3D 001 run: cancelled | sheets kept: ['revision_sheet'] | gate told: [(<MeteredAction.SHEET_GENERATE: 'sheet.generate'>, <RunOutcome.CANCELLED: 'cancelled'>)]
+.B3D 001b attempt kept: True | gate told: [(<MeteredAction.TEST_RETAKE: 'test.retake'>, <RunOutcome.CANCELLED: 'cancelled'>)]
+.B3D 002 submit #1: 7.2 s, then a 500
+B3D 002 submit #2: 7.2 s, then a 500
+B3D 002 submit #3: 7.5 s, then a 500
+.
+====================== 3 passed, 47 deselected in 25.36s =======================

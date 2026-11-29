@@ -1,0 +1,3 @@
+30 wrong admin logins for the staff address, one client: {200: 30} in 4.8s (no 429, no lock)
+admin through the Next proxy (7200/admin/login/): 308
+API login for the same address right after (per-email limit is separate): n/a

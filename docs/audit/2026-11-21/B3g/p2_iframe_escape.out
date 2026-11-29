@@ -1,0 +1,41 @@
+{
+ "navigate": {
+  "listenerHits": [
+   "HTTP /navigate?d=%7B%22introduction%22%3A%7B%22title%22%3A%22Intro%22%2C%22summary%22%3A%22s%22%2C%22sections%22%3A%5B%5D"
+  ],
+  "popupsOpened": 0,
+  "frameShows": "listener"
+ },
+ "popup": {
+  "listenerHits": [],
+  "popupsOpened": 0,
+  "frameShows": "Probe\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ "fetch": {
+  "listenerHits": [],
+  "popupsOpened": 0,
+  "frameShows": "Probe\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ "anchor": {
+  "listenerHits": [
+   "HTTP /anchor"
+  ],
+  "popupsOpened": 0,
+  "frameShows": "listener"
+ },
+ "webrtc": {
+  "listenerHits": [
+   "UDP",
+   "UDP",
+   "UDP",
+   "UDP"
+  ],
+  "popupsOpened": 0,
+  "frameShows": "Probe\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+ },
+ "scriptsrc": {
+  "listenerHits": [],
+  "popupsOpened": 0,
+  "frameShows": "Probe\nSCRIPT-LOADED"
+ }
+}

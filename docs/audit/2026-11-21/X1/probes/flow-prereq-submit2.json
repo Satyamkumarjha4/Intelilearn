@@ -1,0 +1,28 @@
+{
+ "request": "POST /api/lessons/97410f00-3c0a-4036-8c95-f702af1f42ff/quizzes/prerequisite/attempt",
+ "persona": "pro-plus",
+ "body_sent": {
+  "answers": {
+   "p1": 0,
+   "p2": 0,
+   "p3": 0,
+   "p4": 0,
+   "p5": 0
+  }
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "result": {
+   "correct": 0,
+   "total": 5,
+   "dont_know": 0,
+   "by_band": {}
+  },
+  "run_id": "11b08ece-3754-496a-bc6f-f781a9569d18"
+ }
+}

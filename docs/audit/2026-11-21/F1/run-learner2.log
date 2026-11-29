@@ -1,0 +1,26 @@
+lessons [ '7eec8fe5-38e9-49af-9f43-6bdfb2f2d53c ready Binary search' ]
+quizzes [ 'bb15c77c-b188-4414-b832-ab7f0ad18cd3 ready' ]
+shot /lessons/[id] tab-lesson-intro history
+shot /lessons/[id] tab-lesson-core history
+shot /lessons/[id] tab-lesson-advanced history
+shot /lessons/[id] tab-test-results history
+shot /lessons/[id] tab-sheets history
+shot /lessons/[id] tab-answers history
+shot /lessons/[id] tab-lesson-dark history
+shot /quizzes/[id] result-x history
+shot /lessons/[id] not-found history
+shot /quizzes/[id] not-found history
+shot /lessons dark history
+shot /wallet dark history
+shot /buy dark history
+shot /lessons/new zero-filled zero-credits
+shot /streak repair-attempt zero-credits
+shot /lessons notices streak
+shot /wallet notices streak
+shot /streak repairable streak
+shot /streak repaired streak
+shot /buy chip-picked weekly
+shot /buy amount-below-min weekly
+shot /buy amount-huge weekly
+shot /buy/return unknown-order weekly
+shot /buy/return no-order weekly

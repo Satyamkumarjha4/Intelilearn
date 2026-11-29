@@ -1,0 +1,11 @@
+{
+ "request": "POST /api/auth/register",
+ "status": 202,
+ "set_cookie_names": [
+  "29 Nov 2026 15:43:45 GMT; HttpOnly; Max-Age",
+  "lc_signup"
+ ],
+ "response": {
+  "status": "verification_required"
+ }
+}

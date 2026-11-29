@@ -1,0 +1,9 @@
+lesson 856a5748 stage ready | wallet before: (530, 0)
+document keys: ['code', 'code_version', 'data', 'has_embedded_test']
+repair -> 202 {"run_id":"b016ed97-87cc-4ed9-a2d6-b3028aabe737"}
+lesson stage after: ready | wallet after: (530, 0)
+2,001-char message + 8,001-char stack -> 400 {"detail":"Please correct the highlighted fields.","code":"invalid","fields":{"error":["{'message': [ErrorDetail(string='Ensure this field has no more than 2000
+runtime_repair run: failed|Every AI model for the step 'runtime.repair' failed. Check the model registry in the admin and the API keys, then press Retry. Details: Every model for runtime.repair failed: fake/fake-model: OpenAIIn|{"load_repair": "done", "repair_runtime": "running"}
+credit rows for the repair (last 3 ledger rows of monthly): release|10
+hold|-10
+release|10

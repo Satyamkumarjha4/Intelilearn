@@ -1,0 +1,20 @@
+{
+ "request": "POST /api/auth/verify",
+ "status": 200,
+ "set_cookie": [
+  "lc_access | HttpOnly;Max-Age=1800;Path=/;SameSite=Lax",
+  "lc_refresh | HttpOnly;Max-Age=604800;Path=/api/auth;SameSite=Lax",
+  "lc_session | HttpOnly;Max-Age=604800;Path=/;SameSite=Lax",
+  "lc_onboarded | Max-Age=0;Path=/;SameSite=Lax",
+  "lc_signup | Max-Age=0;Path=/api/auth;SameSite=Lax"
+ ],
+ "response": {
+  "user": {
+   "id": "ffac376c-916e-407b-8d33-bd7ec67c9344",
+   "email": "x1-signup-8@example.test",
+   "name": "X Five",
+   "profile_complete": false,
+   "is_staff": false
+  }
+ }
+}

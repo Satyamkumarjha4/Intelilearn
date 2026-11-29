@@ -1,0 +1,56 @@
+schema -> strict-eligible on groq (problems count)
+  AlignmentIssue               strict (0)
+  AlignmentReport              strict (0)
+  CheatSheet                   strict (0)
+  DiagnosticBundle             strict (0)
+  DiagnosticQuestion           strict (0)
+  FinalTest                    best effort (1)  e.g. FinalTest.title is optional: make it required and nullable
+  GradeReport                  strict (0)
+  GradedAnswer                 strict (0)
+  InteractiveComponent         strict (0)
+  InteractivePlan              strict (0)
+  InteractiveSpec              strict (0)
+  LearnerAssessment            strict (0)
+  LessonPlan                   strict (0)
+  MediaCandidate               strict (0)
+  MediaSelection               strict (0)
+  MediaVerdict                 strict (0)
+  PageContent                  strict (0)
+  PracticeSheet                strict (0)
+  Prerequisite                 strict (0)
+  PrerequisiteList             strict (0)
+  PrerequisiteQuestion         strict (0)
+  QuestionBatch                strict (0)
+  QuizReview                   strict (0)
+  RevisionSheet                strict (0)
+  TestQuestion                 strict (0)
+
+JSON-schema keywords inside each strict-eligible schema (what Groq's strict decoder must accept)
+  AlignmentIssue               ['enum']
+  AlignmentReport              ['anyOf', 'enum', 'maximum', 'minimum']
+  CheatSheet                   ['anyOf', 'enum']
+  DiagnosticBundle             ['enum', 'maxItems', 'maximum', 'minItems', 'minimum']
+  DiagnosticQuestion           ['enum', 'maxItems', 'maximum', 'minItems', 'minimum']
+  GradeReport                  []
+  GradedAnswer                 []
+  InteractiveComponent         []
+  InteractivePlan              ['anyOf', 'enum']
+  InteractiveSpec              ['anyOf', 'enum']
+  LearnerAssessment            ['enum']
+  LessonPlan                   ['enum']
+  MediaCandidate               ['enum']
+  MediaSelection               ['enum']
+  MediaVerdict                 []
+  PageContent                  ['anyOf', 'enum']
+  PracticeSheet                ['anyOf', 'enum', 'minimum']
+  Prerequisite                 []
+  PrerequisiteList             ['maxItems', 'minItems']
+  PrerequisiteQuestion         ['maxItems', 'maximum', 'minItems', 'minimum']
+  QuestionBatch                ['anyOf', 'enum', 'minimum']
+  QuizReview                   []
+  RevisionSheet                ['anyOf']
+  TestQuestion                 ['anyOf', 'enum', 'minimum']
+
+ChatGroq json_schema strict=True: response_format = {"type": "json_schema", "json_schema": {"name": "Answer", "schema": {"title": "Answer", "description": "", "properties": {"value": {"type": "integer"}}, "required": ["value"], "type": "object", "additionalProperties": false}, "strict": true}}
+
+ChatGroq json_schema strict=False: response_format = {"type": "json_schema", "json_schema": {"name": "Answer", "schema": {"title": "Answer", "description": "", "properties": {"value": {"type": "integer"}}, "required": ["value"], "type": "object"}, "strict": false}}

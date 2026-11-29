@@ -1,0 +1,7 @@
+public body keys: ['celery', 'database', 'redis', 'status']
+  database: ok=True latency_ms=6 detail='PostgreSQL 17.11 on x86_64-pc-linux-musl'
+  redis: ok=True latency_ms=1 detail='redis 7.4.11'
+  celery: ok=True latency_ms=1005 detail='1 worker(s)'
+idle: cheap call median 5 ms, max 6 ms
+under 16 parallel /api/health loops: cheap call median 5 ms, max 6 ms
+health answers during the flood (status: count): {0: 16, 200: 5}

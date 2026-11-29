@@ -1,0 +1,3 @@
+while 120 streams are held (t+8s): login by another learner -> 500 in 0.04s
+after the client closed them (t+18s): login by another learner -> 500 in 0.04s
+40 s later: login by another learner -> 500 in 0.05s

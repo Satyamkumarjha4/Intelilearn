@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/auth/captcha",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "enabled": false,
+  "site_key": ""
+ }
+}

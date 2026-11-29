@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/auth/csrf",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 204,
+ "headers": {
+  "allow": "GET, HEAD, OPTIONS",
+  "vary": "Cookie"
+ },
+ "set_cookie_names": [
+  "27 Nov 2027 15:33:46 GMT; Max-Age",
+  "csrftoken"
+ ],
+ "response": ""
+}

@@ -1,0 +1,5 @@
+
+bought 100: balance 780 -> 880
+evt_original [PaymentEventLog.Outcome.APPLIED] refunded_paise 10000 of 20000 balance 830
+evt_replayed_new_id [PaymentEventLog.Outcome.APPLIED] refunded_paise 20000 of 20000 balance 780
+

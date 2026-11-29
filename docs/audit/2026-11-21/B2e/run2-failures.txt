@@ -1,0 +1,87 @@
+accounts.test_purge::test_a_refused_output_is_emptied_after_14_days_and_the_call_stays | assert 0 == 1  +  where 0 = PurgeReport(mail=0, pending=0, codes=0, signup_records=0, events=0, rejected_outputs=0).rejected_outputs
+accounts.test_purge::test_the_default_retention_of_refused_outputs_is_14_days | assert 15 == 14  +  where 15 = <pytest_django.fixtures.Settings object at 0x7fd44cf427b0>.REJECTED_OUTPUT_RETENTION_DAYS
+accounts.test_views::test_register_starts_a_signup_and_makes_no_account_session_or_credits | assert 86460 == ((24 * 60) * 60)  +  where 86460 = int(86460)
+accounts.test_views::test_the_right_code_makes_the_account_and_signs_in_with_httponly_cookies | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views::test_the_terms_the_person_agreed_to_are_kept_with_the_sign_up_and_then_the_account | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views::test_the_consent_is_not_part_of_what_the_api_says_about_a_person | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_oauth::test_start_redirects_with_the_signed_httponly_cookie_scoped_to_the_sign_in_path | assert (660 == (10 * 60))  +  where 660 = int(660)
+accounts.test_views_oauth::test_a_new_person_has_no_account_and_no_credits_until_the_last_step | assert 960 == (15 * 60)  +  where 960 = int(960)
+accounts.test_views_oauth::test_an_account_whose_email_was_proved_by_a_code_is_linked_with_no_second_account_or_grant | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_oauth::test_a_takeover_tells_the_address_the_account_has_and_only_a_takeover_does | assert 'satyamjha4@gmail.com' in 'Hi,\n\nYour Socra account now signs in with Google. The old password no longer works.\n\nTo choose a passw
+accounts.test_views_oauth::test_no_takeover_notice_for_a_new_person_a_link_or_a_refusal | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_reset_signs_in_with_the_new_password_and_the_old_one_stops_working | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_every_older_refresh_token_is_refused_after_a_reset_and_the_new_session_renews | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_reset_proves_the_inbox_for_a_legacy_account_and_gives_the_credits_it_never_had | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_reset_verifies_an_account_that_never_proved_its_email | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_an_account_already_proved_by_code_is_left_as_it_was | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_staff_approved_account_with_no_password_gets_its_first_password_by_a_reset | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_unknown_pending_only_closed_and_known_addresses_get_the_same_reply | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_reset_for_a_pending_only_address_is_the_plain_no_and_creates_nothing | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_weak_password_is_refused_with_field_errors_and_spends_no_try | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_the_code_works_once_and_every_failure_is_the_same_invalid_code | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_five_wrong_tries_kill_the_code_even_for_the_right_one | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_reset_code_is_not_a_sign_up_or_sign_in_code_and_the_reverse | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_a_new_forgot_cancels_the_old_code | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_reset::test_the_cooldown_refuses_a_second_forgot_within_a_minute_with_retry_after | assert (202 == 429)  +  where 202 = <Response status_code=202, "application/json">.status_code
+accounts.test_views_timezone.TestRegistrationZone::test_the_browsers_zone_is_stored_without_starting_the_lock | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestRegistrationZone::test_no_zone_leaves_it_unset | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestRegistrationZone::test_a_zone_nobody_knows_does_not_stop_the_account_being_made[Mars/Olympus] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestRegistrationZone::test_a_zone_nobody_knows_does_not_stop_the_account_being_made[] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestRegistrationZone::test_a_zone_nobody_knows_does_not_stop_the_account_being_made[IST] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestRegistrationZone::test_a_zone_nobody_knows_does_not_stop_the_account_being_made[../x] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestAccountReady::test_the_code_check_sends_it_once_with_the_new_user | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestAccountReady::test_the_receiver_sees_the_zone_already_stored | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_timezone.TestAccountReady::test_a_receiver_that_raises_does_not_undo_the_account | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_every_kind_of_failed_check_gives_the_identical_answer | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_a_used_an_expired_and_a_killed_code_give_the_same_answer_too | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_the_ticket_is_spent_with_the_account_and_cannot_be_used_again | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_five_wrong_guesses_kill_the_code_even_for_the_right_one_after_them | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_an_attacker_who_re_registers_the_victims_address_cannot_plant_their_password | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_the_attacker_cannot_finish_the_victims_sign_up_without_the_code_and_the_victim_cannot_with_a_dead_ticket | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_a_stranger_who_sends_resends_cannot_cancel_the_live_code | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_a_resend_with_the_ticket_sends_a_new_code_and_kills_the_old_one | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_the_cooldown_refuses_a_second_code_within_a_minute_with_retry_after | assert (202 == 429)  +  where 202 = <Response status_code=202, "application/json">.status_code
+accounts.test_views_verify::test_the_limits_count_by_the_canonical_email_so_an_alias_shares_the_budget | assert 202 == 429  +  where 202 = <Response status_code=202, "application/json">.status_code  +    where <Response status_code=202, "applica
+accounts.test_views_verify::test_two_sign_ups_for_aliases_of_one_inbox_make_one_account | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_entering_the_login_code_verifies_the_account_and_signs_in | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.test_views_verify::test_the_login_code_works_only_for_an_unverified_account_and_not_as_a_sign_up_code | AttributeError: 'NoneType' object has no attribute 'group'
+console.test_access::test_the_limit_is_120_a_minute_unless_the_environment_says_otherwise | AssertionError: assert ('console' == 'console'        console and (121, 60) == (120, 60)      At index 0 diff: 121 != 120   Use -v to get mo
+console.test_learner_verification::test_the_panel_lists_the_last_codes_mails_lock_and_signup_record_without_any_code | AttributeError: 'NoneType' object has no attribute 'group'
+console.test_learner_verification::test_unlock_clears_the_lock_and_the_live_codes_so_the_email_can_check_again | AssertionError: assert False  +  where False = is_locked('stuck@example.com')  +    where is_locked = <accounts.verification.locks.EmailLock
+accounts.verification.test_account_ready::test_a_receiver_that_raises_does_not_remove_the_account_and_the_others_still_run | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_account_ready::test_a_receiver_that_makes_the_database_fail_inside_the_callers_transaction_does_not_roll_the_account_back | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_account_ready::test_when_the_callers_transaction_rolls_back_there_is_no_account_no_grant_and_no_receiver_call | AttributeError: 'NoneType' object has no attribute 'group'
+console.test_overview::test_spend_is_zero_and_not_missing_when_nothing_was_called | AssertionError: assert {'range_total...: '26.000000'} == {'range_total...: '25.000000'}      Omitting 3 identical items, use -vv to show   D
+accounts.verification.test_account_ready::test_the_receiver_runs_once_after_the_commit_and_sees_the_committed_account | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_account_ready::test_the_login_code_check_announces_the_same_way | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_five_simultaneous_wrong_guesses_spend_five_tries_and_kill_the_code | assert (5 == 5 and None is not None)  +  where 5 = <VerificationCode: signup code for ada@example.com>.attempts  +  and   None = <Verificati
+accounts.verification.test_concurrency::test_simultaneous_correct_verifies_make_one_account_and_one_grant[0] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_simultaneous_correct_verifies_make_one_account_and_one_grant[1] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_simultaneous_correct_verifies_make_one_account_and_one_grant[2] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_two_simultaneous_registers_for_one_address_leave_one_row_one_code_and_one_matching_ticket | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[0] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[1] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[2] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_a_verify_racing_a_re_register_never_makes_an_account_with_the_attackers_password[3] | AttributeError: 'NoneType' object has no attribute 'group'
+accounts.verification.test_concurrency::test_two_sign_ups_for_aliases_of_one_inbox_leave_one_row_and_make_one_account | IndexError: list index out of range
+accounts.verification.test_concurrency::test_an_account_that_took_the_address_after_the_code_was_asked_for_gives_the_plain_no_not_an_error | AttributeError: 'NoneType' object has no attribute 'group'
+console.test_signups::test_the_list_shows_who_is_waiting_with_their_code_and_lock_and_never_a_secret | assert ((2, 6) == (2, 5)      At index 1 diff: 6 != 5   Use -v to get more diff)
+console.test_signups::test_unlock_clears_the_lock_and_the_live_code_and_is_audited | assert (False is True)
+console.test_signups::test_the_approved_person_cannot_sign_in_with_what_they_typed_but_can_choose_a_password_by_reset | AttributeError: 'NoneType' object has no attribute 'group'
+console.test_usage::test_kpis_total_the_calls_and_time_only_the_ones_that_worked | AssertionError: assert {'calls': 5, ....036000', ...} == {'calls': 5, ....036000', ...}      Omitting 6 identical items, use -vv to show   D
+console.test_usage::test_by_step_gives_each_steps_reliability_tokens_and_cost | AssertionError: assert {'node': 'lea...ries': 0, ...} == {'node': 'lea...ries': 0, ...}      Omitting 14 identical items, use -vv to show   
+llm_registry.test_resolver::test_reasoning_precedence_and_translation | AssertionError: assert {'thinking_budget': 24577} == {'thinking_budget': 24576}      Differing items:   {'thinking_budget': 24577} != {'thin
+onboarding.test_views::test_the_default_limit_is_thirty_a_minute | AssertionError: assert '31/min' == '30/min'      - 30/min   ?  ^   + 31/min   ?  ^
+llm_registry.test_profiles::test_translation_per_provider[anthropic-budget_tokens-low-expected4] | AssertionError: assert {'thinking': ...okens': 2049}} == {'thinking': ...okens': 2048}}      Differing items:   {'thinking': {'type': 'enabl
+llm_registry.test_profiles::test_translation_per_provider[google_genai-budget_tokens-medium-expected5] | AssertionError: assert {'thinking_budget': 8193} == {'thinking_budget': 8192}      Differing items:   {'thinking_budget': 8193} != {'thinkin
+config.test_credits_settings.TestPaymentSettings::test_the_fake_gateway_is_off_by_default | assert True is False  +  where True = <LazySettings "None">.PAYMENT_ALLOW_FAKE_GATEWAY
+config.test_credits_settings::test_the_new_throttle_scopes_have_their_planned_rates[credits_quote-120/min] | AssertionError: assert '121/min' == '120/min'      - 120/min   ?   ^   + 121/min   ?   ^
+config.test_credits_settings::test_the_new_throttle_scopes_have_their_planned_rates[payment_order-10/hour] | AssertionError: assert '11/hour' == '10/hour'      - 10/hour   ?  ^   + 11/hour   ?  ^
+config.test_credits_settings::test_the_new_throttle_scopes_have_their_planned_rates[payment_status-60/min] | AssertionError: assert '61/min' == '60/min'      - 60/min   ?  ^   + 61/min   ?  ^
+config.test_credits_settings::test_the_new_throttle_scopes_have_their_planned_rates[payment_webhook-600/min] | AssertionError: assert '601/min' == '600/min'      - 600/min   ?   ^   + 601/min   ?   ^
+credits.test_signup_grant.TestOnAccountReady::test_no_credits_until_the_code_is_entered_and_exactly_30_after | AttributeError: 'NoneType' object has no attribute 'group'
+credits.test_signup_grant.TestOnAccountReady::test_the_signal_sent_again_changes_nothing | AttributeError: 'NoneType' object has no attribute 'group'
+credits.test_signup_grant.TestOnAccountReady::test_the_amount_comes_from_the_settings | AttributeError: 'NoneType' object has no attribute 'group'
+credits.test_signup_grant.TestOnAccountReady::test_a_grant_that_fails_does_not_undo_the_account_and_the_backfill_gives_it_later | AttributeError: 'NoneType' object has no attribute 'group'
+credits.test_signup_grant.TestTheBackfill::test_an_account_that_proves_its_email_later_gets_the_credits_then | AttributeError: 'NoneType' object has no attribute 'group'
+credits.test_switch_on.TestTheDefaults::test_the_gate_is_the_credit_gate_and_the_sink_earns_credits | AssertionError: assert 'lessons.metering.OpenGate' == 'credits.gate.CreditGate'      - credits.gate.CreditGate   + lessons.metering.OpenGate

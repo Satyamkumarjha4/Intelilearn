@@ -1,0 +1,37 @@
+{
+ "request": "POST /api/credits/quote",
+ "persona": "new-learner",
+ "body_sent": {
+  "action": "lesson.create",
+  "size": {
+   "entry": "diagnostic"
+  }
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "action": "lesson.create",
+  "lines": [
+   {
+    "key": "lesson.check",
+    "label": "Quick check",
+    "credits": 3
+   }
+  ],
+  "due_now": 3,
+  "later_lines": [
+   {
+    "key": "lesson.rest",
+    "label": "Your lesson, after the Quick check",
+    "credits": 7
+   }
+  ],
+  "later": 7,
+  "total": 10,
+  "exempt": false
+ }
+}

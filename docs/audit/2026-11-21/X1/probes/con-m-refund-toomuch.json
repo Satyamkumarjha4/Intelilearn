@@ -1,0 +1,19 @@
+{
+ "request": "POST /api/console/payments/ea6d79c2-1cfa-4a27-a763-e0d3da01638e/refund",
+ "persona": "staff",
+ "body_sent": {
+  "token": "44444444-4444-4444-8444-444444444444",
+  "amount": "999999"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The amount is more than what remains to refund (\u20b9147.00).",
+  "code": "too_much"
+ }
+}

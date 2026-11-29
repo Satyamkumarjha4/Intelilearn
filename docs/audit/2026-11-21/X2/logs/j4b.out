@@ -1,0 +1,13 @@
+  LEDGER start bal=100 txsum=100 consistent held=[] last=admin_adjust+70@ grant+30@
+  LEDGER quiz asked bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed) admin_adjust+70@ grant+30@
+FAIL quiz.create 10 questions, rated level: 2 credits bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed) admin_adjust+70@ grant+30@
+  cards: {"mcq":4,"number":3,"written":3}
+  result page: My quizzes QUICK QUIZ Fractions Foundation level · 10 questions Try 1 · 28 Nov 2026 · took 11 s Marking your quiz The written answers take a little longer. You can leave this page; the result will be here. Question by question 1 Case w8bc wf34 w2cc wcac: a easy mcq question number 1 in set 0 about Fractions? 0 of 1 marks 2 Case w465 wc02 we2c wa13: a basic short_answer question number 2 in set 0 about Fractions? Short answer Being graded 3 Case w0e4 w097 w8f8 w89c: a basic long_answer question n
+  LEDGER graded bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed) admin_adjust+70@ grant+30@
+FAIL grading written answers costs nothing extra bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed) admin_adjust+70@ grant+30@
+FAIL the result says written answers are AI-graded 
+  LEDGER retake asked bal=97 txsum=97 consistent held=[] last=commit+0@quiz.retake(committed) hold-2@quiz.retake(committed) grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed)
+PASS retake (quiz.retake): tier cost 2 (10 questions) bal=97 txsum=97 consistent held=[] last=commit+0@quiz.retake(committed) hold-2@quiz.retake(committed) grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed)
+  create-lesson buttons: 0
+  quiz attempts: undefined latest undefined
+j4b {"steps":[{"n":"quiz.create 10 questions, rated level: 2 credits","pass":false,"extra":"bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create(committed) admin_adjust+70@ grant+30@"},{"n":"grading written answers costs nothing extra","pass":false,"extra":"bal=99 txsum=99 consistent held=[] last=grant+1@ commit+0@quiz.create(committed) hold-2@quiz.create

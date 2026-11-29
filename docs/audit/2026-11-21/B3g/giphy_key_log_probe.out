@@ -1,0 +1,3 @@
+results returned: 1
+key marker present in the log text: True
+LOG LINE: httpx INFO HTTP Request: GET https://api.giphy.com/v1/gifs/search?api_key=<<MARKER>>&q=cat&limit=10&rating=g "HTTP/1.1 200 OK"

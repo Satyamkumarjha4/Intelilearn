@@ -1,0 +1,30 @@
+backend/graph/alignment.py
+    M 46:4 AlignmentPolicy.fixable - C (14)
+    C 20:0 AlignmentPolicy - C (13)
+backend/graph/rendering.py
+    M 82:4 RenderPolicy.fallback - C (14)
+    C 62:0 RenderPolicy - C (13)
+    M 17:4 PageParts.of - C (11)
+backend/graph/repair.py
+    C 23:0 RepairTargetLocator - C (14)
+    M 34:4 RepairTargetLocator.locate - C (13)
+    C 65:0 RegressionCheck - C (13)
+    M 69:4 RegressionCheck.problems - C (12)
+backend/graph/media/sources.py
+    C 43:0 WikimediaSource - C (16)
+    M 46:4 WikimediaSource.search - C (15)
+    C 84:0 OpenverseSource - C (14)
+    M 88:4 OpenverseSource.search - C (13)
+backend/graph/nodes/author.py
+    C 187:0 UsableSpecs - C (11)
+    M 373:4 FixItemNode.run - C (11)
+backend/graph/nodes/build_routers.py
+    C 23:0 RenderRouter - C (13)
+    M 26:4 RenderRouter.__call__ - C (12)
+backend/graph/validators/lesson.py
+    M 47:4 PageValidator.validate - C (20)
+    C 123:0 InteractivePlanValidator - C (17)
+    C 14:0 PlanValidator - C (16)
+    M 126:4 InteractivePlanValidator.validate - C (16)
+    M 18:4 PlanValidator.validate - C (15)
+    C 43:0 PageValidator - C (11)

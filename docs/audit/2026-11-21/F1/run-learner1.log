@@ -1,0 +1,49 @@
+shot /lessons populated history
+shot /lessons/new populated history
+shot /quizzes populated history
+shot /quizzes/new populated history
+shot /wallet populated history
+shot /wallet/history populated history
+shot /streak populated history
+shot /buy populated history
+shot /profile populated history
+shot /lessons empty-zero zero-credits
+shot /lessons/new empty-zero zero-credits
+shot /quizzes empty-zero zero-credits
+shot /quizzes/new empty-zero zero-credits
+shot /wallet empty-zero zero-credits
+shot /wallet/history empty-zero zero-credits
+shot /streak empty-zero zero-credits
+shot /buy empty-zero zero-credits
+shot /wallet populated weekly
+shot /wallet/history populated weekly
+shot /buy populated weekly
+shot /wallet populated monthly
+shot /buy populated monthly
+shot /wallet populated pro-plus
+shot /buy populated pro-plus
+shot /streak populated streak
+shot /wallet populated streak
+shot /lessons populated hindi
+shot /lessons/new populated hindi
+shot /profile populated hindi
+shot /lessons populated google
+shot /profile populated google
+lessons [ '7eec8fe5-38e9-49af-9f43-6bdfb2f2d53c ready Binary search' ]
+quizzes [ 'bb15c77c-b188-4414-b832-ab7f0ad18cd3 ready' ]
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_RESET at http://localhost:7200/lessons/7eec8fe5-38e9-49af-9f43-6bdfb2f2d53c?tab=lesson
+Call log:
+  - navigating to "http://localhost:7200/lessons/7eec8fe5-38e9-49af-9f43-6bdfb2f2d53c?tab=lesson", waiting until "load"
+
+    at /home/satyamkumarjha/WebDev/Lesson Crafter/docs/audit/2026-11-21/F1/scripts/learner.mjs:90:18 {
+  log: [
+    '  - navigating to "http://localhost:7200/lessons/7eec8fe5-38e9-49af-9f43-6bdfb2f2d53c?tab=lesson", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.22.2

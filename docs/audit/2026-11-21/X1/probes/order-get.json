@@ -1,0 +1,27 @@
+{
+ "request": "GET /api/payments/orders/cc727c2e-182e-44e4-91c5-bc4f0f87e893",
+ "persona": "hindi",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "cc727c2e-182e-44e4-91c5-bc4f0f87e893",
+  "status": "pending",
+  "gateway": "fake",
+  "plan": {
+   "key": "one_time",
+   "name": "One-time credits"
+  },
+  "quantity": 1,
+  "credits": 50,
+  "amount_paise": 10000,
+  "currency": "INR",
+  "refunded_paise": 0,
+  "created_at": "2026-11-28T15:40:35.380856Z",
+  "fulfilled_at": null
+ }
+}

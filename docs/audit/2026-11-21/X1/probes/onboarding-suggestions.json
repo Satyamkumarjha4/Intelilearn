@@ -1,0 +1,48 @@
+{
+ "request": "POST /api/onboarding/topic-suggestions",
+ "persona": "hindi",
+ "body_sent": {
+  "education_level": "school",
+  "goal": "exam_prep",
+  "preferred_language": "hi",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "page": 0
+ },
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "source": "fallback",
+  "topics": [
+   {
+    "title": "Number systems",
+    "title_en": "Number systems",
+    "subject": "Maths",
+    "reason": "Class 9 \u00b7 often in exams"
+   },
+   {
+    "title": "Polynomials",
+    "title_en": "Polynomials",
+    "subject": "Maths",
+    "reason": "Class 9 \u00b7 often in exams"
+   },
+   {
+    "title": "Linear equations in two variables",
+    "title_en": "Linear equations in two variables",
+    "subject": "Maths",
+    "reason": "Class 9 \u00b7 often in exams"
+   },
+   {
+    "title": "Triangles and congruence",
+    "title_en": "Triangles and congruence",
+    "subject": "Maths",
+    "reason": "Class 9 \u00b7 often in exams"
+   }
+  ],
+  "has_more": true
+ }
+}

@@ -1,0 +1,2 @@
+(a) 40 parallel checks, limit 15/hour per email: {400: 20, 429: 20}
+(b) 20 parallel forgot for one address, cooldown 1/min: {429: 20} reset mails queued: 0

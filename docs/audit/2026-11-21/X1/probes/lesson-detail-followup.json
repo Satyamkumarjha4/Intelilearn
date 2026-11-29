@@ -1,0 +1,67 @@
+{
+ "request": "GET /api/lessons/80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": "80003ccb-224f-4b4e-bbb6-2b56256c89e7",
+  "topic": "Foundations of Fractions",
+  "stage": "ready",
+  "route": "lesson",
+  "title": "Foundations of Fractions",
+  "level": "beginner",
+  "entry": "followup",
+  "intent": "lesson",
+  "sheets_only": false,
+  "followup_level": "foundation",
+  "created_at": "2026-11-28T15:37:49.946759Z",
+  "updated_at": "2026-11-28T15:37:56.366993Z",
+  "test_status": "not_started",
+  "test_score": null,
+  "latest_score": null,
+  "best_score": null,
+  "attempts_count": 0,
+  "has_open_attempt": false,
+  "material_count": 0,
+  "followup_of": {
+   "id": "c249cb9d-884f-4e01-82e5-43ef282a72f3",
+   "title": "Fractions",
+   "level": "foundation"
+  },
+  "followups": {
+   "foundation": null,
+   "advanced": null
+  },
+  "origin": "followup",
+  "level_source": "test_score",
+  "self_rating": null,
+  "sheets_asked": [],
+  "user_context": "",
+  "error": "",
+  "warnings": [],
+  "assessment": {
+   "level": "beginner",
+   "source": "followup",
+   "known_concepts": [],
+   "gaps": [],
+   "start_point": "Start from the very beginning: what the topic is, in plain words, before any technical term.",
+   "confidence": "low"
+  },
+  "prerequisites_to_cover": [
+   "Counting and ordering for Foundations of Fractions",
+   "Reading a simple list for Foundations of Fractions",
+   "Comparing two values for Foundations of Fractions"
+  ],
+  "active_run_id": null,
+  "results": {
+   "diagnostic": null,
+   "prerequisite": null
+  },
+  "materials": []
+ }
+}

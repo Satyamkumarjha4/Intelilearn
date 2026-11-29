@@ -1,0 +1,26 @@
+{
+ "request": "POST /api/console/testimonials/reorder",
+ "persona": "staff",
+ "body_sent": {
+  "ids": [
+   1,
+   2
+  ]
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "ids": [
+    "Send every testimonial's id exactly once, in the new order."
+   ]
+  }
+ }
+}

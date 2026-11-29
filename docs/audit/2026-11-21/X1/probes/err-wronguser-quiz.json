@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/quick-quizzes/7090332d-8e5c-4ce0-a7e4-861de9d7724d",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "not_found"
+ }
+}

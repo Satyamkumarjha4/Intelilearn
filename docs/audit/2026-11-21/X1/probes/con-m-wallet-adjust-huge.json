@@ -1,0 +1,25 @@
+{
+ "request": "POST /api/console/learners/dabf972b-fe10-4dd2-99db-a3d7f73a1b1a/wallet/adjust",
+ "persona": "staff",
+ "body_sent": {
+  "amount": -99999,
+  "reason": "x1 probe",
+  "token": "22222222-2222-4222-8222-222222222222"
+ },
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "amount": [
+    "99999 credits are needed and 301 are available."
+   ]
+  }
+ }
+}

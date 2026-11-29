@@ -1,0 +1,38 @@
+{
+ "request": "GET /api/console/profiles",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": [
+  {
+   "name": "default",
+   "label": "Default",
+   "description": "The free-tier layout: Groq answers the light steps, Gemini the big ones, a second quota behind each.",
+   "nodes": 19
+  },
+  {
+   "name": "cheap",
+   "label": "Cheap",
+   "description": "Only the cheapest models, at low reasoning effort. For trying the flow end to end, not for quality.",
+   "nodes": 19
+  },
+  {
+   "name": "balanced",
+   "label": "Balanced",
+   "description": "Gemini Flash writes and judges the lesson; the cheaper models do the mechanical steps.",
+   "nodes": 19
+  },
+  {
+   "name": "quality",
+   "label": "Quality",
+   "description": "The strongest model first on every step, thinking a step harder. Slower and the most expensive.",
+   "nodes": 19
+  }
+ ]
+}

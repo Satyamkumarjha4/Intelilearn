@@ -1,0 +1,14 @@
+new person, next=/.//evil.com -> callback: (302, '/auth/finish?next=%2F%2Fevil.com')
+new person, next=/%2e%2e//evil.com -> callback: (302, '/auth/finish?next=%2F%252e%252e%2F%2Fevil.com')
+proved account (code), Google identity with its email ->  (302, '/auth?next=%2F%2Fevil.com') session set: True
+   /auth/me as: 200 audit-new-learner@example.test
+   then the signed-in browser opens /auth?next=//evil.com (what the backend handed over): (307, '/onboarding')
+   and /auth?next=/.//evil.com (the raw value): (307, '/onboarding?next=%2F%2Fevil.com')
+Google identity audit-hindi+other@ (an alias by our rule) -> (302, '/auth') signed in as: audit-hindi@example.test
+staff address -> (302, '/auth?error=sign_in_failed')
+email_verified false -> (302, '/auth?error=email_not_verified')
+forged state -> (302, '/auth?error=state_mismatch')
+callback URL opened in another browser (no lc_oauth) -> (302, '/auth?error=state_mismatch')
+unverified (legacy) account ->  (302, '/auth') signed in as: audit-b3a-takeover@example.test
+finish: 201 balance: 30
+same lc_finish replayed in another browser after use: 201 signed in as: audit-b3a-g7@example.test

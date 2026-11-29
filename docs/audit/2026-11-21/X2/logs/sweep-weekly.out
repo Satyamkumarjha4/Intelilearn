@@ -1,0 +1,11 @@
+weekly /onboarding -> /lessons [200] els=13 vis=13 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /lessons -> /lessons [200] els=13 vis=13 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /lessons/new -> /lessons/new [200] els=19 vis=19 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /quizzes -> /quizzes [200] els=7 vis=7 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /quizzes/new -> /quizzes/new [200] els=10 vis=10 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /wallet -> /wallet [200] els=8 vis=8 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /wallet/history -> /wallet/history [200] els=6 vis=6 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /streak -> /streak [200] els=5 vis=5 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /buy -> /buy [200] els=16 vis=16 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /buy/return -> /buy/return [200] els=6 vis=6 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}
+weekly /profile -> /profile [200] els=36 vis=36 dead=0 overflow360=5 ev={"console":0,"pageerrors":0,"failed":0,"http":0}

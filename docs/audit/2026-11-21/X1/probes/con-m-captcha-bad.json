@@ -1,0 +1,21 @@
+{
+ "request": "PUT /api/console/auth-settings",
+ "persona": "staff",
+ "body_sent": {},
+ "status": 400,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "captcha_enabled": [
+    "This field is required."
+   ]
+  }
+ }
+}

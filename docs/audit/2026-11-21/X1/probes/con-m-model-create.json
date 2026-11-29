@@ -1,0 +1,52 @@
+{
+ "request": "POST /api/console/models",
+ "persona": "staff",
+ "body_sent": {
+  "provider": "fake",
+  "name": "x1-test-model"
+ },
+ "status": 201,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "id": 2,
+  "provider": "fake",
+  "name": "x1-test-model",
+  "label": "",
+  "enabled": true,
+  "api_key_set": true,
+  "default_params": {},
+  "supports_structured_output": false,
+  "structured_output_method": "json_schema",
+  "supports_tool_calling": false,
+  "supports_parallel_tool_calls": false,
+  "supports_vision": false,
+  "supports_reasoning": false,
+  "reasoning_control": "none",
+  "reasoning_disables_sampling": false,
+  "context_window": 128000,
+  "max_output_tokens": 8192,
+  "rpm_limit": null,
+  "input_cost_per_mtok": null,
+  "output_cost_per_mtok": null,
+  "bound_nodes": [],
+  "last_probe": null,
+  "tier": "",
+  "status": "stable",
+  "shutdown_on": null,
+  "reasoning_levels": [],
+  "reasoning_off": "",
+  "strict_structured": false,
+  "min_cache_tokens": null,
+  "max_request_tokens": null,
+  "price": null,
+  "next_price": null,
+  "warnings": [
+   "No price: its calls have no cost."
+  ]
+ }
+}

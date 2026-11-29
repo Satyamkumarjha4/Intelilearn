@@ -1,0 +1,28 @@
+{
+ "request": "POST /api/quick-quizzes",
+ "persona": "monthly",
+ "body_sent": {
+  "source": {
+   "type": "topic",
+   "topic": "Dup quiz"
+  },
+  "num_questions": 5,
+  "types": [
+   "mcq"
+  ],
+  "level": {
+   "mode": "self_rating",
+   "rating": 3
+  }
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "quiz_id": "5fe78dd9-81cd-4cad-a499-ba31d25fc9f5",
+  "run_id": "7c579d68-b448-478e-b855-286d3a36ca6d"
+ }
+}

@@ -1,0 +1,3 @@
+DATA_UPLOAD_MAX_MEMORY_SIZE = 2621440
+1 MB JSON body -> HTTP 200, 1,048,576 chars parsed
+5 MB JSON body -> RequestDataTooBig (Request body exceeded settings.DATA_UPLOAD_MAX_MEMORY_SIZE.); Django answers 400 for this

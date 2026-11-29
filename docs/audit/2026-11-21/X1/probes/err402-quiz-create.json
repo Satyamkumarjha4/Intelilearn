@@ -1,0 +1,30 @@
+{
+ "request": "POST /api/quick-quizzes",
+ "persona": "zero-credits",
+ "body_sent": {
+  "source": {
+   "type": "topic",
+   "topic": "Fractions"
+  },
+  "num_questions": 5,
+  "types": [
+   "mcq"
+  ],
+  "level": {
+   "mode": "self_rating",
+   "rating": 3
+  }
+ },
+ "status": 402,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "You need 1 credit for this and have 0.",
+  "code": "insufficient_credits",
+  "required": 1,
+  "available": 0
+ }
+}

@@ -1,0 +1,1783 @@
+ Container socra-b2e-redis-1 Running 
+ Container socra-b2e-db-1 Running 
+ Container socra-b2e-sandbox-build-1 Starting 
+ Container socra-b2e-sandbox-build-1 Started 
+ Container socra-b2e-db-1 Waiting 
+ Container socra-b2e-redis-1 Waiting 
+ Container socra-b2e-sandbox-build-1 Waiting 
+ Container socra-b2e-db-1 Healthy 
+ Container socra-b2e-redis-1 Healthy 
+ Container socra-b2e-sandbox-build-1 Exited 
+ Container socra-b2e-backend-run-4481fbc36517 Creating 
+ Container socra-b2e-backend-run-4481fbc36517 Created 
+bringing up nodes...
+bringing up nodes...
+
+........................................................................ [  0%]
+........................................................................ [  1%]
+........................................................................ [  2%]
+........................................................................ [  3%]
+........................................................................ [  4%]
+........................................................................ [  5%]
+........................................................................ [  6%]
+........................................................................ [  7%]
+........................................................................ [  8%]
+.....................................................................s.. [  9%]
+...s.....s.....s.....s.................................................. [ 10%]
+........................................................................ [ 11%]
+........................................................................ [ 12%]
+........................................................................ [ 13%]
+........................................................................ [ 14%]
+........................................................................ [ 15%]
+........................................................................ [ 16%]
+........................................................................ [ 17%]
+........................................................................ [ 18%]
+........................................................................ [ 19%]
+........................................................................ [ 19%]
+........................................................................ [ 20%]
+........................................................................ [ 21%]
+........................................................................ [ 22%]
+........................................................................ [ 23%]
+........................................................................ [ 24%]
+........................................................................ [ 25%]
+........................................................................ [ 26%]
+........................................................................ [ 27%]
+........................................................................ [ 28%]
+........................................................................ [ 29%]
+........................................................................ [ 30%]
+........................................................................ [ 31%]
+........................................................................ [ 32%]
+........................................................................ [ 33%]
+........................................................................ [ 34%]
+........................................................................ [ 35%]
+........................................................................ [ 36%]
+........................................................................ [ 37%]
+........................................................................ [ 38%]
+........................................................................ [ 39%]
+........................................................................ [ 39%]
+........................................................................ [ 40%]
+........................................................................ [ 41%]
+........................................................................ [ 42%]
+........................................................................ [ 43%]
+F......................................................F................ [ 44%]
+........................................................................ [ 45%]
+........................................................................ [ 46%]
+........................................................................ [ 47%]
+........................................................................ [ 48%]
+........................................................................ [ 49%]
+................................F....F......F.....F.....F......F.....F.. [ 50%]
+........................................................................ [ 51%]
+........................................................................ [ 52%]
+........................................................................ [ 53%]
+........................................................................ [ 54%]
+........................................................................ [ 55%]
+........................................................................ [ 56%]
+........................................................................ [ 57%]
+........................................................................ [ 58%]
+........................................................................ [ 58%]
+........................................................................ [ 59%]
+........................................................................ [ 60%]
+........................................................................ [ 61%]
+........................................................................ [ 62%]
+........................................................................ [ 63%]
+........................................................................ [ 64%]
+........................................................................ [ 65%]
+........................................................................ [ 66%]
+........................................................................ [ 67%]
+........................................................................ [ 68%]
+........................................................................ [ 69%]
+........................................................................ [ 70%]
+........................................................................ [ 71%]
+........................................................................ [ 72%]
+........................................................................ [ 73%]
+........................................................................ [ 74%]
+........................................................................ [ 75%]
+........................................................................ [ 76%]
+........................................................................ [ 77%]
+........................................................................ [ 78%]
+........................................................................ [ 78%]
+........................................................................ [ 79%]
+........................................................................ [ 80%]
+........................................................................ [ 81%]
+........................................................................ [ 82%]
+........................................................................ [ 83%]
+........................................................................ [ 84%]
+........................................................................ [ 85%]
+........................................................................ [ 86%]
+........................................................................ [ 87%]
+........................................................................ [ 88%]
+........................................................................ [ 89%]
+........................................................................ [ 90%]
+........................................................................ [ 91%]
+........................................................................ [ 92%]
+........................................................................ [ 93%]
+........................................................................ [ 94%]
+........................................................................ [ 95%]
+........................................................................ [ 96%]
+........................................................................ [ 97%]
+........................................................................ [ 98%]
+........................................................................ [ 98%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+_____________ TestDetail.test_keeps_the_quiz_scores_after_a_reload _____________
+[gw1] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:803: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+        err = None
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+>               sock.connect(socket_address)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:787: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f600cd0a5d0>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+>           yield
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:349: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:165: in _consume_from
+    self._pubsub.subscribe(key)
+/opt/venv/lib/python3.12/site-packages/redis/client.py:1030: in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:860: in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+
+During handling of the above exception, another exception occurred:
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:803: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+        err = None
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+>               sock.connect(socket_address)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:787: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f600cd0a5d0>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+            yield
+        except self._connection_errors:
+            try:
+>               self._reconnect()
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:352: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:121: in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:413: in ensure
+    return retry_over_time(
+/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py:318: in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:103: in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/commands/core.py:1994: in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:621: in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:627: in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=1)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+
+The above exception was the direct cause of the following exception:
+
+self = <tests.lessons.test_views.TestDetail object at 0x7f6012e40920>
+signed_in_client = <rest_framework.test.APIClient object at 0x7f600ceef5c0>
+lesson = <Lesson: Binary search (Preparing the diagnostic)>
+
+    def test_keeps_the_quiz_scores_after_a_reload(self, signed_in_client, lesson):
+        quiz = waiting(lesson)
+>       signed_in_client.post(
+            f"/api/lessons/{lesson.id}/quizzes/diagnostic/attempt", {"answers": right_answers(quiz)}, format="json"
+        )
+
+/tests/lessons/test_views.py:460: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:302: in post
+    response = super().post(
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:216: in post
+    return self.generic('POST', path, data, content_type, **extra)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:240: in generic
+    return super().generic(
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:292: in request
+    return super().request(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/test.py:244: in request
+    request = super().request(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:1090: in request
+    self.check_exception(response)
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:805: in check_exception
+    raise exc_value
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py:65: in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py:105: in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:526: in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:474: in handle_exception
+    self.raise_uncaught_exception(exc)
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:485: in raise_uncaught_exception
+    raise exc
+/opt/venv/lib/python3.12/site-packages/rest_framework/views.py:523: in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+lessons/views.py:268: in post
+    summary, run = QuizService().submit(
+lessons/services.py:350: in submit
+    self.dispatcher.dispatch(run)
+lessons/services.py:81: in dispatch
+    self.queue.enqueue(run)
+lessons/tasks.py:36: in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/app/task.py:627: in apply_async
+    return app.send_task(
+/opt/venv/lib/python3.12/site-packages/celery/app/base.py:968: in send_task
+    self.backend.on_task_call(P, task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:402: in on_task_call
+    self.result_consumer.consume_from(task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:157: in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:135: in start
+    self._consume_from(initial_task_id)
+/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py:164: in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <celery.backends.redis.ResultConsumer object at 0x7f600cd0a5d0>
+
+    @contextmanager
+    def reconnect_on_error(self):
+        """Context manager that catches connection errors and reconnects.
+    
+        Wraps a block of code so that any :attr:`_connection_errors` raised
+        inside it trigger a call to :meth:`_reconnect`.  If reconnection
+        itself raises a connection error the consumer is considered
+        unrecoverable and a :exc:`RuntimeError` is raised to signal that
+        the Celery application must be restarted.
+        """
+        try:
+            yield
+        except self._connection_errors:
+            try:
+                self._reconnect()
+            except self._connection_errors as exc:
+                logger.critical(E_RETRY_LIMIT_EXCEEDED)
+>               raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+E               RuntimeError: 
+E               Retry limit exceeded while trying to reconnect to the Celery result store
+E               backend. The Celery application must be restarted.
+
+/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py:355: RuntimeError
+----------------------------- Captured stderr call -----------------------------
+Connection to Redis lost: Retry (0/20) now.
+Connection to Redis lost: Retry (1/20) in 1.00 second.
+Connection to Redis lost: Retry (2/20) in 1.00 second.
+Connection to Redis lost: Retry (3/20) in 1.00 second.
+Connection to Redis lost: Retry (4/20) in 1.00 second.
+Connection to Redis lost: Retry (5/20) in 1.00 second.
+Connection to Redis lost: Retry (6/20) in 1.00 second.
+Connection to Redis lost: Retry (7/20) in 1.00 second.
+Connection to Redis lost: Retry (8/20) in 1.00 second.
+Connection to Redis lost: Retry (9/20) in 1.00 second.
+Connection to Redis lost: Retry (10/20) in 1.00 second.
+Connection to Redis lost: Retry (11/20) in 1.00 second.
+Connection to Redis lost: Retry (12/20) in 1.00 second.
+Connection to Redis lost: Retry (13/20) in 1.00 second.
+Connection to Redis lost: Retry (14/20) in 1.00 second.
+Connection to Redis lost: Retry (15/20) in 1.00 second.
+Connection to Redis lost: Retry (16/20) in 1.00 second.
+Connection to Redis lost: Retry (17/20) in 1.00 second.
+Connection to Redis lost: Retry (18/20) in 1.00 second.
+Connection to Redis lost: Retry (19/20) in 1.00 second.
+
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+Internal Server Error: /api/lessons/60df000e-8bc4-4b46-80ca-fa1fc63e4f2f/quizzes/diagnostic/attempt
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 803, in _connect
+    raise err
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 787, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 349, in reconnect_on_error
+    yield
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 165, in _consume_from
+    self._pubsub.subscribe(key)
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 1030, in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 860, in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 803, in _connect
+    raise err
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 787, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 352, in reconnect_on_error
+    self._reconnect()
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 121, in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 413, in ensure
+    return retry_over_time(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py", line 318, in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 103, in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/commands/core.py", line 1994, in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 621, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 627, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/views.py", line 268, in post
+    summary, run = QuizService().submit(
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/services.py", line 350, in submit
+    self.dispatcher.dispatch(run)
+  File "/app/lessons/services.py", line 81, in dispatch
+    self.queue.enqueue(run)
+  File "/app/lessons/tasks.py", line 36, in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/task.py", line 627, in apply_async
+    return app.send_task(
+           ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/base.py", line 968, in send_task
+    self.backend.on_task_call(P, task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 402, in on_task_call
+    self.result_consumer.consume_from(task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 157, in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 135, in start
+    self._consume_from(initial_task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 164, in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 355, in reconnect_on_error
+    raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+RuntimeError: 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+------------------------------ Captured log call -------------------------------
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (0/20) now.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (1/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (2/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (3/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (4/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (5/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (6/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (7/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (8/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (9/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (10/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (11/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (12/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (13/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (14/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (15/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (16/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (17/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (18/20) in 1.00 second.
+ERROR    celery.backends.redis:redis.py:420 Connection to Redis lost: Retry (19/20) in 1.00 second.
+CRITICAL celery.backends.asynchronous:asynchronous.py:354 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+
+ERROR    django.request:log.py:253 Internal Server Error: /api/lessons/60df000e-8bc4-4b46-80ca-fa1fc63e4f2f/quizzes/diagnostic/attempt
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 803, in _connect
+    raise err
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 787, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 349, in reconnect_on_error
+    yield
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 165, in _consume_from
+    self._pubsub.subscribe(key)
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 1030, in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 860, in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 389, in connect_check_health
+    sock = self.retry.call_with_retry(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/retry.py", line 105, in call_with_retry
+    return do()
+           ^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 390, in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 803, in _connect
+    raise err
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 787, in _connect
+    sock.connect(socket_address)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 352, in reconnect_on_error
+    self._reconnect()
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 121, in _reconnect
+    self._ensure(self._reconnect_pubsub, ())
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 413, in ensure
+    return retry_over_time(
+           ^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/kombu/utils/functional.py", line 318, in retry_over_time
+    return fun(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 103, in _reconnect_pubsub
+    metas = self.backend.client.mget(self.subscribed_to)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/commands/core.py", line 1994, in mget
+    return self.execute_command("MGET", *args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 621, in execute_command
+    return self._execute_command(*args, **options)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/client.py", line 627, in _execute_command
+    conn = self.connection or pool.get_connection()
+                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/utils.py", line 195, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 1533, in get_connection
+    connection.connect()
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 380, in connect
+    self.connect_check_health(check_health=True)
+  File "/opt/venv/lib/python3.12/site-packages/redis/connection.py", line 397, in connect_check_health
+    raise ConnectionError(self._error_message(e))
+redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/decorators/csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/django/views/generic/base.py", line 105, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 526, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 474, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 485, in raise_uncaught_exception
+    raise exc
+  File "/opt/venv/lib/python3.12/site-packages/rest_framework/views.py", line 523, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/views.py", line 268, in post
+    summary, run = QuizService().submit(
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/app/lessons/services.py", line 350, in submit
+    self.dispatcher.dispatch(run)
+  File "/app/lessons/services.py", line 81, in dispatch
+    self.queue.enqueue(run)
+  File "/app/lessons/tasks.py", line 36, in enqueue
+    result = task.apply_async(args=[str(run.id)])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/task.py", line 627, in apply_async
+    return app.send_task(
+           ^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/app/base.py", line 968, in send_task
+    self.backend.on_task_call(P, task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 402, in on_task_call
+    self.result_consumer.consume_from(task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 157, in consume_from
+    return self.start(task_id)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 135, in start
+    self._consume_from(initial_task_id)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/redis.py", line 164, in _consume_from
+    with self.reconnect_on_error():
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/contextlib.py", line 158, in __exit__
+    self.gen.throw(value)
+  File "/opt/venv/lib/python3.12/site-packages/celery/backends/asynchronous.py", line 355, in reconnect_on_error
+    raise RuntimeError(E_RETRY_LIMIT_EXCEEDED) from exc
+RuntimeError: 
+Retry limit exceeded while trying to reconnect to the Celery result store
+backend. The Celery application must be restarted.
+_ TestRuns.test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done _
+[gw1] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_views.TestRuns object at 0x7f6012e094f0>
+signed_in_client = <rest_framework.test.APIClient object at 0x7f600cb592e0>
+lesson = <Lesson: Binary search (Preparing the diagnostic)>
+
+    def test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done(self, signed_in_client, lesson):
+        run = self.make_run(lesson)
+    
+        response = signed_in_client.get(f"/api/runs/{run.id}/events")
+>       body = b"".join(async_to_sync(collect)(response)).decode()
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_views.py:681: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/asgiref/sync.py:332: in __call__
+    return call_result.result()
+           ^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/concurrent/futures/_base.py:449: in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/concurrent/futures/_base.py:401: in __get_result
+    raise self._exception
+/opt/venv/lib/python3.12/site-packages/asgiref/sync.py:372: in main_wrap
+    result = await awaitable
+             ^^^^^^^^^^^^^^^
+/tests/lessons/test_views.py:98: in collect
+    return [chunk async for chunk in response.streaming_content]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/django/http/response.py:489: in awrapper
+    async for part in _iterator:
+/opt/venv/lib/python3.12/site-packages/django/test/client.py:131: in aclosing_iterator_wrapper
+    async for chunk in iterable:
+/opt/venv/lib/python3.12/site-packages/django/http/response.py:489: in awrapper
+    async for part in _iterator:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+____________ TestPublisher.test_publishes_json_on_the_runs_channel _____________
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+>               sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:389: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/retry.py:105: in call_with_retry
+    return do()
+           ^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:390: in <lambda>
+    lambda: self._connect(), lambda error: self.disconnect(error)
+            ^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:803: in _connect
+    raise err
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+
+    def _connect(self):
+        "Create a TCP socket connection"
+        # we want to mimic what socket.create_connection does to support
+        # ipv4/ipv6, but we want to set options prior to calling
+        # socket.connect()
+        err = None
+        for res in socket.getaddrinfo(
+            self.host, self.port, self.socket_type, socket.SOCK_STREAM
+        ):
+            family, socktype, proto, canonname, socket_address = res
+            sock = None
+            try:
+                sock = socket.socket(family, socktype, proto)
+                # TCP_NODELAY
+                sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+    
+                # TCP_KEEPALIVE
+                if self.socket_keepalive:
+                    sock.setsockopt(socket.SOL_SOCKET, socket.SO_KEEPALIVE, 1)
+                    for k, v in self.socket_keepalive_options.items():
+                        sock.setsockopt(socket.IPPROTO_TCP, k, v)
+    
+                # set the socket_connect_timeout before we connect
+                sock.settimeout(self.socket_connect_timeout)
+    
+                # connect
+>               sock.connect(socket_address)
+E               ConnectionRefusedError: [Errno 111] Connection refused
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:787: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestPublisher object at 0x7f096565d280>
+redis_client = <redis.client.Redis(<redis.connection.ConnectionPool(<redis.connection.Connection(host=127.0.0.1,port=6379,db=0)>)>)>
+
+    def test_publishes_json_on_the_runs_channel(self, redis_client):
+        pubsub = redis_client.pubsub(ignore_subscribe_messages=True)
+>       pubsub.subscribe("run:abc:events")
+
+/tests/lessons/test_events.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/client.py:1030: in subscribe
+    ret_val = self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/client.py:860: in execute_command
+    self.connection = self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/utils.py:195: in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:1533: in get_connection
+    connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:380: in connect
+    self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self._sock:
+            return
+        try:
+            if retry_socket_connect:
+                sock = self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect(error)
+                )
+            else:
+                sock = self._connect()
+        except socket.timeout:
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connection refused.
+
+/opt/venv/lib/python3.12/site-packages/redis/connection.py:397: ConnectionError
+___ TestStream.test_sends_a_snapshot_then_relays_events_until_a_terminal_one ___
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565e540>
+redis_client = <redis.client.Redis(<redis.connection.ConnectionPool(<redis.connection.Connection(host=127.0.0.1,port=6379,db=0)>)>)>
+
+    async def test_sends_a_snapshot_then_relays_events_until_a_terminal_one(self, redis_client):
+        stream = RunEventStream(heartbeat_s=5)
+        publisher = RedisEventPublisher()
+    
+        def publish():
+            publisher.publish("r1", RunEvent("node", {"node": "load_context", "status": "running"}))
+            publisher.publish("r1", RunEvent("awaiting_input", {"kind": "diagnostic"}))
+            publisher.publish("r1", RunEvent("node", {"node": "never_seen", "status": "running"}))
+    
+>       chunks = await collect(stream.events("r1", snapshot_of()), publish)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:180: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_ends_right_after_the_snapshot_when_the_run_already_finished __
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565ecc0>
+
+    async def test_ends_right_after_the_snapshot_when_the_run_already_finished(self):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r2", snapshot_of("succeeded", lesson_id="l1")))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:188: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[paused-extra0-awaiting_input] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565f560>
+status = 'paused', extra = {'awaiting': 'diagnostic'}, event = 'awaiting_input'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[failed-extra1-error] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565f740>
+status = 'failed', extra = {'error': 'The model refused.'}, event = 'error'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_ TestStream.test_a_late_connection_gets_the_terminal_event_matching_the_run[cancelled-extra2-cancelled] _
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565f800>
+status = 'cancelled', extra = {}, event = 'cancelled'
+
+    @pytest.mark.parametrize(
+        ("status", "extra", "event"),
+        [
+            ("paused", {"awaiting": "diagnostic"}, "awaiting_input"),
+            ("failed", {"error": "The model refused."}, "error"),
+            ("cancelled", {}, "cancelled"),
+        ],
+    )
+    async def test_a_late_connection_gets_the_terminal_event_matching_the_run(self, status, extra, event):
+>       chunks = await collect(RunEventStream(heartbeat_s=5).events("r3", snapshot_of(status, **extra)))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+_______________________ TestStream.test_pings_while_idle _______________________
+[gw3] linux -- Python 3.12.16 /opt/venv/bin/python
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+>               await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:305: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/retry.py:50: in call_with_retry
+    return await do()
+           ^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:760: in _connect
+    reader, writer = await asyncio.open_connection(
+/usr/local/lib/python3.12/asyncio/streams.py:48: in open_connection
+    transport, _ = await loop.create_connection(
+/usr/local/lib/python3.12/asyncio/base_events.py:1132: in create_connection
+    raise exceptions[0]
+/usr/local/lib/python3.12/asyncio/base_events.py:1107: in create_connection
+    sock = await self._connect_sock(
+/usr/local/lib/python3.12/asyncio/base_events.py:1010: in _connect_sock
+    await self.sock_connect(sock, address)
+/usr/local/lib/python3.12/asyncio/selector_events.py:651: in sock_connect
+    return await fut
+           ^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <_UnixSelectorEventLoop running=False closed=True debug=False>
+fut = None, sock = <socket.socket [closed] fd=-1, family=2, type=1, proto=6>
+address = ('127.0.0.1', 6379)
+
+    def _sock_connect_cb(self, fut, sock, address):
+        if fut.done():
+            return
+    
+        try:
+            err = sock.getsockopt(socket.SOL_SOCKET, socket.SO_ERROR)
+            if err != 0:
+                # Jump to any except clause below.
+>               raise OSError(err, f'Connect call failed {address}')
+E               ConnectionRefusedError: [Errno 111] Connect call failed ('127.0.0.1', 6379)
+
+/usr/local/lib/python3.12/asyncio/selector_events.py:691: ConnectionRefusedError
+
+During handling of the above exception, another exception occurred:
+
+self = <tests.lessons.test_events.TestStream object at 0x7f096565ff50>
+
+    async def test_pings_while_idle(self):
+        stream = RunEventStream(heartbeat_s=0.05)
+    
+>       chunks = await asyncio.wait_for(collect(stream.events("r4", snapshot_of()), limit=3), timeout=3)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+/tests/lessons/test_events.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+/usr/local/lib/python3.12/asyncio/tasks.py:520: in wait_for
+    return await fut
+           ^^^^^^^^^
+/tests/lessons/test_events.py:156: in collect
+    async for chunk in stream_events:
+lessons/events.py:123: in events
+    await pubsub.subscribe(channel(run_id))
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:1071: in subscribe
+    ret_val = await self.execute_command("SUBSCRIBE", *new_channels.keys())
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:924: in execute_command
+    await self.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/client.py:934: in connect
+    self.connection = await self.connection_pool.get_connection()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1149: in get_connection
+    await self.ensure_connection(connection)
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:1182: in ensure_connection
+    await connection.connect()
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:296: in connect
+    await self.connect_check_health(check_health=True)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <redis.asyncio.connection.Connection(host=127.0.0.1,port=6379,db=0)>
+check_health = True, retry_socket_connect = True
+
+    async def connect_check_health(
+        self, check_health: bool = True, retry_socket_connect: bool = True
+    ):
+        if self.is_connected:
+            return
+        try:
+            if retry_socket_connect:
+                await self.retry.call_with_retry(
+                    lambda: self._connect(), lambda error: self.disconnect()
+                )
+            else:
+                await self._connect()
+        except asyncio.CancelledError:
+            raise  # in 3.7 and earlier, this is an Exception, not BaseException
+        except (socket.timeout, asyncio.TimeoutError):
+            raise TimeoutError("Timeout connecting to server")
+        except OSError as e:
+>           raise ConnectionError(self._error_message(e))
+E           redis.exceptions.ConnectionError: Error 111 connecting to 127.0.0.1:6379. Connect call failed ('127.0.0.1', 6379).
+
+/opt/venv/lib/python3.12/site-packages/redis/asyncio/connection.py:315: ConnectionError
+=========================== short test summary info ============================
+FAILED lessons/test_views.py::TestDetail::test_keeps_the_quiz_scores_after_a_reload
+FAILED lessons/test_views.py::TestRuns::test_the_event_stream_of_a_finished_run_ends_after_the_snapshot_and_done
+FAILED lessons/test_events.py::TestPublisher::test_publishes_json_on_the_runs_channel
+FAILED lessons/test_events.py::TestStream::test_sends_a_snapshot_then_relays_events_until_a_terminal_one
+FAILED lessons/test_events.py::TestStream::test_ends_right_after_the_snapshot_when_the_run_already_finished
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[paused-extra0-awaiting_input]
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[failed-extra1-error]
+FAILED lessons/test_events.py::TestStream::test_a_late_connection_gets_the_terminal_event_matching_the_run[cancelled-extra2-cancelled]
+FAILED lessons/test_events.py::TestStream::test_pings_while_idle - redis.exce...
+SKIPPED [5] ../tests/graph/test_quiz_sources.py:69: a count below the number of lessons is refused
+
+EXIT CODE: 1

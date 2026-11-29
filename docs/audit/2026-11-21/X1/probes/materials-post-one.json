@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/materials",
+ "persona": "new-learner",
+ "body_sent": {
+  "kind": "cheat_sheet"
+ },
+ "status": 202,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "run_id": "7668a5cd-2bfd-4ec0-bfaa-f93a86739a30"
+ }
+}

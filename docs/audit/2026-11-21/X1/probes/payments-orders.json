@@ -1,0 +1,14 @@
+{
+ "request": "GET /api/payments/orders",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "orders": []
+ }
+}

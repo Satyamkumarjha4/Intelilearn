@@ -1,0 +1,16 @@
+staff /console -> /console [200] els=33 vis=33 dead=1 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/usage -> /console/usage [200] els=43 vis=43 dead=4 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/runs -> /console/runs [200] els=45 vis=45 dead=1 overflow360=0 ev={"console":4,"pageerrors":0,"failed":0,"http":3}
+staff /console/models -> /console/models [200] els=22 vis=22 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+staff /console/routing -> /console/routing [200] els=45 vis=45 dead=1 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+staff /console/settings -> /console/settings [200] els=46 vis=46 dead=0 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/learners -> /console/learners [200] els=99 vis=99 dead=1 overflow360=0 ev={"console":6,"pageerrors":0,"failed":0,"http":5}
+staff /console/signups -> /console/signups [200] els=25 vis=25 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+staff /console/abuse -> /console/abuse [200] els=22 vis=22 dead=2 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/credits -> /console/credits [200] els=104 vis=104 dead=0 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/payments -> /console/payments [200] els=26 vis=26 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+staff /console/testimonials -> /console/testimonials [200] els=24 vis=24 dead=0 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /console/audit -> /console/audit [200] els=28 vis=28 dead=0 overflow360=0 ev={"console":3,"pageerrors":0,"failed":0,"http":0}
+staff /lessons -> /lessons [200] els=13 vis=13 dead=1 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}
+staff /lessons/new -> /lessons/new [200] els=19 vis=19 dead=0 overflow360=0 ev={"console":1,"pageerrors":0,"failed":0,"http":0}
+staff /lessons -> /lessons [200] els=13 vis=13 dead=1 overflow360=0 ev={"console":2,"pageerrors":0,"failed":0,"http":0}

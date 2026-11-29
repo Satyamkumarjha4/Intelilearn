@@ -1,0 +1,61 @@
+# L1a (audit run 2026-11-21): the live audit stack on FREE Groq only. Added AFTER docker-compose.audit.yml, never with
+# docker-compose.audit-mock.yml. It changes nothing in the repo: it only overrides environment values of this throwaway
+# stack's containers, so `.env` is neither edited nor printed.
+#
+#   cd "<repo>" && FRONTEND_PORT=7200 BACKEND_PORT=7210 AUDIT_FRONTEND_PORT=7200 AUDIT_BACKEND_PORT=7210 \
+#     AUDIT_PERSONA_PASSWORD="$(sed -n 's/^AUDIT_PERSONA_PASSWORD=//p' docs/audit/2026-11-21/personas.local)" \
+#     docker compose -p socra-audit -f docker-compose.yml -f docker-compose.audit.yml \
+#       -f docs/audit/2026-11-21/L1a/docker-compose.l1a-groq-only.yml up -d --build
+#
+# What it does:
+# - Gemini (and every other provider but Groq) gets an EMPTY key, so the resolver skips those layers at resolve time
+#   (`Provider.has_api_key`), and the run plan also switches the `gemini` provider off in this stack's database.
+# - Belt and braces for "nothing leaves this machine except approved Groq calls": the Google model hosts, the tracing
+#   services and the media services resolve to 127.0.0.1 inside the containers, so an accidental call fails at once
+#   with "connection refused" instead of sending a prompt. api.groq.com is NOT listed: it is the only approved host.
+# - Tracing is not configured at all (AUDIT-RULES §1: no LLM_TRACING / LANGSMITH_* / LANGFUSE_* is set here; `.env`
+#   holds none of them, checked by name on 2026-11-28), and the tracing hosts are blocked anyway.
+# - Media search points at a closed local port (no lesson is built in L1a, but a run that reaches media must not
+#   reach Wikimedia, Openverse or GIPHY).
+
+x-l1a-env: &l1a-env
+  GEMINI_API_KEY: ""
+  GOOGLE_API_KEY: ""
+  OPENAI_API_KEY: ""
+  ANTHROPIC_API_KEY: ""
+  FAKE_LLM_API_KEY: ""
+  GIPHY_API_KEY: ""
+  WIKIMEDIA_API_URL: http://127.0.0.1:9/w/api.php
+  OPENVERSE_API_URL: http://127.0.0.1:9/v1/
+  GIPHY_API_URL: http://127.0.0.1:9/v1/
+  MEDIA_ALLOW_PRIVATE_HOSTS: "false"
+  # Compose merges `environment` by key, so everything else of x-audit-env (fake gateway, outbox mailer, stand-in
+  # Google, DEBUG, LIVE_MAX_COST_USD) still comes from docker-compose.audit.yml.
+
+x-l1a-blocked-hosts: &l1a-blocked-hosts
+  - "generativelanguage.googleapis.com:127.0.0.1"
+  - "aiplatform.googleapis.com:127.0.0.1"
+  - "us-central1-aiplatform.googleapis.com:127.0.0.1"
+  - "oauth2.googleapis.com:127.0.0.1"
+  - "api.openai.com:127.0.0.1"
+  - "api.anthropic.com:127.0.0.1"
+  - "api.smith.langchain.com:127.0.0.1"
+  - "eu.api.smith.langchain.com:127.0.0.1"
+  - "cloud.langfuse.com:127.0.0.1"
+  - "us.cloud.langfuse.com:127.0.0.1"
+  - "commons.wikimedia.org:127.0.0.1"
+  - "upload.wikimedia.org:127.0.0.1"
+  - "api.openverse.org:127.0.0.1"
+  - "api.openverse.engineering:127.0.0.1"
+  - "api.giphy.com:127.0.0.1"
+
+services:
+  backend:
+    environment: *l1a-env
+    extra_hosts: *l1a-blocked-hosts
+  worker:
+    environment: *l1a-env
+    extra_hosts: *l1a-blocked-hosts
+  beat:
+    environment: *l1a-env
+    extra_hosts: *l1a-blocked-hosts

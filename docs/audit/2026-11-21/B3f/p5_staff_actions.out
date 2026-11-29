@@ -1,0 +1,19 @@
+--- wallet adjust bounds (learner balance starts at 30 )
+amount 2147483647 -> (500, '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" conten')
+amount 2147483648 -> (500, '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" conten')
+amount 1000000000000 -> (500, '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" conten')
+amount 9223372036854775808 -> (500, '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta http-equiv="content-type" conten')
+amount -1000000 -> (400, 'Please correct the highlighted fields.')
+amount 0 -> (400, 'Please correct the highlighted fields.')
+amount 1.5 -> (400, 'Please correct the highlighted fields.')
+amount '7' -> (200, 37)
+reason 501 chars -> 400 | whitespace -> 400 | 10 chars ok -> 200
+same token twice -> (200, 41) (200, 41)
+token not a uuid -> 400
+learner balance now: 41
+--- change log: what is and is not written
+3 reads of learner data (verification panel with IP, learners list, run search): new entries = 0
+7 refused or failed writes: new entries = 1
+--- tamper: triggers on the change-log table: none
+app role may UPDATE/DELETE console_auditentry: t|t
+ledger trigger for comparison: credits_transaction_append_only

@@ -1,0 +1,14 @@
+  cookies before: lc_refresh,csrftoken,lc_access,lc_session,lc_onboarded
+  after access cookie removed, next card: [] cookies: lc_refresh,csrftoken,lc_session,lc_onboarded
+PASS (1) access cookie gone: the quiz carries on after a silent refresh progress 5 / 10 []
+  (2) session ended mid-quiz: url /lessons/1d695c08-a5e8-417b-813c-19d322c39984 progress 6 / 10 toasts:  reqs []
+  page: Socra Quizzes 28 AL Asha Learner My lessons Fractions Fractions 1 Diagnose (you are here) 2 Your level 3 Learn 4 Test 5 Revisit QUICK CHECK 6 / 10 Standard problems (moderate) Which statement about idea 6 of Fractions is true? 1 A false claim X about idea 6 2 The true statement about idea 6 3 A fals
+FAIL (2) a session that ends mid-flow sends the learner to sign in (with a clear message) instead of failing silently url=http://localhost:7400/lessons/1d695c08-a5e8-417b-813c-19d322c39984 toasts=
+  after two more clicks url: /lessons/1d695c08-a5e8-417b-813c-19d322c39984 header: 
+  tab2 after logout: / cookies: csrftoken
+  tab1 after logout elsewhere: url /lessons/4b090649-4970-4df0-b01a-5642527b1457 toasts:  reqs: []
+  tab2 opening the lesson URL after logout -> /auth?next=%2Flessons%2F{id}
+  tab2 back -> / | Socra How it works Features Pricing FAQ Sign in Start free For school and college students, and anyo
+PASS (3) logout in another tab: protected URLs redirect to sign-in http://localhost:7400/
+  tab1 API after logout: 401
+j11-session {"steps":[{"n":"(1) access cookie gone: the quiz carries on after a silent refresh","pass":true,"extra":"progress 5 / 10 []"},{"n":"(2) a session that ends mid-flow sends the learner to sign in (with a clear message) instead of failing silently","pass":false,"extra":"url=http://localhost:7400/lessons/1d695c08-a5e8-417b-813c-19d322c39984 toasts="},{"n":"(3) logout in another tab: protected URLs red

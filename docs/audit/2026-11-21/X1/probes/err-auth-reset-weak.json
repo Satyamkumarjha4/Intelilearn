@@ -1,0 +1,16 @@
+{
+ "request": "POST /api/auth/password/reset",
+ "status": 400,
+ "set_cookie": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "new_password": [
+    "This password is too short. It must contain at least 8 characters.",
+    "This password is too common.",
+    "This password is entirely numeric."
+   ]
+  }
+ }
+}

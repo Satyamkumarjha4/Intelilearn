@@ -1,0 +1,26 @@
+{
+ "request": "PUT /api/profile",
+ "persona": "new-learner",
+ "body_sent": {
+  "name": "Nia New",
+  "education_level": "school",
+  "grade_or_year": "Class 9",
+  "field_of_study": "",
+  "learning_preference": "visual",
+  "goal": "exam_prep",
+  "preferred_language": "en",
+  "notes": "",
+  "timezone": "Asia/Tokyo"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, PUT, PATCH, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "You changed your time zone recently. You can change it again once 30 days have passed.",
+  "code": "timezone_locked",
+  "locked_until": "2026-12-28T15:43:28.381424+00:00"
+ }
+}

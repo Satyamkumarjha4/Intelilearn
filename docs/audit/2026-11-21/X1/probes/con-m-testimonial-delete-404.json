@@ -1,0 +1,16 @@
+{
+ "request": "DELETE /api/console/testimonials/999999",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "error"
+ }
+}

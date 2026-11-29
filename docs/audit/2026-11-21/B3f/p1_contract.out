@@ -1,0 +1,40 @@
+anon             {404: 58}
+junk-bearer      {401: 55, 404: 3}
+    not 404: GET overview -> 401
+    not 404: GET usage -> 401
+    not 404: GET usage/export.csv -> 401
+    not 404: GET runs -> 401
+    not 404: GET runs/00000000-0000-0000-0000-000000000000 -> 401
+    not 404: POST runs/00000000-0000-0000-0000-000000000000/retry -> 401
+    not 404: POST runs/00000000-0000-0000-0000-000000000000/cancel -> 401
+    not 404: GET providers -> 401
+    not 404: PATCH providers/gemini -> 401
+    not 404: GET models -> 401
+    not 404: POST models -> 401
+    not 404: PATCH models/1 -> 401
+    not 404: DELETE models/1 -> 401
+    not 404: POST models/1/probe -> 401
+    ... and 41 more
+learner+csrf     {404: 58}
+learner-no-csrf  {404: 28, 403: 30}
+    not 404: POST runs/00000000-0000-0000-0000-000000000000/retry -> 403
+    not 404: POST runs/00000000-0000-0000-0000-000000000000/cancel -> 403
+    not 404: PATCH providers/gemini -> 403
+    not 404: POST models -> 403
+    not 404: PATCH models/1 -> 403
+    not 404: DELETE models/1 -> 403
+    not 404: POST models/1/probe -> 403
+    not 404: PUT nodes/lesson.plan -> 403
+    not 404: POST profiles/default/preview -> 403
+    not 404: PATCH flow-settings -> 403
+    not 404: PATCH learners/00000000-0000-0000-0000-000000000000/wallet -> 403
+    not 404: POST learners/00000000-0000-0000-0000-000000000000/wallet/adjust -> 403
+    not 404: DELETE learners/00000000-0000-0000-0000-000000000000/erasure -> 403
+    not 404: POST learners/00000000-0000-0000-0000-000000000000/verification/resend -> 403
+    ... and 16 more
+staff GET on list/read routes not 200: none
+staff DELETE /overview -> 405
+staff GET /api/console/ (index) -> 404
+Cache-Control on a 404 for a learner: no-store
+Cache-Control on a staff 200: no-store
+Server/X-Powered-By on 404: uvicorn

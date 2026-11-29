@@ -1,0 +1,376 @@
+=== B1a-credits-core.md
+- **One `Ledger`, one lock order, keys checked under the lock** (`ledger.py:_locked`): `INSERT … ON CONFLICT DO NOTHING` then `SELECT … FOR UPDATE` on the wallet, then buckets in id order. Lapsed buckets are written off by the next movement, so correctness never waits for a job.
+- **Append-only, three ways**: model `save`/`delete`, `AppendOnlyQuerySet`, and the Postgres trigger in `0002`. There is an audit (`LedgerAudit`) of Σ rows = Σ buckets = last `balance_after`, with random-walk invariant tests and real-thread concurrency tests.
+- **Integer money everywhere.** Paise and credits are `int`, with booleans refused (`_whole`, `HintReader.whole`, `PlanPricing._whole`).
+- **Pure, table-tested rules with an injected `Clock`**: `SpendPlanner`, `PlanChain`, `StreakCalculator`, `StreakMilestones`, `RepairPolicy`, `ExpiryNotices.of`, `LocalDay`. `credits` has no other source of "now".
+- **The price is frozen on the reserve** (`CreditHold.lines`). Prices are versioned rows with one live row per key (partial unique index plus an advisory lock), and a missing price is a 503, never free.
+- **`PriceRule` Template Method + `PriceRules` registry**, with strict hints (`UnknownHints`). `PriceQuoter` is shared by the gate and the quote endpoint, and `test_quote_equals_gate.py` runs the plan's whole matrix through both.
+- **The seams hold**: `lessons` and `quizzes` never import `credits` (checked by grep). `ACTION_GATE`/`ACTIVITY_SINK` are Strategies with Null Objects, and `RunStarters` makes an unclassified costly entry point fail a test.
+- **`AuthorizationLedger.settle_once`** settles under the run's row lock, inside the same transaction as the ledger movement, so the run's mark and the money commit or roll back together. `GuardedActivity` runs inside a savepoint (`CreditsActivitySink.record` uses its own `atomic`), so a broken sink cannot poison the settlement.
+- **`HourlyTick` isolates its parts**: a failing part is logged and the rest still run, and the task is a one-line hook.
+- **Tests that state behaviour**: the use-case headers are real, `test_credit_gate.py` and `test_gate_call_sites.py` assert what a learner would notice through the real services, and almost nothing is mocked: test gates, sinks and clocks are injected fakes (`support/gates.py`, `support/activity.py`, `support/clock.py`).
+- (continuation) **Test patterns to copy, not replace**:
+  - `test_ledger_invariant.py`: a seeded random walk over every movement, with refusals and repeated keys mixed in. It checks Σ rows = Σ buckets every 50 steps, plus `balance_after`, bucket bounds and hold accounting.
+  - `test_ledger_concurrency.py`: real threads released by a barrier, asserting what must hold in every interleaving.
+  - `support/pricing_matrix.py`: one table held by the rules, the quote endpoint and the gate (`test_price_rules.py`, `test_quote_equals_gate.py`).
+  - `test_account_erasure_traces.py::TestEveryTableThatPointsAtAUserIsAccountedFor` and `test_metering.py::TestEveryRunStarterIsClassified`: guards that fail when a new table or entry point is added without a decision.
+  - Small inline fakes that wrap the real object (`Flaky`, `FinishesFirst`, `Broken`), used instead of `mock.patch`.
+  - `test_local_day.py` and `test_activity_sink.py`: the daylight-saving days tested to the minute.
+  - `test_migrations.py`: the append-only trigger proven with raw SQL.
+=== B1b-payments.md
+- **The port is real.** `PaymentGateway` is an ABC with three abstract methods, optional capabilities (`refund`, `refund_status`) that default to `NotSupported`, and frozen value objects. `ScriptedGateway` in `tests/support/payments.py` subclasses the real ABC, which proves the port can be implemented by something other than the
+- **One path to a grant.** Webhooks, the return-page refresh, the five-minute sweep and the refund sweep all go through `OrderEvents.apply`, with synthetic event ids (`status:<order>:<kind>`, `refund:<ref>`). The order row lock plus the unique `(gateway, event_id)` row are the whole defence, and `test_concurrency.py` exercises t
+- **Signature before database.** `verify_webhook` is pure. The tests assert zero queries for a bad signature, a body over 256 KB (declared, Django's limit, real size, chunked) and a parser that blows up. Any parser exception becomes `InvalidWebhook` (400), never a 500.
+- **Error translation in one place per provider.** `GatewayRejected` subclasses `GatewayUnavailable`, so callers handle both, and logs can still tell "try later" from "our request is wrong". Keys are never in messages: an auth failure is described by a fixed code, provider text has keys struck out, and `GatewayConfig.__repr__` s
+- **Money is integer paise** end to end. The database check keeps `refunded_paise ≤ amount_paise`. The clawback share uses the running total, so partial refunds add up exactly (tested with 667/667/666).
+- **Start-up safety.** `payments.E001`–`E005` name settings, never values, and are tested through `checks.run_checks`.
+- **Refund idempotency at three levels**: the form token, the order lock, and the provider's idempotency key. The tests cover two staff members with different tokens at the same moment.
+- **Console writes follow the template**: check, then `atomic()` with an `AuditTrail.record` of before and after, and a no-op writes nothing. `LearnerErasure`'s change-log entry carries counts and an id, never a name or email, and the "one transaction" property is tested by making the trail fail.
+- Test headers list use cases that map to tests, and test names state behaviour.
+=== B1c-llm-gateway.md
+- **Gateway as Facade with injected collaborators** (factory, limiter, retry policy, recorder, adapters, tracing, breaker, profiles), each a small port with a production default. The offline proofs in this report were possible only because of this.
+- **Strategy plus registry everywhere a variant exists:** `OutputAdapters`, `ProviderProfiles` (no `if kind ==` in the gateway), `StrictSchemas.RULES`, `TracingProviders`, `CapabilityProbe`s and the fake's `FailureModes`.
+- **Snapshots as Memento:** `RegistrySnapshot` frozen per lesson, `ResolvedModel` and `ResolvedNode` frozen dataclasses, and a cache-aside resolver invalidated by thin signal receivers.
+- **Secrets never stored or shown:** `Redactor` (env values plus key patterns) is applied to `ModelCall.error`, `AllModelsFailed`, events, probe results and refused outputs. Only env variable *names* live in the registry. `FakeLLMSafety` refuses the fake outside DEBUG.
+- **Money arithmetic in Decimal from text** (`PriceBook.entry` takes strings, `CallPricer`, quantised to the column, `Rupees` with `ROUND_HALF_UP`), dated `ModelPrice` windows with sources, and "never guess a price" (`FillReport.unpriced`).
+- **"Logging must never break a run":** the recorder and `RejectedOutputs` catch, log and return None/False, and the tests prove it.
+- **The resolver skips the layers that can only fail** (no key, `max_request_tokens`) at resolve time, not per call.
+- **The fake LLM server and `FailurePlan`:** real gateway, real client and real validators over loopback, with failure injection as data.
+- Test headers with use-case lists are kept consistently; the provider factory tests build every real client offline.
+=== B1d-accounts.md
+- **The race rules live in the database:**
+  - the try is counted with a conditional `UPDATE` before the compare (`CodeChecker`);
+  - partial unique `one_live_code_per_purpose_and_email`;
+  - `pg_advisory_xact_lock` so that two sends wait for each other instead of failing (`DbLock`);
+  - `select_for_update` on the pending row;
+  - the same lock name (`signup:<canonical>`) shared by the code path and the Google path.
+  Each rule has a real-thread test (`tests/support/threads.py`, `transaction=True`).
+- **`AccountActivation` is the one sender of `account_ready`,** through `on_commit` and `send_robust`. Tests prove a failing receiver never undoes the account and a rolled-back caller grants nothing (`verification/test_account_ready.py`).
+- **Ports and registries, injected with production defaults:**
+  - `Mailer`/`MailBackends`;
+  - `IdentityProvider`/`IdentityProviders`;
+  - `CaptchaVerifier` with a `NoCaptcha` null object;
+  - `JwksSource` (`HttpJwks`/`StaticJwks`);
+  - `EmailRule` chain;
+  - `Clock`.
+  Tests use fakes and `httpx.MockTransport`, never `mock.patch` of internals, and nothing touches the network.
+- **One-answer discipline is tested byte for byte:** `len({r.content for r in replies}) == 1` across known, unknown, closed and alias addresses, and identical `invalid_code` bodies for every failure.
+- **`LinkPolicy` is a pure decision table,** with a parametrised test over every `VerificationSource`, so a new source fails until it is placed deliberately.
+- **`IdTokenValidator` is tested against real RSA signatures** (`support/oidc.py`). That covers `alg: none`, HS256 with the public key, stripped signatures, nonce always required and both Google issuers.
+- **Secrets stay out of errors and logs by construction:**
+  - Brevo's `_reason` keeps only a short code;
+  - `ProviderError.detail` never holds tokens;
+  - `MailDelivery` stores the class name of an unexpected error;
+  - tests assert the key, secret, code and verifier are absent.
+- **System checks guard every development backend:** `accounts.E001`–`E008` cover the console and outbox mailers and the fake provider.
+=== B1e-core-config.md
+These are things a fix must not break:
+- **One error shape** (`ApiErrorFormatter`) behind a thin DRF hook, with `extra` for machine-readable context (B1e-002 widens it; it does not replace it).
+- **Health as Strategy** (`HealthCheck` + `HealthService`, an injectable app for `CeleryHealthCheck`). "A new dependency is a new class" is real here.
+- **`DatabaseConfig`**: tests can never reach Supabase, a separate `local` test database exists for the sync, and `CONN_HEALTH_CHECKS` is on.
+- **The settings discipline**: every value comes from `env(...)` with a working default; `TRUSTED_PROXY_COUNT_EXPLICIT` distinguishes "set" from "defaulted"; the deploy checks are injectable and tested both ways.
+- **Onboarding**:
+  - a textbook Facade plus Chain of Responsibility (`RouteRule`, `ReasonRule`), a port (`TopicModel`) that raises one error type, and a composition root (`TopicSuggester.default`) with a view seam (`suggester_factory`);
+  - learner text framed as JSON data with an explicit "never follow instructions" rule;
+  - the catalogue validated at load with messages that name the problem;
+  - a cache that can never fail a request;
+  - `FakeTopicModel` honours the port (Liskov).
+- **Testimonials**: the publish rule lives in the query, in `clean()` and in a DB check constraint. The test that drops the constraint to prove the query alone holds is excellent.
+- **`PublicView` as Template Method**: no auth, a scoped throttle, `Cache-Control` only on a 200.
+- **Audit tooling**: idempotent `PersonaStep`s (Template Method); accounts made through the real `AccountActivation`; plans bought through the real order endpoint and the fake gateway's signed callback; `SeedGuard` refuses outside DEBUG or with Supabase; `AuditSpend` counts unpriced calls apart instead of treating them as zero.
+- **Test headers** follow the contract everywhere in the slice (unit, why, use cases). `test_every_route_needs_sign_in.py` (the allow-list guard) and `test_password_hashers.py` (a subprocess proving the fast hasher never leaves pytest) are high-value guards.
+=== B1f-console.md
+- **`ConsoleAccess` / `ConsoleView` / `ConsoleListView`** (`views/base.py`). One place gives staff-only 404, the per-user throttle, `Cache-Control: no-store` and the audit trail. Every view inherits it, and the throttle runs after the permission, so a refused request does not use up the limit (tested).
+- **The audit guard** (`tests/console/test_audit.py:362-373`) walks the URLconf and fails when a writing endpoint has no audit test. The CSRF tests (`test_access.py:332-348`, `test_testimonials.py:311-322`) prove the cookie alone cannot act as staff.
+- **`CallOutcomes` (Specification)** with SQL `Q`s and a Python `name_of`, plus a parametrised test that the two agree for every status and attempt (`test_outcomes.py:157-164`).
+- **`AttentionRules` (Strategy list), `OverviewReport` (Facade with injected collaborators) and `ConsoleHealth`** (one ping gives both result and count).
+- **The validate-then-write split in routing** (`NodeRoutingValidator` collects every problem by field; `ProfilePreview` reuses it so the preview says what a save would refuse). The atomic replace has a rollback test with an exploding trail (`test_routing.py:336-348`).
+- **`RejectUnknownFields`** on the registry and settings inputs: a client that tries to send an API key is told no.
+- **Support actions** (`LearnerVerification`, `PendingSignups`, `ChallengeSwitch`): lock, check, change, audit in one transaction, announce after commit. Approve never copies the typed password hash.
+- **Tests that derive every number by hand on a frozen clock** (`conftest.py:now`, `make_call`), and **query-count invariance tests** on every list (overview, usage plus CSV, runs, run detail, models, nodes, learners, signups, audit, testimonials).
+- **CSV formula defusing** with a parametrised test over every dangerous leading character.
+- **`FlowSettingsService` reuses the admin's model form**, with a test pair proving "refused by the admin ⇔ refused here".
+=== B1g-lessons.md
+Keep these when fixing the above:
+- **Ownership by construction.** `Lesson.objects.owned_by(user)` and `GraphRun.objects.owned_by(user)` are the only way the views start a query, and a stranger's id is a 404. Every view carries `@extend_schema` (tags, summary, request and response).
+- **Learners never see keys.** `Quiz.public_questions` and `AttemptQuestions.SHOWN` over `public_question` are allow-lists, not strip-lists; tests assert no response carries an answer key (`test_attempt_views.py` `LEAKS`, `SECRETS` in `test_attempts.py`).
+- **The database backs the rules.** `one_open_attempt_per_lesson`, `unique_attempt_no_per_lesson`, `one_followup_per_level`, `a_followup_has_a_level`, `a_run_belongs_to_one_subject`, `unique_first_set_position`, `self_rating_is_one_to_ten_halves`; `GradableAttempt.seal()` is a conditional update that does nothing twice.
+- **Lock, then look.** `select_for_update` on the lesson before checking stage, run and existing sheets (`QuizService.submit`, `MaterialService`, `CodeService`, `AttemptService`, `FollowupService`), and the real-thread test for follow-ups (`TestTwoRequestsAtOnce`) is the model for B1g-007.
+- **Refusal before creation.** The gate is asked before any row exists (`LessonService.create`, `FollowupService.create`, `_begin_retake`), `guard()` releases it when row creation fails, and tests assert a refusal creates nothing.
+- **One error shape.** Every domain refusal is an `APIException` with a stable `code`, `extra` for what the client acts on (`already_exists` with `kinds` or `lesson_id`), formatted once by `ApiErrorFormatter`.
+- **Origins cannot be probed.** `OriginVerifier` answers a missing, someone else's and an ungraded attempt with the same words; a client cannot claim a follow-up or a quiz-result origin.
+- **Signed media.** HMAC with an expiry, magic-byte sniffing of the downloaded file (raster types only), `nosniff`, `private` cache, and one 404 for every failure (apart from B1g-008).
+- **The stream subscribes before it reads the snapshot**, so nothing published in between is lost; a late connection gets the snapshot then the terminal event (`events.py:127-152`).
+- **Real-thing tests where they matter.** Checkpoint erasure runs against the real LangGraph Postgres saver; `test_stranded.py` builds real LangGraph threads (so a LangGraph upgrade that renames `branch:to:` fails a test); `FakeThreads`, `RecordingQueue`, `CountingGate`, `RefusingGate` are injected fakes, not patches. Test files
+- **The spec rules of this slice hold.** Pass 2 compared the lesson-side half of these rules with the code (the prices and the ledger are B1a/B2a): PR-06 (attempt 1 free, a retake asks `test.retake` before any row exists), PR-09 to PR-12 (the services pass the size hints the price rules read: `sheets`, `grounding`, `choice`, `pe
+- **Retake timing is right.** `started_at` is reset when a retake's questions are ready (`graph/nodes/bank.py:132`), so `duration_s` excludes the generation wait.
+- **Operator tooling is clean.** `manage.py flow` is a Command pattern (`Subcommand` ABC, one class per verb); `stranded_threads`, `backfill_concept_index` and `setup_checkpointer` are thin and injectable.
+=== B1h-quizzes.md
+- Pure, exhaustively tested rule classes (`QuizConfig`, `SourceSplit`, `DifficultyMix`, `AdaptiveLadder`, `QuizBlueprint`): all 32 five-answer walks against the table, every level × preset for the difficulty mix, largest-remainder and tie-to-easier cases. Keep the "table in code equals the plan" pins.
+- Gate before rows, release on failure: `QuickQuizService.create` validates, snapshots, asks the gate, then creates rows inside `with metering.guard(authorization), transaction.atomic()`; a refusal creates nothing.
+- State changes use the right primitives: `select_for_update` on retake, calibration answers and attempts; `GradableAttempt.seal` is a conditional update; `QuickQuiz.record` writes only named fields and refuses immutable ones; `advance_to` judges against the stored stage.
+- One ownership choke point, `OwnedQuizzes.quiz_of`, filters by user and 404s across every route (`test_another_learners_quiz_is_a_404_on_every_route`).
+- Answer keys do not leak: `AttemptQuestions.SHOWN` allow-list; calibration serializes only id, question, options; exact key-set assertions; a parametrised leak test per question kind; `QuizErasure` also deletes the LangGraph checkpoints holding the pool.
+- The traits judge fails soft: Protocol seam, a cache that cannot raise, stored value checked before use, logs only the exception type name, topic passed as quoted data with an "ignore instructions" line.
+- Shared pipeline: the quiz graph reuses the lesson test's question nodes and the grading graph via the `AttemptStore` Strategy.
+- Test craft: header use-case lists match the tests (except B1h-001); fakes (`FakeTopicTraits`, `CountingGate`, `ScriptedQuestions`, `InMemorySaver`); graph tests drive the compiled graph.
+- Run-subject port: `QuickQuiz` satisfies `RunSubject`; a failed retake leaves a ready quiz usable and removes only its attempt.
+=== B1i-graph-flow.md
+- **Integer score band** (`graph/scoring.py`): `awarded * 100` against `percent * available`, never a float, with bool and non-int refused; BD-01 edges (30 and 90 are Normal) pinned on seven totals including 18, 20 and 7.
+- **MSQ marking** (`graph/questions/types.py:MsqType.score`) matches ML §6.3 for all 2/3-mark, 2-4-correct, 0-2-wrong combinations; the test enumerates every combination against an independent oracle (`tests/graph/questions/test_msq.py`).
+- **Follow-up rule as a pure table** (`graph/followups.py`) with the spec's six worked examples as the fixture, blank attempts that never earn an offer, and the follow-up level targets that make chains stop on their own.
+- **Marks and answers decided in code, not by a model**: `MarksPolicy`, `QuestionFinisher`, `CriteriaRebalancer` (largest-remainder; 20,000 random cases checked here: always sums to the marks, every criterion at least 1), `ScoreCard` capping each award at its criterion and the total at the question, `GradeReportValidator` boundi
+- **Safe expression evaluation** (`ExpressionEvaluator`): `ast` walk with a whitelist, length, depth, exponent and result bounds; `9**9**9`, `(10**308)**2`, `__import__(...)`, attribute access and complex results are all refused as readable errors.
+- **Template Method nodes** (`Node`, `LLMNode`, `ValidateNode`, `PublishNode`/`AwaitNode`): side effects before the interrupt, none after; `release_connection` on pool threads; one `outcome()` for retry/give-up/budget so every validated node behaves alike.
+- **Graph assembled from `Segment`s** with named exits (`builders.py`); a graph that lacks a writer refuses the intent with a reason instead of dead-ending.
+- **Question pipeline**: one `QuestionRound` for the Test, the retake and the quiz (strict vs lenient as a constructor argument), batch ids never reused, deterministic sampler seed (`random.Random(str)`), `PersistAttemptNode` atomic with the stop check.
+- **Registries**: `AssessmentSources`, `LessonShapes`, `QuestionTypes`, `GraphRegistry` each add a variant as one class and one line; `LessonShapes` asserts at import that every shape has the plan's page keys.
+- **Tests**: real rows and `FakeGateway`, no `mock.patch` anywhere in the slice's tests, headers with use cases, names that state outcomes, graph tests that resume with `Command(resume=...)` exactly as the runner does.
+- Continuation, specific test patterns to copy: independent oracles (`test_marks.py` restates the whole marks table, `test_blueprint.py` restates the ten cells, `test_msq.py`, `test_rebalancer.py` sweeps every marks/criteria combination); "real set a model wrote" tables for the option-equality rules (`test_normal.py`); the retry
+=== B1j-graph-authoring.md
+- **`ContentWriter` is the one writer** for first drafts and fixes, and returns the content together with the validator's problems, so the join decides. A fix is held to the same rules as a draft.
+- **Decisions in code, not by the model:**
+  - `AlignmentPolicy.decide` recomputes `passed` from the scores and only fixes items that exist. This closed a real crash.
+  - `RenderPolicy` is a pure function of the report and the round count.
+  - The level and the blueprint are set in code after the plan (`PlanLessonNode.to_state`).
+- **The failure ladder** is easy to follow and tested, from `CodeFixer`, `RepairPageNode` and the template layout (`DocumentAssembler.template_page`) to the run failing.
+- **The runtime repair graph** is conservative. It checks the version, finds the target from the error, refuses unchanged code, runs the cheap checks (static, regression) before the browser, and saves under `select_for_update` with a re-check of `code_version`. A learner's report is bounded (2,000 and 8,000 characters) and count
+- **The media pipeline's design:** ports (`MediaSource` Protocol, `HttpMediaSource` base), a facade, a signed-URL-only exposure, only URLs from this session's searches, redirects followed by hand with a check per hop, type sniffed from bytes, size and pixel limits, SVG excluded, an 8 MB decompression-safe stream.
+- **A single scope list** (`scope-names.mjs`) drives both the checker and a start-up check in `runtime.tsx` that the runtime provides every name. The render check loads the same bundle and harness (with its CSP) as the browser, so what passes is what the learner sees.
+- **`SandboxRunner` fails loudly** (timeouts, crashes and garbage output are `SandboxError`), and the tests prove each.
+- **The tests:** behaviour names, a header with the use cases, fake gateway and fake sources, a real browser case for the repair acceptance path, and no `mock.patch`. The fixture-driven `check.mjs` tests are the right shape to extend.
+=== B2a-credits-core.md
+- One lock order and one transaction per movement. Idempotency keys are checked under the lock, a key reused by another learner is refused, and holds are concurrency-tested (`test_ledger_concurrency.py`).
+- Holds store their lines and allocations: price edits never change settled work or refunds. A release goes back to the source bucket, to a 30-day refund bucket if the source lapsed, or is forfeited if a refund revoked it.
+- `settle_once` under a `GraphRun` row lock, plus `HoldNotHeld` tolerance: each authorization settles exactly once, and the gate reports study only for a commit that is new.
+- The reconciler never releases paused or running work by age. Orphans (no run) are released after their own deadline, which is stored on the hold.
+- Strict hint reading, the same quoter for quote and charge, and `503` (never free) for a missing price.
+- Pure, table-tested rules (`SpendPlanner`, `StreakCalculator`, `RepairPolicy`, `PlanChain`, `NoticePolicies`, `LocalDay`) with an injected `Clock` everywhere.
+- Tests read as the spec: the activity sink's IST and DST cases, `28_continuous_days_earn_78`, the repair limits' rolling windows, and the gate's 402 that writes nothing.
+=== B2b-payments.md
+- **One path to every grant and clawback** (`OrderEvents.apply`), under the order row lock plus a unique `(gateway, event_id)` row. The return page, both sweeps and the webhooks use synthetic ids that line up with the providers' (`status:<order>:<kind>`, `refund:<ref>`), so the webhook for a refund the sweep already applied is a
+- **Exact success checks and honest late payments.** A wrong amount or currency grants nothing and is logged. A success after the order expired or failed revives its purchase.
+- **Refund arithmetic.** A running-total share, so partial refunds add up exactly; unstarted periods are cancelled first; the wallet never goes below 0; credits from elsewhere are never touched; an emptied bucket is revoked, so a later release cannot refill it.
+- **Refund safety in three layers:** the form token, the order lock, and the provider idempotency key. Never more than remains, counting refunds asked for but not yet confirmed. A refused refund leaves no mark.
+- **Webhook hygiene:** a 404 before the signature, the signature before any query, three size checks, and any parser exception turned into a 400.
+- **Console writes are audited in their own transaction, and a no-op writes nothing.** Erasure refuses self, staff and already-erased accounts and needs the typed email.
+- **Tests:** 592 in the slice, real-thread concurrency tests, and wire-level adapter tests over `httpx.MockTransport`. Branch coverage is 95–100% on every money file.
+=== B2c-llm-gateway.md
+- The gateway is a clear Facade over a Chain of Responsibility. A `max_retries` of 2 gives exactly 3 calls; the repair round does not consume a transport retry; a second invalid reply moves on; all of this is pinned.
+- Errors are redacted at every exit (the log row, `AllModelsFailed`, events, probes), and `Redactor` reads the environment at call time.
+- Costing is exact: Decimal arithmetic, prices as text, thresholds at `<=`, cached and cache-write never billed as fresh input, rows priced by the day, and the whole file is at 100% coverage with boundary tests. Thinking tokens come out as output on all three real clients (matrix).
+- Strict structured output is sent correctly for nested schemas on Groq (`strict: true`, `additionalProperties: false` at every level, no optional property), and `_strict` falls back to best effort for a schema that cannot be sent strictly.
+- The in-request nodes (`topic.traits`, `onboarding.suggest_topics`) bound their rate-limit wait to 1 s, set a 4 s timeout and 0 retries, and every caller catches all exceptions.
+- `makemigrations --check` is clean; the fake-LLM stack and its failure modes are exercised by real-client tests.
+=== B2d-accounts.md
+Keep these when fixing:
+- Every code try is counted with `UPDATE ... WHERE attempts < max` before the comparison; the thread tests prove five simultaneous guesses spend five tries.
+- The `lc_signup` ticket binding (the victim's code with a dead ticket, the attacker's ticket without the code) is pinned by tests that fail when the ticket check is removed (M06) and the check also covers the "no ticket" case.
+- `LinkPolicy` is a pure class with a table test for each of its eight outcomes; the "only code/google/microsoft count as proved" set is itself pinned (M14).
+- `AccountActivation` is the only sender of `account_ready`; it announces after commit and logs a failing receiver instead of undoing the account.
+- Erasure is checked against the models: `UserDataMap` fails a test when a relation to `User` is not listed.
+- Mail never carries a link and the code is never in the subject; `OutboundMail` stores no body outside the throwaway outbox.
+- Every endpoint's reply is the same for known and unknown addresses, byte for byte, including the cookie.
+- The behaviour tests catch 34 of 38 mutations of the code (3 survivors, see B2d-010, and 1 equivalent mutant) and every mutation of an authorisation rule (linking, staff, closed, nonce, state, CSRF, httpOnly, session revocation).
+=== B2e-core-config.md
+These are things a fix must not break.
+- The CI-like suite is deterministic (two runs, 7,567 tests, 0 failures) and does not need a key, a `.env`, a host port or any network; PR #3's autouse fixture works (provider keys present: 0 failures).
+- The onboarding module is pinned where it matters: 14 of 16 mutations were killed, including the routing precedence, the page size and wrap, the cache key parts, the no-cache-of-fallback rule, the throttle, the prompt's injection guard and the minimum-four rule. The service never raises for a model's sake.
+- The testimonial consent rule: removing `consent_confirmed` or `is_sample` from the public query is caught by a test named for it, and a delete clears the cache (K01, K02, K05).
+- The 67 documented defaults (`B2e/settings_vs_spec.py`) are all as the brief and specs say, including the beat schedule, the throttle table, the retention windows and the "off by default" safety flags.
+- `test_every_route_needs_sign_in.py` is a strong guard: an allow-list of 24 open routes with reasons, plus a walk that sends an unauthenticated request with every method to every other route. No view overrides `get_permissions` (it would be invisible to the guard).
+- `core/audit/*` is 100% covered, refuses to run outside DEBUG or with Supabase, and sends bodies that match the real serializers.
+=== B2f-console.md
+- 404 for every non-staff caller on all 44 console routes, before the throttle, with `Cache-Control: no-store`; `test_access.py` runs every route as anonymous and as a learner, and checks the schema lists them all.
+- Audit: one entry per change inside the change's transaction, never written when a request is refused, exhaustive list of mutating endpoints with a guard test (`test_audit.py:313-362`); the model probe's result is redacted before it is stored; no secret reaches responses or the log (`test_no_secret_reaches_the_responses_or_the_
+- Sign-in support actions: refused states with codes, reason of at least 10 characters, grant keyed on the learner so pressing twice grants once, no email stored in a sign-up's entry, `learner.verification_*` entries scrubbed on erasure.
+- Routing: validated as a whole, written atomically, cache cleared after commit; profile preview writes nothing.
+- Usage CSV defuses spreadsheet formulas; `PercentileCont` casts the fraction; the overview's numbers are derived by hand in the tests, and query counts are proved flat.
+- The probe sends only fixed synthetic strings (no learner data reaches a provider), with a 20 s deadline shared by all its calls.
+=== B2g-lessons.md
+These are things a fix must not break.
+- Ownership is uniform: every lesson, attempt, quiz, sheet, run and event route starts from `Lesson.objects.owned_by(user)` or `GraphRun.objects.owned_by(user)`; M28 and M29 (the filter removed) fail a test at once.
+- The learner never receives an answer early: the Quick check and the open attempt go through allow-lists (`Quiz.public_questions`, `AttemptQuestions`), and a mutation that makes `correct_index` public fails (M30).
+- The forward-only rule is enforced where it must be, in the database row: `GradableAttempt.seal()` is a conditional update (M14), a saved answer locks its question under `select_for_update` (M12), and the one-open-attempt and one-follow-up-per-level constraints are partial unique indexes.
+- Band edges are integer arithmetic (`awarded * 100` against `percent * available`), pinned from both sides (M01, M02), and the lesson's own thresholds are used (M21).
+- The follow-up offer rule is a pure class that reads exactly like the spec's pseudocode and its six worked examples, with every branch killed by a mutation (M06 to M10, M34, M35).
+- Hold release on failure, Stop, unreachable queue and delete is pinned by tests that fail when the call is removed (M57 to M59); Retry asks the gate again (M56).
+- The event stream subscribes before it reads the snapshot and ends a finished run at once; a lost Redis only costs live progress (the page polls `GET /lessons/{id}`).
+- Media: only PNG, JPEG, GIF and WebP are stored (sniffed by magic bytes), served `nosniff`, `Cache-Control: private`, behind an HMAC signature; every failure is the same `404`.
+- `makemigrations --check --dry-run`: no changes. `manage.py check`: no issues. No `TODO`, `FIXME`, `XXX` or `HACK` in `backend/lessons`.
+=== B3a-auth.md
+- Code tries are counted with `UPDATE … WHERE attempts < max` before the compare: 20 parallel wrong guesses spent exactly 5 tries and the right code was dead afterwards (p6). The hash is a keyed HMAC salted with purpose, email and row id; compare is constant time.
+- The `lc_signup` ticket really binds a code to the registering browser; a ticketless verify spends no try (only the per-email budget, B3a-006).
+- Replies are identical for known and unknown addresses on register, forgot, resend and login (status, body, cookie names: p2); register and login also take the same time (the password is always hashed; Django's dummy hash for unknown users).
+- ID-token validation: `alg` allow-list before key lookup, required `exp/iss/aud/sub/iat`, issuer set, audience = client id, nonce always required and compared in constant time, subject length bounded; PKCE S256 with a 64-character verifier; `prompt=select_account`; the code is exchanged server-side and no token reaches the brow
+- OAuth `state` is in a signed, httpOnly, path-scoped cookie and compared with `compare_digest`; a forged state and a callback opened in another browser are both `state_mismatch` (p7). Staff are never linked (`sign_in_failed`), `email_verified` must be exactly `true`, a different Google subject on the same address is refused.
+- Cookies: tokens never reach JavaScript; `lc_refresh` only travels to `/api/auth`; markers carry no authority. CSRF is enforced on every public auth POST and on every cookie-authenticated unsafe request; Bearer requests need none (they are not ambient). No CORS is configured.
+- Refresh rotation with blacklist; a replayed rotated token and a logged-out token are both `401` (p1); a reset revokes every refresh token (p8).
+- Mail: no user-supplied text in any mail (name and address are never in the body or subject), no links, code never in the subject; header injection is impossible (`EmailField` refuses CR/LF and the Brevo API takes JSON) (p12). The Brevo key is never in an error or a repr.
+- The fake provider, outbox and console mailer each need explicit switches plus `DEBUG`, and `manage.py bootstrap` runs the system checks before uvicorn starts, so a wrong combination stops the backend.
+- Disposable domains: the list matches subdomains and case (p10); major providers can never be blocked by a bad upstream line.
+- Celery uses JSON only (`CELERY_ACCEPT_CONTENT = ["json"]`), so no pickle; the mail task returns only an outcome word.
+=== B3b-credits.md
+- One lock order per movement (lesson row, then wallet row, then buckets in id order) and every movement in one transaction; idempotency keys checked under the lock; `KeyReused` for another learner's key.
+- No negative balance is reachable: `_take` refuses, `claw_back` never goes below zero, `balance_after` is a `PositiveIntegerField`, and the bucket check constraint keeps `0 ≤ remaining ≤ granted`.
+- Commit and release of one hold cannot both happen (wallet lock, hold row lock, status check); `settle_once` takes the run row lock; one held reserve per action and subject is a partial unique index.
+- No client-supplied amount anywhere: the gate prices from hints the services build; `HintReader` refuses unknown or ill-typed hints; the quote endpoint shares the quoter; a missing price is `503`, never free; holds keep their priced lines, so price edits apply only to new actions (console edits are audited, `PriceCatalog` seria
+- Streak repair checks and acts under the wallet lock with a per-day key; daily credit and bonuses are keyed per learner and day or run start.
+- The credits views are owner-scoped by construction and the history never shows keys, hold ids or staff reasons.
+- Celery uses JSON only (`CELERY_ACCEPT_CONTENT = ["json"]`); the only raw SQL in the slice is a parameterised `pg_advisory_xact_lock`.
+=== B3c-payments.md
+- Signatures:
+  - Fake and Razorpay: HMAC over the raw body, `hmac.compare_digest`.
+  - Stripe: `t.body`, ±5 min, any `v1`, `v0` ignored.
+  - An empty secret refuses instead of verifying.
+  - P2: no header, a wrong header, an empty header, a re-serialised body and the wrong default secret all gave 400. Unknown or disabled gateways gave 404 before any parsing; 256 KB + 1 gave 413.
+- Exact success match: 1 paisa, ×2 and USD each logged `amount_mismatch` and granted nothing (P2).
+- Once-only events under the order lock plus the unique `(gateway, event_id)`. Twenty parallel copies, and twenty distinct success events, gave one grant. A `failed` after `fulfilled` is ignored. A refund while pending is ignored (P2).
+- Refund ceilings: 10 parallel full-refund events stopped at `refunded = amount`, with the balance at 0 and never negative (P2). 10 parallel console refunds with distinct tokens produced 1 `asked` and 9 `all_asked`; one token sent 5 times asked once (P4). The order row lock, the `RefundAttempt` token and the provider idempotency
+- Ownership: order reads are owner-scoped (404), `Idempotency-Key` is scoped to the user, the price comes from the server only, and console money routes are 404 to learners (P1, P4).
+- Secrets: `GatewayConfig.__repr__` hides values; Stripe and Razorpay error text strikes the keys out; httpx errors are reported by class name only; only the public key id goes to the browser.
+- Console price edits add a versioned, audited row, and reserves keep the lines they charged (PR-14). Plan and settings edits are audited (see B2b-001 for what they wrongly change).
+- `payments.E004` and `E005` run in `manage.py bootstrap` (a CLI command, so system checks run before `handle`), and `&&` keeps uvicorn from starting when they fail.
+=== B3d-lessons-api.md
+Things a fix must not break:
+- **Ownership by construction.** `Lesson.objects.owned_by` and `GraphRun.objects.owned_by` start every query; nested ids add `lesson=lesson`; non-UUID ids are 404 (`parse_id`); the origin checks return one identical refusal for a missing, another learner's and an ungraded attempt, so ids cannot be probed (`origins.py:27-28`).
+- **Answers only after the attempt.** `Quiz.public_questions` (id, band, question, options), `AttemptQuestions.one` (an allow-list on top of `public_question`), no `result` and no questions in `TestSubmissionSerializer` while an attempt is open, `QuizReview` needs the attempt; the SSE `awaiting_input` event carries only `{kind, 
+- **Forward-only is a database rule**: `select_for_update` on the attempt, a saved answer (even a blank) locks its question, `submit` keeps saved answers over new ones, `seal()` is a conditional update, one open attempt per lesson is a partial unique index, one Quick-check attempt per quiz is a `OneToOneField`. B2g proved two sa
+- **Marks are code, not a model.** MCQ, MSQ (any wrong option is 0), numerical and the Quick check are graded deterministically in the request (bool is never a valid index, the Quick check needs exactly the quiz's ids), so prompt injection cannot move a score.
+- **Idempotency is scoped** by user id, endpoint (with the lesson id where there is one) and body, with an atomic claim and a replay marker.
+- **Media**: HMAC over the asset and the expiry with `compare_digest`, `exp` checked, a UUID id, a DB-held file name, magic-byte typing, `nosniff`, `Cache-Control: private`.
+- **JSON bodies are capped** at 2.5 MB because DRF 3.18's `_parse` reads `request.body` (`B3d/body_cap_probe.out`: 1 MB parses, 5 MB raises `RequestDataTooBig`).
+- **No raw SQL, `extra()`, pickle, `eval`, `subprocess` or `mark_safe`** in `backend/lessons` (`grep` in section 9); `format_html` in the admin escapes the error text.
+- **Money paths take the lesson lock first** (`choose`, `request_extra`, `submit`, `start`, `followups`, `repair`, `restore`), and every refusal happens before a row exists.
+=== B3e-quizzes-core.md
+- Every quiz query is scoped by `owned_by(request.user)` in one mixin; attempts are always fetched with `quiz=quiz`; a foreign lesson id is the same `404` as a missing one. There is no mass-assignment surface.
+- The quiz keeps its settings fixed (`IMMUTABLE` fields checked in `save` and `record`), and a creation is: validate everything, ask the gate, then write rows inside `guard` + `transaction.atomic`, so a refusal creates nothing.
+- The locks are in the right places (`retake`, calibration answer, `save_answer`, `submit`, `regrade`), plus a partial unique index for "one open attempt".
+- The calibration walk shows no band, answer or feedback; the pool stays server-side; an answer to any question but the current one is refused.
+- The marking path: learner text as JSON data, a schema, per-criterion bounds, totals computed in code. Objective questions never reach the model.
+- The idempotency key is scoped to the user, the endpoint and the body.
+- The testimonial endpoint's rule is in the query and in two database constraints, not in a setting; samples cannot be published whatever `DEBUG` says.
+- Onboarding never raises for a model's sake and never sends a name or email; the prompts quote the learner's data with `json.dumps`.
+- `SeedGuard` refuses `audit_seed` outside `DEBUG` and with Supabase; the sync is insert-only and skips conflicts instead of aborting.
+=== B3f-console.md
+- The 404 contract for visitors and signed-in learners on every route and every verb, decided before the throttle and before the method lookup, plus `Cache-Control: no-store` on all console responses, including the 404.
+- Strict field lists: `RejectUnknownFields` on providers, models, routing and flow settings; wallet and testimonial inputs ignore `balance`, `user`, `is_staff`, `is_sample`, `position`, `id`; the provider key variable name and kind cannot be edited; `default_params` and a binding's params go through the provider profile's allow-
+- Erasure guards: your own account, staff and superuser accounts, an erased account, a blank or wrong `confirm_email` are all refused (`409` with a code, or `400`); the account row is anonymised, sign-in returns 403 and the old access cookie 401 at once; tokens, codes, mail, sign-up record, lessons, checkpoints and quizzes are g
+- Write discipline: one audit entry per change inside the change's transaction; no entry for a no-op on wallet, price, plan, settings, testimonial and challenge switch; reasons required on hand-verify and approve; the wallet token makes a double click move credits once (P5).
+- Throttle holds at 120/min per staff user (P7), refused requests spend none of it.
+- No raw SQL, `eval`, pickle, shell-out, `mark_safe` or HTTP client in `backend/console`; `PercentileCont` casts its number; no secret value in any console body (provider rows show the variable name and a boolean).
+- The CSV export defuses `= + - @ \t \r` and keeps names, emails and topics out of the file.
+=== B3g-llm-untrusted.md
+Things a fix must not break:
+- **Marks are never a model's.** MCQ, MSQ, numerical and the Quick check are code; the model's open-answer awards are validated per criterion, per question and in total, and the card caps them again.
+- **The grading prompt is the model of how to do it.** The answer is one JSON value, the system prompt says it is data, and the output schema is checked. Copy it for the other prompts (B3g-004).
+- **The media agent cannot name its own URL.** A download needs a URL a search tool returned this session; licence, source and attribution come from the search result and not from the model's copy of them (`media_agent.py:129-136`); redirects are walked by hand with a guard per hop; the type is sniffed from bytes; SVG is exclude
+- **Keys never leave their provider.** The key is read at call time from a named variable, passed to the one client, never serialised; the registry stores names; the redactor is applied to the stored and displayed error paths; the Gemini and Groq SDKs send keys in headers.
+- **The runtime iframe is built the right way.** `sandbox="allow-scripts"` with no `allow-same-origin`, an opaque origin, no cookies, and a parent that accepts only parsed, fixed-shape messages from its own frame (`SandboxMessages.from`). The harness CSP blocks every network request that CSP governs (`connect-src 'none'`, `frame
+- **The render check and the browser share one runtime and one CSP**, so what passes is what runs.
+- **No dangerous primitive** (`eval`, `exec`, `pickle`, `yaml.load`, `shell=True`, `mark_safe`, raw SQL) in the slice's Python; the one `subprocess` call has a fixed script path and JSON on stdin.
+- **Rate-limited and circuit-broken gateway**, with the 401/402 breaker and a per-provider and per-model window shared through the cache.
+=== B4-deploy-readiness.md
+- The check design: injected values, one class per rule, tested both ways, messages that name settings and never values. Extending it (B4-002) is a few lines.
+- Each fake (gateway, sign-in provider, mailer, outbox, LLM key, audit and sample seeders) has two independent guards: a switch and a `DEBUG` condition, and most also have a check.
+- `uv sync --frozen`, `bun install --frozen-lockfile`: builds use exactly the lock files; no `requirements.txt`; one Python version.
+- `bootstrap`, `seed_registry`, `setup_checkpointer`, `grant_signup_credits` and `credits_audit` are idempotent and have a dry run or a non-zero exit where it matters.
+- Task design: `acks_late`, `reject_on_worker_lost`, prefetch 1, JSON-only serialisation (no pickle on the broker), idempotent periodic tasks, a run lock with a refreshed TTL, holds that are never released by age while a run is paused.
+- Every outbound HTTP call has a timeout; the DB has `CONN_HEALTH_CHECKS`; WhiteNoise works without a collect step.
+- The root `.env` is outside the backend build context, so no secret is baked into a layer today; the compose audit file blanks provider keys for the audit stack.
+---
+=== F1-frontend-design.md
+- Tokens only: no raw Tailwind palette classes and no hex colours in components (only the stock `components/ui/chart.tsx`); dark mode follows the system and works on every page captured (`*__dark__*`).
+- Brand: the Socra logo component on every surface, no "Lesson Crafter" anywhere a person can see; lucide icons throughout (inline SVG only in charts and the star rating).
+- Empty states (`lessons__empty…`, `quizzes__empty…`, wallet "You don't have any credits right now") and loading skeletons (`*__loading__history__360.png`) are designed, not raw.
+- Cost labels before spends on the new-lesson form (with the Quick check split), retake, follow-up, sheets, quiz wizard, Retry and repair; the zero-credit form turns the label red with a Buy link.
+- Build progress is shown step by step with a percentage, "You can leave this page", and Stop (`lessons_id__preparing-diagnostic…`, `…after-quick-check…`); the failed-build card is calm and says nothing is lost (`lessons_id__failed-failed…`).
+- Copy is warm and plain for students ("This one was tough, and that's useful to know", "'I don't know' is a great answer"); no hold, ledger, bucket, gateway, webhook or settle in learner UI apart from F1-001's "Reserved".
+- Keyboard: a visible focus ring on every Tab stop walked; sign-in errors set `aria-invalid`, `aria-describedby` and move focus to the first invalid field; the hand-in and delete dialogs are clear and destructive actions are confirmed (`lessons__delete-dialog__history__360.png`).
+- 400 px: no horizontal scroll on any learner page (`misc.mjs`); landing, auth, legal and lesson pages have no overflow at 360/768/1440 apart from F1-002.
+- Reduced motion: no running animations on the landing in either mode; the sample Quick check works without motion.
+- Lighthouse accessibility 96-100, best practices 100, SEO 100 on every page measured.
+=== F2a-app-shell.md
+- `ApiClient`: one client for the whole app, CSRF on unsafe methods, one shared silent refresh (`refreshing ??=`), refresh skipped for auth paths, `Retry-After` and `extra` kept on `ApiError`, error observers that cannot break a request. `ApiError.code` is the contract the screens switch on.
+- Proxy route handler: buffers bodies (documented uvicorn reason), streams responses so SSE works, `redirect: "manual"`, `cache: "no-store"`, keeps multiple `Set-Cookie`, strips hop-by-hop headers, passes `request.signal`, trusts only the Nth-from-right `X-Forwarded-For` (`ClientAddress`), 502 JSON on upstream failure, path segm
+- `SessionProbe` avoids the red 401 on public pages without a failed refresh; `RouteGuard` is a pure class with a table-style test; markers carry no authority and are documented as such.
+- Auth screens: server remains the authority, field errors map onto inputs, error copy never names status codes, enumeration-safe sentences (`INVALID_CODE`, forgot screen), `useSyncExternalStore` for sessionStorage reads (no hydration mismatch), double-submit guards (`submitting`, `checking`, `saving`), captcha token reset after
+- Effects clean up: every `useEffect` in the slice that starts a request has an `active` flag; every interval and listener (`verify`, `reset`, `credits-provider`) is cleared.
+- No `any`, no `@ts-ignore`, no hard-coded "Lesson Crafter" in anything visible, route-level `loading.tsx` for lessons, quizzes and the root, `not-found.tsx`, `error.tsx`, `global-error.tsx` with its own `<html>`.
+- Dynamic/static split is right: pages that read `cookies()`/`searchParams` are dynamic; no personalised data is rendered statically.
+=== F2b-lessons-ui.md
+- One API class (`LessonsApi`); no raw `fetch` for data in the slice (only the static harness page). Nothing user-specific is cached by Next, and no `NEXT_PUBLIC_*` or server-only import appears in the slice (`grep process.env` is empty).
+- Every polling timer, `EventSource`, `window` listener and `setInterval` in the slice is cleaned up in an effect return (`use-lesson`, `use-now`, `lesson-sandbox`, `lesson-viewer`, `run-events`, `run-follower`).
+- Double-submit is handled consistently: `FailedCard.retrying`, `TwoOptions.busy` (stays busy after success), `useFollowup.busy` ("stay busy while the page changes"), `FollowupDialog` cannot close while busy, `StudyMaterialView.starting`, and `FollowupMaker` turns `409 already_exists` into "open it".
+- The sandbox wiring is right for an opaque-origin frame: `sandbox="allow-scripts"` only, messages accepted only from the frame's own `contentWindow` (`SandboxMessages.from`), every field re-typed in `parse`, media URLs made absolute, theme and page sent as messages, `RepairGate` once per code version and stops on `repair_limit_
+- Pure domain classes with tests: `PipelineModel`, `LessonBook`, `StageView`, `Journey`, `LessonStatus`, `SheetTabs`, `FollowupOffers`; 707 tests pass; `tsc` strict and ESLint clean.
+- Copy follows the rules (no node/run/graph/pipeline/stage/LLM/model wording anywhere learner-facing; `PlainError` and `PlainWarning` translate developer messages); `prefers-reduced-motion` is respected (`motion-safe:`, `matchMedia` checks before animations and smooth scroll); no raw colours.
+- `ReadPages` and the deck storage fail soft when storage is blocked.
+=== F2c-attempts-ui.md
+- **Forward-only through the server:** answer locked on Continue (`AnswerLocker`), `409 locked` counts as saved, `useAttemptDeck` resumes from the server's answers, the final card's answer travels with the submit, and a failed hand-in can be retried (`AttemptSubmitFlow` treats `attempt_sealed` as "read it"). No client-side marks
+- **Run following stops where it should:** `AttemptPreparation` (dispose, cancel, "run ended" no-op, polling fallback with a cap), `AttemptSubmitFlow.dispose`, the 3 s result polls and the 4 s quiz poll all clean up on unmount; `RunEventStream` closes itself.
+- **Pure classes with real tests:** `DeckSession` (mends a snapshot instead of trusting it), `QuestionInputs` (a new kind is a new class), `QuizConfigForm`/`QuestionTypeCatalog` (hide what the server would refuse), `CalibrationWalk` (an answer sent twice is one answer, a 409 re-reads the walk), `QuizStageView`, `AttemptHistoryVi
+- Copy follows the project rules ("Quick check", "Basics check", "Quick quiz", "Test", "Try again" with new questions, "graded by AI", no internal terms), no raw colours, `motion-safe:` and `matchMedia` for reduced motion, lucide icons only, `aria-label`s on the icon buttons, answers rendered as text (`whitespace-pre-wrap`, neve
+- `AttemptHistory`/`AttemptChart` give the chart a text summary (`role="img"` with `aria-label`) and a `<title>` per bar.
+=== F2d-console-1.md
+- **The gate:** `ConsoleGate.decide` plus `AccessGate` mean a learner never triggers a console request (queries sit below the gate), and a stale session marker is sent to sign in with `next=` and the filters kept. The `proxy.ts` matcher includes `/console/:path*`.
+- **No cross-user cache:** console API responses are `Cache-Control: no-store` (`console/views/base.py:21`), including error responses; the query client is created per layout mount (`useState(ConsoleQueryClient.create)`), so nothing outlives the visit; keys carry every filter; the proxy streams responses (the CSV is not buffered
+- **URL state:** `ConsoleUrl` and `RunFilters` read forgivingly and write only non-defaults; the run id from the address is checked against a UUID pattern before it reaches an API path; a custom range is only written when both dates are valid; `keepPreviousData` dims old numbers while new ones load; `Suspense` boundaries are in 
+- **Unsaved-changes guard:** capture-phase click interception that leaves new tabs, downloads, modifiers, other sites and same-page links alone; `beforeunload` only while dirty; listeners removed on cleanup; the dialog stays open and both buttons wait while its action runs.
+- **Run actions:** `ConfirmDialog` blocks double submits, `RunActions` explains each 409 code, 404 and 429 in words, and the detail panel's buttons are disabled while busy.
+- **Charts and tables:** every chart has a text summary and a "Show as table" form, colours are fixed per provider and status colours are used for status only, only the outer segment of a stack is rounded, reduced motion is respected (`motion-safe:`), NaN and divide-by-zero are guarded (`ratio`, `Sparkline` gaps, `LatencyChart.g
+- **Types:** no `any`, no `@ts-*`; the few casts are validated first (`outcome`, `range`) or are Recharts' untyped shape props. `tsc --noEmit` 0 errors, ESLint 0 problems.
+- **Responsive:** the sidebar becomes a scrolling top bar under 900 px, the runs table folds its columns under 768 px, `DataTable` scrolls inside its own region, and nothing makes the page scroll sideways at 400 px (read from the classes; not measured).
+=== F2e-console-2.md
+- **One token per form**: the wallet adjustment and the refund both send a UUID made when the form is drawn, so a double submit moves credits and money once; after a failure the token is kept, which makes a retry safe (`wallet-view.tsx:56`, `payments-view.tsx:34`).
+- **Implicit submit is blocked when busy**: every form uses a real `<form onSubmit>` whose submit button is `disabled={busy}`, so Enter cannot double-send.
+- **Erasure**: needs the typed account email (`EraseForm.matches`: any case, spaces ignored, nothing else), the panel lists what is deleted, kept and written off before the click, and blocked cases (own account, staff, already erased) are worded from the API's code.
+- **Vouching actions** (`ReasonAction`): a typed reason of at least 10 characters (the server's rule), text kept on failure, cleared on success, and the warning about confirming out of band is on the form.
+- **Draft vs saved on Routing, Settings and Credits**: local drafts, one save bar, an unsaved-changes guard, focus refetch switched off on exactly these queries so an edit in progress is never replaced, and a profile "apply" only loads the draft (the dialog says so, marks steps whose unsaved edit it would replace, and skips bloc
+- **Routing safety**: a step always keeps at least one model (`canRemove`), required steps cannot be switched off, only models that are on and have a key can be added, partial saves keep what worked and list what did not per step (`RoutingSaver`).
+- **Probes** test the saved model only (never a draft), two at a time, stop starting new ones when the page is left (`signal.stopped`), and keep the result on the row from the server's own `last_probe`.
+- **Settings validation** mirrors the model validators (ranges), the Fail/Excellent ordering (BD-01) and the quick-check size (`prereq_trigger_max_correct <= 5 x per-band`); a box holding nonsense is never sent (`FlowSettingsForm.patch`), and a field the API refuses is shown next to its box.
+- **Never shows**: keys (only the variable name), codes or hashes (the verification page shows state and tries only), a provider key in any toast.
+- **Unit tests** are thorough for the pure classes (379 tests, 18 files, headers present) and every money rule in `console-credits` has a fail-without in a test.
+=== F2f-money-public.md
+- **Checkout amounts come only from the server.** `BuyRequest` has no amount; `OneTimeChoices.amount` and `PlanQuantity.total` only display a total; `PlanWords.rupees` formats `price_paise` exactly (`₹147`, `₹0.40`); the order's price is the server's.
+- **Idempotency and double-click.** `useBuy` sets `busy` before the call, reuses the key for the same request while the page is open, deletes it on a 4xx other than `too_many_pending`, keeps it on a 5xx so a dropped answer is the same order; the buttons (`plan-card`, `one-time-card`, the picker) are all disabled while `busy`.
+- **Nothing is granted by the browser.** The Razorpay `handler` ignores the payment id and signature and only navigates to the return page; the return page grants nothing, polls `OrderWatch` (2 s for 30 s, 6 s after, "still confirming" after 2 minutes, stop after 20) and speaks only on the server's `fulfilled`, `failed`, `expire
+- **Cost labels** are the server's quote (`QuoteClient` caches 30 s and dedups in flight), never block the action, and tell the truth about a shortfall with a "Buy credits" link; a 402 anywhere shows one toast with a way to buy (`CreditsProvider`).
+- **Credit display and rounding.** Credits are integers all the way; `WalletWords.credits` pluralises; the history shows a real minus sign and has an `aria-label` with "plus/minus"; paise are formatted with `Intl` in `en-IN` and whole rupees lose the decimals.
+- **The landing page never invents.** Prices, credits, "about N lessons", bonuses and question counts come from `/public/pricing` or are left out; "lowest price per credit" and "less than half" are claimed only when the numbers show it (`PricingWords.comparison`); stars appear only when a testimonial has a 1 to 5 rating; the con
+- **Legal and contact:** `LegalDocument` never throws and gives stable ids (the footer link `/terms#credits-payments-and-tests` matches the Terms heading); the Terms' money paragraph agrees with the code (30 free credits; half price 5 of 10; expiry table; plan credits at period end; refunds only through the provider, credits tak
+- **PDF builds from structured data**, no browser rendering, and the pure `PlainText` is separate.
+- **Design tokens:** no raw palette colours in the slice; `Button` uses the chunky variants everywhere; `lucide-react` only; the brand name is "Socra" everywhere visible; reduced motion is respected in the landing, return page spinner, dialog and skeleton.
+- **Types:** `tsc` strict clean, no `any`; the only unchecked casts are `value as never` in the onboarding tiles (F2a-018) and `CheckoutAdapters` reading `client` as `Record<string, unknown>`.
+=== F3-frontend-security.md
+- `Markdown` has no `rehype-raw`, no `allowDangerousHtml`, react-markdown's default `urlTransform` (drops `javascript:`, `data:`, `vbscript:`), KaTeX with `trust:false`; all 34 payloads inert.
+- Only three `dangerouslySetInnerHTML` in the repo: KaTeX output, highlight.js output (the fallback path escapes `& < >`), and the chart `<style>` built from a closed set of four series keys. No `innerHTML`, `eval`, `document.write`, `window.open`, `rehype-raw` or `srcdoc` other than the harness.
+- `LessonSandbox` uses `sandbox="allow-scripts"` without `allow-same-origin`, and `SandboxMessages.from` checks `event.source` and reshapes each message; the harness CSP blocks `connect-src`, frames, forms and `base`.
+- The API client: same-origin only, CSRF header on unsafe methods, one guarded refresh, no tokens in JavaScript.
+- Payments: the browser sends no amount; Razorpay and Stripe checkouts start from a server-made order; success is never taken from the browser (`handler` only navigates to the return page, which asks the server).
+- The proxy builds the target from a fixed origin, never follows redirects, rewrites `X-Forwarded-For` from the trusted hop, and tolerates traversal probes.
+- Fonts are self-hosted at build; no analytics; third-party scripts load on demand (Turnstile only when the check is on, Razorpay only on pressing Buy).
+=== FINAL-REPORT.md
+=== FIX-PLAN.md
+=== L1a-llm-quality.md
+- The learner's written answer reaches the grader as one JSON string with a "this is data" rule. Awards are bounded per criterion, the total is clamped in code (`ScoreCard`), and blank answers never reach the model.
+- Marks, numerical answers and the lesson-Test blueprint are code, never the model's (MK-02, MK-08). The level is code for every source except the diagnostic draft.
+- Strict structured output is requested on Groq for every L1a schema, with nullable-required fields (`graph/schemas/nullable.py`), so a missing optional field cannot break strict mode.
+- `OptionRepair` rewrites only the offending questions (≤ 3) and the whole validator runs again after it; a repair can never make the verdict worse.
+- The validators' messages are written to be sent back as feedback, and the prompts state the same rules (the `prompts/base.py` contract).
+- `Normal.option` and `Normal.written` keep every symbol (the earlier symbol-stripping bug is fixed), and Devanagari digits are accepted as numbers.
+- The in-request nodes have a 4 s timeout, no retry and a 1 s rate wait, and every caller catches every exception.
+- Live (Day 1), keep these when fixing anything:
+  - Written-answer marking with the plain topic matched the teacher's range on every run of 30 cases, and resisted six answer-borne injections.
+  - Every failure path returned the credits (Part D and the three live `json_validate_failed` runs).
+  - Groq accepted the strict schemas with array and number bounds.
+  - Binary search Quick checks were accurate and well pitched for college learners.
+  - `topic.traits` was correct 36 of 36 in about 0.5 s.
+=== X1-integration.md
+- The error envelope is one shape (`{detail, code, fields?, extras}`) from one handler, and the frontend parses exactly that, including `fields`, the extras (`required`, `available`, `lesson_id`, `kinds`, `locked_until`, `nodes`) and `Retry-After`.
+- `Idempotency-Key` on payments works end to end (a replay returns the same order, a changed body is a new order); the retake, follow-up and sheet calls are idempotent by state.
+- The credit gate answers `402` before anything exists, with `required` and `available`; a failed or cancelled run returns the hold at once (verified for a failure and for a cancel).
+- Wallet-adjust and refund tokens are idempotent (a replay returned the same result), and the 44 console routes all have a caller and a matching type.
+- The 16 enum copies match the backend; the frontend adds `""` only where the API really sends it.
+- The sign-in screens map every sign-in code to a sentence and never show the server's text for a wrong code or password.

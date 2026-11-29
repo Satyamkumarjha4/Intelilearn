@@ -1,0 +1,17 @@
+{
+ "request": "POST /api/lessons/0e0b75ae-6807-46c1-bec4-dc8203847f94/choice",
+ "persona": "pro-plus",
+ "body_sent": {
+  "choice": "sheets"
+ },
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "The lesson is still being worked on. Try again in a moment.",
+  "code": "run_in_progress"
+ }
+}

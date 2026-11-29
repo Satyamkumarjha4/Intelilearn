@@ -1,0 +1,386 @@
+{
+ "O01": {
+  "label": "a page is four topics",
+  "file": "onboarding/pager.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_views.py::test_a_valid_request_gets_four_topics - AssertionError:...",
+   "FAILED test_views.py::test_a_failing_model_is_not_an_error - AssertionError: ..."
+  ],
+  "secs": 20
+ },
+ "O02": {
+  "label": "has_more only when the list is longer than four",
+  "file": "onboarding/pager.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_pager.py::test_has_more_only_when_the_list_is_longer_than_a_page"
+  ],
+  "secs": 26
+ },
+ "O03": {
+  "label": "pages wrap round",
+  "file": "onboarding/pager.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_pager.py::test_pages_are_four_at_a_time - AssertionError: assert ..."
+  ],
+  "secs": 27
+ },
+ "O04": {
+  "label": "routing precedence: school before the interview goal",
+  "file": "onboarding/router.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_router.py::test_goal_does_not_move_a_school_learner_off_their_class"
+  ],
+  "secs": 29
+ },
+ "O05": {
+  "label": "a fallback answer is not cached",
+  "file": "onboarding/service.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_service.py::test_fallback_answers_are_not_cached_and_the_next_request_tries_again"
+  ],
+  "secs": 38
+ },
+ "O06": {
+  "label": "a cached page is served without asking again",
+  "file": "onboarding/service.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 33
+ },
+ "O07": {
+  "label": "the goal is part of the cache key",
+  "file": "onboarding/cache.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_service.py::test_translations_are_cached_per_language_and_text - ..."
+  ],
+  "secs": 31
+ },
+ "O08": {
+  "label": "the language is part of the cache key",
+  "file": "onboarding/cache.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_service.py::test_translations_are_cached_per_language_and_text - ...",
+   "FAILED test_cache.py::test_the_models_topic_list_is_shared_by_every_page - As..."
+  ],
+  "secs": 31
+ },
+ "O09": {
+  "label": "suggestion cache lives 30 days (RT-03)",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 31
+ },
+ "O10": {
+  "label": "classes 6 to 12 are in the catalogue",
+  "file": "onboarding/domain.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_domain.py::test_a_school_class_is_read_from_the_usual_spellings[grade 12-12]"
+  ],
+  "secs": 33
+ },
+ "O11": {
+  "label": "a topic with any piece missing is sent whole",
+  "file": "onboarding/translation.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_service.py::test_translations_are_cached_per_language_and_text - ...",
+   "FAILED test_translation.py::test_fully_cached_topics_are_not_sent_and_a_partly_cached_one_is_sent_whole"
+  ],
+  "secs": 29
+ },
+ "O12": {
+  "label": "topic suggestions are throttled per learner (RL-01)",
+  "file": "onboarding/views.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_views.py::test_each_learner_has_their_own_limit - assert (200 == ..."
+  ],
+  "secs": 23
+ },
+ "O13": {
+  "label": "page is at most 10,000",
+  "file": "onboarding/serializers.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_views.py::test_an_over_long_text_or_a_bad_page_is_refused[bad4]"
+  ],
+  "secs": 32
+ },
+ "O14": {
+  "label": "a learner never waits on a rate limit",
+  "file": "onboarding/topic_model.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_topic_model.py::test_the_default_gateway_does_not_wait_out_a_rate_limit"
+  ],
+  "secs": 32
+ },
+ "O15": {
+  "label": "fewer than four usable topics is an error",
+  "file": "onboarding/topic_model.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_topic_model.py::test_suggest_with_fewer_than_four_usable_topics_is_an_error"
+  ],
+  "secs": 31
+ },
+ "O16": {
+  "label": "the prompt tells the model never to follow learner text",
+  "file": "onboarding/prompts.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_prompts.py::test_the_system_message_states_the_rules - assert ('d..."
+  ],
+  "secs": 30
+ },
+ "K01": {
+  "label": "no testimonial without consent on the public page",
+  "file": "marketing/testimonials.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_public_testimonials.py::test_a_row_published_without_consent_is_never_returned"
+  ],
+  "secs": 35
+ },
+ "K02": {
+  "label": "no sample on the public page",
+  "file": "marketing/testimonials.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_public_testimonials.py::test_a_sample_is_never_returned_whatever_debug_is[True]"
+  ],
+  "secs": 36
+ },
+ "K03": {
+  "label": "browsers keep public pages 30 s",
+  "file": "marketing/views.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 33
+ },
+ "K04": {
+  "label": "the server keeps testimonials one minute",
+  "file": "marketing/testimonials.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 34
+ },
+ "K05": {
+  "label": "a delete clears the testimonial cache",
+  "file": "marketing/signals.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_public_testimonials.py::test_a_change_shows_at_once_despite_the_cache"
+  ],
+  "secs": 35
+ },
+ "K06": {
+  "label": "public pages 60/min (RL-01)",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 36
+ },
+ "K07": {
+  "label": "topic suggestions 30/min (RL-01)",
+  "file": "config/settings.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_views.py::test_the_default_limit_is_thirty_a_minute - AssertionEr..."
+  ],
+  "secs": 32
+ },
+ "C01": {
+  "label": "health is degraded when any dependency is down",
+  "file": "core/health.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_health.py::test_health_degraded_when_redis_down - assert 200 == 503",
+   "FAILED test_health.py::test_overall_status_is_the_worst_component - Assertion..."
+  ],
+  "secs": 23
+ },
+ "C02": {
+  "label": "degraded health answers 503",
+  "file": "core/views.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_health.py::test_health_degraded_when_redis_down - assert 200 == 503"
+  ],
+  "secs": 26
+ },
+ "C03": {
+  "label": "an exception's extra reaches the client",
+  "file": "core/exceptions.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_exceptions.py::test_an_error_with_extra_fields_sends_them_next_to_the_detail_and_code"
+  ],
+  "secs": 25
+ },
+ "C04": {
+  "label": "core.E002 is not raised in DEBUG or when the proxy count is explicit",
+  "file": "core/checks.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_checks.py::test_a_deployment_that_set_the_proxy_count_passes - As..."
+  ],
+  "secs": 34
+ },
+ "C05": {
+  "label": "core.E001 refuses the dev secret key",
+  "file": "core/checks.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_checks.py::test_keys_can_be_injected - AssertionError: assert [<E...",
+   "FAILED test_checks.py::test_real_secret_key_passes - AssertionError: assert [..."
+  ],
+  "secs": 27
+ },
+ "C06": {
+  "label": "the probe fails when the client chose its address",
+  "file": "core/proxy_probe.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_proxy_probe.py::test_a_front_door_that_counts_the_last_entry_passes_the_forged_first_case_and_fails_the_single_one"
+  ],
+  "secs": 32
+ },
+ "C07": {
+  "label": "the sync never overwrites a row that exists",
+  "file": "core/sync.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_sync.py::test_never_overwrites_existing_target_rows - AssertionEr...",
+   "FAILED test_sync.py::test_second_run_copies_nothing - AssertionError: assert ..."
+  ],
+  "secs": 26
+ },
+ "C08": {
+  "label": "run lock = broker visibility 600 s",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 37
+ },
+ "C09": {
+  "label": "idempotency replay window 24 h (RL-03)",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 33
+ },
+ "C10": {
+  "label": "signed media URLs live 6 h (LS-05)",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 33
+ },
+ "C11": {
+  "label": "SSE keep-alive 15 s",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 31
+ },
+ "C12": {
+  "label": "refresh tokens rotate (AU-10)",
+  "file": "config/settings.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_views.py::test_refresh_rotates_and_blacklists_the_old_token - Ass..."
+  ],
+  "secs": 28
+ },
+ "C14": {
+  "label": "USD to INR 90 (LLM-06)",
+  "file": "config/settings.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_usage.py::test_kpis_total_the_calls_and_time_only_the_ones_that_worked"
+  ],
+  "secs": 39
+ },
+ "C15": {
+  "label": "the fake gateway is off by default (PL-14)",
+  "file": "config/settings.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED test_credits_settings.py::TestPaymentSettings::test_the_fake_gateway_is_off_by_default"
+  ],
+  "secs": 36
+ },
+ "C13": {
+  "label": "credits are on by default (DOC-01)",
+  "file": "config/settings.py",
+  "status": "KILLED",
+  "rc": 2,
+  "by": [
+   "FAILED ::TestTheDefaults::test_the_gate_is_the_credit_gate_and_the_sink_earns_credits"
+  ],
+  "secs": 23
+ },
+ "C16": {
+  "label": "cookies Secure only when set (dev default false)",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 34
+ },
+ "C17": {
+  "label": "DEBUG is off by default",
+  "file": "config/settings.py",
+  "status": "SURVIVED",
+  "rc": 0,
+  "by": [],
+  "secs": 51
+ }
+}

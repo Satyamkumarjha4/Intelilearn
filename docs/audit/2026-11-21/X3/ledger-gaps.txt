@@ -1,0 +1,184 @@
+=== 00-scope-map.md
+=== B1a-credits-core.md
+| `credits/migrations/0001`–`0009` | partial: operations listed and `0002` (the trigger) read; data migrations `0004`, `0007` and `0009` not read line by line (B2a checks their numbers) |
+| Running the slice's tests | not run: needs the docker Postgres, and this stage is read-only with no Docker. Pass and fail status is B2a's |
+=== B1b-payments.md
+| Context read outside the slice (not audited): `credits/plans/fulfilment.py`, `credits/plans/activator.py`, `credits/ledger.py` (`adjust`, `exclusive`, `claw_back`, `activate_periods`), `credits/models.py` (`PlanPurchase`, `PlanPeriod`, `CreditSettings.clean`
+| Proofs (fail-without worktrees) | not run — read-only stage; each Medium+ finding names its proof |
+=== B1c-llm-gateway.md
+| `backend/llm_registry/migrations/0001–0010` | partial — 0003, 0007 (operations list), 0008, 0009, 0010 read; 0001, 0002, 0004–0006 checked by operation type only (schema-only, no data or index risk) |
+| `tests/e2e/fake_registry.json` (reference) | partial — provider, model and first node entries read; the rest is the same binding repeated per node |
+| `tests/e2e/canned_lesson.py` (reference) | partial — structure and builder methods read; widget TSX templates skimmed (graph content, slices i and j) |
+| `tests/live/golden.py`, `test_golden_checks.py`, `test_golden_topics.py`, `test_golden_questions.py` | partial — cost checks and report read in full; lesson and question content checks read by structure (graph quality, slices h–j, and L1) |
+| Installed `langchain_openai` / `langchain_groq` / `langchain_google_genai` / `openai` / `groq` / `google.genai` parse and error paths (read-only) | partial — `with_structured_output`, `_generate`, error wrapping and the Responses parse read; the OpenAI Respo
+=== B1d-accounts.md
+| `migrations/0001`–`0005`, `0007`–`0010` | partial: operations listed by grep (AddField, AlterField, constraints, indexes, RunPython); no data migration besides 0006 found; not read line by line |
+| `data/disposable_email_domains.txt`, `data/school_allowlist.txt` | not reviewed: data (scope map says so); checked only through `test_disposable.py` |
+| `tests/support/captcha.py`, `tests/support/clock.py`, `tests/conftest.py` fixtures (`mailbox`, `signup`, `oauth`, `fake_google`, `captcha_on`) | partial: outside the slice list; read only where a test depended on them (`conftest.py` fixture names and the mai
+=== B1e-core-config.md
+| `backend/onboarding/catalogue.json` | not reviewed: data (its shape is validated by `Catalogue` and `test_catalogue.py`) |
+| `tests/support/fakes.py` (`FakeTopicModel` only) | partial: only the class this slice uses |
+| `tests/e2e/fake_failures.py`, `tests/e2e/fake_llm_server.py` | not reviewed: reference only per the slice brief; owned by B1c |
+| `lessons/runner.py:100-204`, `lessons/tasks.py` | partial: read only to judge the Celery settings (owned by slices a/g) |
+=== B1f-console.md
+| `console/services/prices.py` (slice b) | partial: read for the N+1 and the `ModelPrices` test placement only |
+| Cross-reads for context: `core/exceptions.py`, `core/health.py` (Celery check), `lessons/services.py` (`retry`, `cancel`, `has_active_run`), `lessons/metering.py` (`ask_again`, `ActionRefused`), `lessons/stop_point.py:of`, `lessons/models.py` (`advance_to`, 
+| Tests not run | not reviewed by execution: Docker and the test database are off limits for this stage, so findings are from reading (B1f-002 was proven by computing the table without a database) |
+=== B1g-lessons.md
+| `lessons/migrations/0001`–`0022` | partial — read 0008, 0010, 0016, 0020, 0021, 0022 in full and the rest by size and `RunPython` list; no dangerous live-table operation found (no non-concurrent index on a large table, no backfill loop in a schema step); `ma
+| `test_followups.py` | partial — header, all test names, `TestTwoRequestsAtOnce` in full; bodies of `TestNames`, `TestCreate`, `TestTheGate`, `TestModelsNeeded` not read |
+| `test_events.py` | partial — header, names, `TestPublisher`, `TestStream` and `TestRunSnapshot` in full; `TestRunEvent` and `TestTranslator` bodies not read |
+| `test_stranded.py` | partial — header, all test names, imports; bodies not read |
+| `management/commands/test_flow.py` | partial — header, all 19 test names, first 50 lines; bodies not read |
+| `test_models.py`, `test_stages.py` | partial — header, names, the `TERMINAL` and `advance_to` tests; `test_stages.py` by name only |
+| `test_bank.py`, `test_origins.py`, `test_outcome.py` | partial — header and all test names; assertions not read |
+| `test_document.py`, `test_checkpoints.py`, `test_concept_backfill.py`, `test_concept_links.py`, `test_reports.py`, `test_followup_views.py`, `test_attempt_models.py`, `test_lesson_entry_columns.py`, `test_followup_columns.py`, `test_submissions_cleanup.py`, 
+| `test_migrations.py`, `test_attempt_migrations.py`, `test_first_set_migration.py`, `test_retire_three_sheets_migration.py` | partial — header only (marked `migration`, skipped in the everyday run) |
+Tests were not run (they need the docker Postgres and Redis, and this agent does not own the stack). The only part that needs neither is the pure-Python timing and exception checks listed in section 6.
+What is still open for a continuation (optional, expected yield low): the assertion bodies of the test files marked "partial" above (about 1,900 lines, mostly migration, report, legacy-rename and name-only files). Every finding of this report comes from files 
+=== B1h-quizzes.md
+Tests read in full: all 11 files in `tests/quizzes/` (`test_services`, `test_attempts`, `test_calibration`, `test_views`, `test_runner`, `test_models`, `test_recommendations`, `test_topic_traits`, `test_retake_hint`, `test_stages`, `test_migrations`); `tests/g
+Business rules: QZ-01 code OK (count duplicated in pricing, B1h-005); QZ-02 OK; QZ-03 not reviewed — `BatchPlanner` is slice i; QZ-04 OK; QZ-05 OK; QZ-06 OK (levels fixed at creation, retakes do not refresh); QZ-07 code OK, test gap (B1h-001); QZ-08 hash writt
+Not run: the test suite (no Docker). Ruff and radon only.
+=== B1i-graph-flow.md
+Business rules: BD-01 to BD-05, LV-01, LV-02, LV-04, LV-05, MK-01 to MK-08, MK-10, MK-12, LS-01 to LS-03 — **reviewed** against the code (section 4). LV-03 (the ten star sentences) is frontend text: **not reviewed** (F2). MK-09 (attempt immutability) and MK-11
+=== B1j-graph-authoring.md
+| Tests: `tests/graph/prompts/*`, `tests/graph/validators/test_lesson.py` | partial: headers, test names and grep for weak assertions; bodies not read line by line |
+| Spec rules: LS-04, LS-05 (guard, licences, signed URL), LS-06 (four layers), MK/BD rules not in this slice | LS-04 and LS-05 reviewed; LS-06 reviewed (B1j-001, B1j-002); the signed-URL HMAC is in `lessons/media_urls.py` (slice g) and was not reviewed |
+| Not done: running any test (they need Docker Postgres); running `render-check.mjs` (no browser); any live call | not reviewed (by instruction) |
+=== B2a-credits-core.md
+| `credits/serializers.py` | partial: request serializers and the transaction/streak/plan shapes read; the response-only schema classes skimmed (no logic) |
+| `credits/migrations/*` | partial: list, reversibility of the data migrations, `makemigrations --check`; `0002` trigger SQL not re-read (B1a/B3b) |
+| `tests/credits/**` (44 files) | partial: test names of every file and the bodies of `conftest`, `test_hold_reconciler`, `test_credit_gate`, `test_streak_repair`, `test_activity_sink`, `test_ledger_concurrency` and `test_period_activator` read; the rest judge
+| `tests/lessons/test_{metering,action_gate,effects,idempotency,runner,run_subject,activity}.py`, `tests/support/{credits_fixtures,clock}.py` | partial: names and fixtures; strength judged by coverage |
+| `tests/support/{gates,pricing_matrix,activity}.py` | not reviewed: time; used indirectly by the coverage run |
+| Payments rules PL-06…14, RF-01…05 | not reviewed: slice b |
+=== B2b-payments.md
+| `tests/support/razorpay.py`, `tests/support/stripe.py` | partial: used through the tests that ran; read for the fixtures only |
+| `tests/payments/test_admin*.py`, `test_gateway_port.py`, `test_orders_api.py`, `test_razorpay_*`, `test_stripe_*`, `test_refund_status.py`, `test_safety_checks.py`, `test_webhook_view.py` | partial: test names and coverage only (B1b read them fully for quali
+| `tests/console/test_payments_board.py`, `test_revenue.py`, `test_wallet_panel.py`, `test_credit_config.py`, `test_credits_access.py`, `test_learner_erasure.py` | partial: fixtures and the tests the findings touch read; the rest by name and coverage; all pass
+| Context outside the slice: `credits/plans/fulfilment.py`, `plans/desk.py`, `credits/ledger.py` (`claw_back`, `adjust`, `balance`, `reserved`, `_locked`), `credits/erasure.py` (data map, `erase` start), `frontend/lib/payments/payments-api.ts`, `payment-words.
+=== B2c-llm-gateway.md
+| `llm_registry/migrations/0001-0010` | partial: 0008 and 0009 (the data migrations) read in full; the schema migrations only through `makemigrations --check` |
+| `llm_registry/templates/**` (usage page) | partial: the one field list checked against `Usage` |
+| `tests/e2e/fake_llm_server.py`, `fake_failures.py`, `fake_registry.json`, `canned_lesson.py` (reference) | not reviewed line by line: used through the failure-mode tests and the earlier matrix; the fake is test tooling |
+| `tests/llm_registry/**` | partial: `test_gateway.py`, `test_gateway_strategy.py`, `test_breaker.py`, `test_retry.py`, `test_ratelimit.py`, `test_costing.py`, `test_rejections.py` read; the rest judged through the coverage report and use-case lists |
+| `tests/e2e/test_fake_llm_*.py` | partial: `test_fake_llm_failure_modes.py` read in full; the other two by their use-case lists |
+| `tests/live/**`, `tests/support/fakes.py` | partial: the offline checks were not run (they make no calls) and were only searched for environment reads |
+| Failure paths: all layers fail, a task crashing after charging, Redis down, partial output | partial: gateway side reviewed (B2c-003, 014, 019); the credit hold/release behind `AllModelsFailed` is the lessons slice's, not read here |
+| Real-provider adapters under live load | not reviewed: offline only. Quick check pass rate, strict-mode `json_validate_failed` frequency and cap sufficiency need L1a |
+=== B2d-accounts.md
+| `accounts/data/*.txt` | not reviewed (data; `school_allowlist.txt` 10 lines, blocklist 10,186 lines are covered by `test_disposable.py`/`test_snapshot.py`) |
+| Frontend files read only for B2d-001/008 (`safe-redirect.ts`, `route-guard.ts`, `proxy.ts`, `client-address.ts`, `api.ts`, `auth-form.ts`) | partial (read for the finding, not reviewed; F2/F3 own them) |
+| The stack, a browser, live Google/Brevo/Turnstile | not reviewed (mock mode, tests only; e2e `signin.spec.ts` not run) |
+=== B2e-core-config.md
+| `backend/onboarding/catalogue.json` | partial: data; list lengths, family keywords and a 47-field routing probe, not every topic title |
+| Date and hour-of-day dependence of the suite | not reviewed: no freezing tool and installs were outside the rules |
+| `LLM_TRACING` dependence | not reviewed: the rules forbid setting it (B2c-016 stands) |
+| Black-holed Redis (packets dropped) for `/api/health` | not reviewed: needs an unroutable address |
+| `vulture` | not run: refused by the sandbox; replaced by `B2e/deadcode_refs.py` |
+=== B2f-console.md
+Coverage of `backend/console` (`--cov=console --cov-branch`, whole `tests/console`, 4 workers, all tests passed): 2,696 statements, 8 missed (99%); 248 branches, 6 partial. Missed lines: `admin.py` 16, 19, 22; `models.py` 28 (`__str__`); `serializers.py` 763; 
+| Slice b files (`credits`, `payments`, `erasure`, `wallets`, `credit_config`, `prices`, `revenue`, `serializers_credits.py`) | not reviewed: slice b |
+=== B2g-lessons.md
+| Slice a files used as context (`metering.py`, `runner.py`, `idempotency.py`, `activity.py`, `subjects.py`) | partial, by design: read where a rule here depends on them; their findings are B1a/B2a's |
+=== B3a-auth.md
+| `accounts/migrations/*`, `accounts/data/*.txt` | not reviewed — migrations are schema (B1d/B2d read them); data files (spot-checked six disposable names with `grep`) |
+| `tests/accounts/**` | not reviewed — B2d attacked them with 65 mutations; this slice relied on live probes instead |
+| Django admin views other than the login | partial — login throttling probed; admin permissions are Django's (staff + model perms), not audited further (B3f owns console/admin data access) |
+| `pip-audit` of the lock | not run — the session's permission rules refused the tool's network call; replaced by advisory searches for Django, DRF, simplejwt, PyJWT (B3a-008) |
+=== B3b-credits.md
+| `credits/pricing/public.py` | not reviewed: public price display (cache), no money movement; B3e/F2f read it |
+| `credits/plans/{desk,fulfilment,activator,chain,pricing,seed}.py` | reviewed; `plans/errors.py` partial (names only) |
+| `credits/notices.py` | partial: read for money effects only (none: reads); wording is B2a's |
+| `credits/migrations/` other than 0002 | partial: names and the seed values only |
+| `CalibrationService.answer` (resume of a paused quiz) | partial: read to the resume; whether the resume run carries the same authorization was not traced (it does not change B3b-002) |
+| Tests (`tests/credits/**`, seam tests) | partial: `test_gate_call_sites.py` (helpers, Stop/Retry cases), `test_ledger_concurrency.py` (pattern), `support/{credits_fixtures,clock,threads}.py`; coverage figures are B2a's |
+| Proofs and probes | written, **not run** (§7) |
+| `pip-audit` / dependency advisories | not run: the B3 dependency check belongs to B3a/B3g's platform section and needs no repeat per slice |
+=== B3c-payments.md
+| `payments/reconcile.py`, `refund_reconcile.py`, `tasks.py` | reviewed (not run: no worker or beat on this stack) |
+| `console/views/erasure.py`, `services/erasure.py` | reviewed (not run: B2b-004 covers the payment side) |
+| `credits/plans/desk.py`, `pricing.py`, `fulfilment.py`; `credits/ledger.py` `claw_back`/`release` | partial — read for context (slice a / B3b owns them) |
+| Plan-holder expiry (`PeriodActivator`, `ExpiryService`) | not reviewed here — slice a / B3b; no time-travel on the stack |
+| `tests/payments/**`, `tests/console/test_{payments_board,…}.py` | not reviewed — test quality belongs to B1b/B2b |
+=== B3d-lessons-api.md
+| `renames.py` | partial: first 40 lines (a data-migration helper, no API path) |
+| `management/commands/flow.py` | partial: header and user lookup read, the rest skimmed (operator CLI; B1g-032) |
+| `migrations/0001`–`0022` | not reviewed: no security rule lives in them; B1g-024 covers the squash |
+**Business rules and checks, each with its verdict:** ownership on all 27 routes and every nested id (no gap); key and answer leakage in every serializer and the four SSE event kinds (none through a serializer; the stream leak is B3d-007); forward-only enforce
+=== B3e-quizzes-core.md
+| `onboarding/catalogue.json` (data, 983 lines) | partial: loaded and its family keywords read for the proof; titles not read line by line (data, not code) |
+| `quizzes/migrations`, `marketing/migrations` | not reviewed: schema only (the testimonial check constraints were read in `models.py`) |
+| `core/proxy_probe.py`, `core/checks.py`, `core/exceptions.py` | not reviewed: B3a's slice (read `proxy_probe.py` and `exceptions.py` for the probe command and the error shape only) |
+| Code outside the slice read for what the slice calls: `lessons/{attempts,idempotency,metering,runner,effects}.py`, `graph/{quiz_config,attempt_stores,prompts/grading,validators/grading,nodes/grading,questions/quiz_blueprint}.py`, `llm_registry/{ratelimit,rec
+| Dependencies (`pip-audit`, advisories) | not reviewed: B3a-008 covers Django; no advisory work done here |
+| Live behaviour of every endpoint | not reviewed: no stack; see section 7 |
+=== B3f-console.md
+| `services/routing.py` | partial: header, data classes and the validator's contract read; its checks exercised through P7 (a `base_url` in `overrides.params` is refused); the remaining 280 lines are validation and presenters with no I/O |
+| `services/overview.py`, `attention.py`, `revenue.py`, `prices.py` (last 40 lines) | partial: aggregate reads over `ModelCall`, lessons and payments; grepped for raw SQL, outbound calls and unsafe formatting (none); not read line by line |
+=== B3g-llm-untrusted.md
+| `llm_registry/models.py` | partial: lines 1-200 (`Provider`, `LLMModel`); `NodeConfig`, `NodeModelBinding`, `ModelCall` fields (200-443) read only by grep for secrets and retention |
+| `llm_registry/resolver.py` | partial: snapshot and `_build` and `_resolve_binding` (lines 20-70, 100-186) |
+| `llm_registry/serialization.py` | partial: skimmed (function list); no learner-reachable path |
+| `llm_registry/seed.py`, `node_specs.py`, `usage.py`, `costing.py`, `prices.py`, `strict_schema.py`, `signals.py`, `node_configs.py`, `apps.py`, `management/commands/*`, `migrations/*` | not reviewed in full: no learner-reachable security surface found by gre
+| `sandbox/src/scope/{blocks,assessment,shell}.tsx` | partial: grepped for sinks (`dangerouslySetInnerHTML`, `href`, `window.`, `postMessage`, `post(`), not read line by line |
+| `sandbox/fixtures/{good,bad}/*` | not reviewed in this run (B1j read all 28; the new forms need new fixtures, B3g-002) |
+| Dependency advisories (Django, DRF, LangGraph, Celery, httpx, Pillow, playwright, sucrase, esbuild) | not reviewed: no web search in this slice's brief; the versions are in `backend/uv.lock` (Django 5.2.17, DRF 3.18.1, LangGraph 1.2.12, Celery 5.6.3, httpx 0
+| Live behaviour: injection resistance of every model prompt, the grader, the vision check, the repair model; a popup in the real Chromium; the iframe's navigation | not reviewed: needs the stack or live calls (probes P1, P2, P5) |
+=== B4-deploy-readiness.md
+| Other migrations (`lessons/*`, `llm_registry/*`, `credits/0004-0009`, `payments/*`, `quizzes/0001`) | partial: operation types listed with `grep` (RunPython, RunSQL, AddIndex, AddConstraint, RemoveField); no SQL generated |
+| Image size, memory per process, peak connections, checkpoint table growth, real restore, real two-container migration race, `sh -c` signal forwarding | **not measured** (no Docker); each is an estimate or a Suspected note, with the command that settles it in
+| `pip-audit` | not run (no network); B4-017 relies on B3a-008 |
+| Frontend production build | not reviewed beyond `package.json` scripts and `next.config.ts` (F3-007 and D1 own it) |
+=== F1-frontend-design.md
+| `/lessons/[id]` preparing Quick check, Quick check deck (card, "I don't know", keyboard focus), Basics check | partial: the Basics check was not reached (my "I don't know" picks were not registered, the lesson went to Proficient) |
+| `/buy/return` unknown order, no order | partial: confirming/fulfilled/failed states need a real order flow, not captured |
+| Comparison with `socra-mockup.html` screen by screen | partial: used as the token and component reference; not screenshotted per screen |
+=== F2a-app-shell.md
+| their 21 `*.test.ts` files | run (251 pass); `api`, `route-guard`, `safe-redirect` test bodies read, the others by header and case list only (partial) |
+| `lib/types.ts` (968 lines) | partial: read lines 1-330 fully (user, profile, lessons, quizzes basics, sheets, run events); lines 330-968 (attempts, quick quizzes, whole console section) listed by type name with their endpoints and not compared to the backend
+| knip | not run (see Tooling) |
+| Turbopack production build | not run (symlink limitation); webpack build run instead |
+=== F2b-lessons-ui.md
+| Browser behaviour (keyboard, overlay, iframe sizing, Hindi) | not reviewed, no browser allowed; findings marked Likely/Suspected accordingly |
+=== F2c-attempts-ui.md
+| The 19 `lib/*.test.ts` files of the slice | partial: all headers, use-case lists and test names read; bodies read in full for `attempt-flow.test.ts`, and in part for `deck-session`, `question-inputs`, `quiz-list`, `test-report`; the others are green and thei
+| Production build, bundle size of the editor, any browser behaviour | not reviewed: no build or browser allowed for this stage (F1 owns it) |
+=== F2d-console-1.md
+| `next build` (route sizes, first-load JS, warnings; Recharts weight on Overview and Usage) | not reviewed: F1 builds once for the whole frontend |
+| Browser behaviour (focus, screen reader, 400 px layout, hydration) | not reviewed: no browser allowed; hydration reasoned from the code (the console views sit below `Suspense` boundaries for `useSearchParams` and the gate renders a skeleton on the server and
+=== F2e-console-2.md
+| Cross-read for context, not audited (F2a/F2d scope): `lib/console-api.ts`, `console-queries.ts`, `console-failure.ts`, `components/console/{save-bar, unsaved-guard, use-console-query, field-row}.tsx`, `components/confirm-dialog.tsx`, `app/console/(shell)/*/p
+| Backend cross-checks: `console/serializers_credits.py`, `console/services/{wallets, credit_config, payments, prices}.py`, `payments/refunds.py` (`mark_failed`), `credits/ledger.py:adjust`, `credits/models.py:CreditSettings`, `lessons/models.py:FlowSettings`,
+| Next build route sizes and first-load JS | not reviewed: belongs to F1 (one production build for the whole frontend) |
+| Browser behaviour (focus, drag-and-drop, 400px layout) | not reviewed: no browser in this stage; X2/F1 |
+=== F2f-money-public.md
+| Browser behaviour (bfcache, mobile layout, focus, `pdftotext` of a real lesson PDF) | not reviewed, no browser; F2f-008 is Suspected for that reason |
+| `knip` | not run (hand-checked dead code instead) |
+=== F3-frontend-security.md
+| `app/auth/**` (page, auth-form, verify, reset, forgot, finish) | partial: `page.tsx` files and every `router.push(next)` read; the form bodies were sink-scanned |
+| `sandbox/src/scope/{blocks,assessment,index}.tsx`, `sandbox/scripts/*` | partial: sink-scanned (no `innerHTML` other than `code.tsx`, no `href`/`src` other than `figure.tsx`); scan and render check belong to B1j/B3g |
+| `components/payments/{gateway-picker,one-time-card,plan-card,use-order-watch}`, `lib/payments/{buy-choices,gateway-choices,order-watch,payment-words}`, `app/buy/**` | partial: sink-scanned; amounts traced to the server order |
+| `app/console/**` (18 files), `components/console/**` (73 files) | partial: sink-scanned; no `dangerouslySetInnerHTML`, no `href` from data except the reviewed ones; all text through React escaping |
+| `components/lessons/**` (49), `components/quizzes/**`, `components/credits/**`, `components/profile/**`, `components/landing/**`, `components/legal/**`, `components/contact/**`, `components/onboarding/**`, `components/ui/**` (other than chart) | partial: sin
+| `app/lessons/**`, `app/quizzes/**`, `app/wallet/**`, `app/streak/**`, `app/profile/**`, `app/onboarding/**`, `app/contact`, `app/privacy`, `app/terms`, `app/error.tsx`, `app/global-error.tsx`, `app/not-found.tsx` | partial: sink-scanned; route and `next=` ha
+| `lib/**` other than the above (about 140 files: view-models, API wrappers, words, forms) | partial: sink-scanned (no network, DOM or storage sink except `lesson-book.ts`, `deck-session.ts`, `onboarding-flow.ts`, `pending-*.ts`, `notice-dismissals.ts`, all UI
+| `lib/pdf/*` | partial: text-only rendering with `@react-pdf/renderer`, no HTML |
+| Frontend tests (`*.test.ts`, 140 files) | not reviewed (not security-relevant); existing `safe-redirect.test.ts` does not contain the `/.//evil.com` family (see F3-001) |
+| Production build output (`.next/static`, source maps, bundle comments, secrets in bundles) | **not reviewed**: a production build was not run (memory, and F1 owns the build); inferred from config only (F3-007, F3-016) |
+| Real-browser behaviour (iframe navigation, WebRTC, `router.push("//evil.com")`) | **not reviewed**: no browser allowed in this stage; handed to B3g (F3-001, F3-004) |
+=== FINAL-REPORT.md
+=== FIX-PLAN.md
+=== L1a-llm-quality.md
+| `llm_registry/models.py` (`NodeModelBinding.problems`, `ModelCall`), `serialization.py`, `node_configs.py` | partial: the parts that decide bindings, caps, effort and logging |
+| `graph/nodes/*` authoring and build nodes, `graph/questions/{finisher,criteria,concepts,planner,blueprint}.py`, `graph/media/*` | partial: how prompts and validators are wired was read; their own logic belongs to B1i/B1j |
+| Node: `learner.assess`, `prerequisites.plan` | reviewed (Part A); live: partial (1 and 2 calls in P5) |
+| Node: `lesson.plan` | reviewed (Part A); live: partial (3 calls on the 120b layer) |
+| Node: `study.generate`, `page.generate`, `test.generate`, `interactive.plan`, `media.search`, `media.verify`, `interactive.generate`, `alignment.judge`, `page.compile`, `code.repair`, `runtime.repair` | reviewed (Part A); live: not reviewed — Gemini-only or 
+| Part E cost | partial: Groq share measured; full lesson needs L1b |
+=== X1-integration.md
+| `lib/quizzes-api.ts`, `lib/quiz-messages.ts`, `lib/quiz-config-form.ts` | reviewed (all calls probed; a quiz made from lessons not run beyond its price) |
+| `lib/console-api.ts`, `lib/console-credits`, `console-signin`, `console-testimonials` | reviewed (44 of 44 routes probed for reads; writes probed for providers, models, flow settings, testimonials, prices, plans, settings, wallet, exempt, refund, signups, au
+| `app/api/[...path]/route.ts`, `app/api/session/route.ts`, `proxy.ts` | partial: read in full, not run (frontend not started) |
+| Browser behaviour (rendering, EventSource, fetch abort, cookies in a real browser) | not reviewed: no frontend, no browser |

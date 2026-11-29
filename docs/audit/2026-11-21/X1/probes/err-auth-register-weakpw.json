@@ -1,0 +1,14 @@
+{
+ "request": "POST /api/auth/register",
+ "status": 400,
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Please correct the highlighted fields.",
+  "code": "invalid",
+  "fields": {
+   "password": [
+    "This password is too short. It must contain at least 8 characters."
+   ]
+  }
+ }
+}

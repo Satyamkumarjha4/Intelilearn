@@ -1,0 +1,15 @@
+{
+ "request": "GET /api/auth/oauth/finish",
+ "persona": "anon",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, POST, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "error"
+ }
+}

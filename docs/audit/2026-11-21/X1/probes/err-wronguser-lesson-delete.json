@@ -1,0 +1,15 @@
+{
+ "request": "DELETE /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, DELETE, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "Not found.",
+  "code": "not_found"
+ }
+}

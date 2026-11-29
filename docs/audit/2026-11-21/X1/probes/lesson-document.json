@@ -1,0 +1,298 @@
+{
+ "request": "GET /api/lessons/7cd350d2-a12d-4dd7-9aee-f0ca35ceb07e/document",
+ "persona": "history",
+ "body_sent": null,
+ "status": 200,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "GET, HEAD, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "code": "// Lesson document assembled by Socra. Content comes from LESSON (injected data).\n\nconst Interactive_advanced_widget = withBoundary(\"Interactive_advanced_widget\", (() => {\n  function Interactive_advanced_widget() {\n    const point = useMovablePoint([1, 1]);\n    return (\n      <Mafs height={300}>\n        <Coordinates.Cartesian />\n        <Plot.OfX y={(x) => point.y * Math.sin(x)} />\n        {point.element}\n      </Mafs>\n    );\n  }\n  return Interactive_advanced_widget;\n})());\n\nconst Interactive_core_widget = withBoundary(\"Interactive_core_widget\", (() => {\n  function Interactive_core_widget() {\n    const items = [2, 5, 8, 12, 16, 23, 38, 56, 72, 91];\n    const target = 23;\n    const [lo, setLo] = useState(0);\n    const [hi, setHi] = useState(items.length - 1);\n    const mid = Math.floor((lo + hi) / 2);\n    const done = lo > hi || items[mid] === target;\n    const step = () => {\n      if (done) return;\n      if (items[mid] < target) setLo(mid + 1);\n      else setHi(mid - 1);\n    };\n    const reset = () => { setLo(0); setHi(items.length - 1); };\n    return (\n      <div className=\"flex flex-col gap-3 rounded-lg border p-4\">\n        <p className=\"text-sm\">Looking for {target} in a sorted list. low = {lo}, high = {hi}, mid = {mid}.</p>\n        <div className=\"flex flex-wrap gap-1\">\n          {items.map((x, i) => (\n            <span key={i} className={\"rounded border px-2 py-1 text-sm \" + (i === mid && !(lo > hi) ? \"bg-primary text-primary-foreground\" : i < lo || i > hi ? \"opacity-30\" : \"\")}>{x}</span>\n          ))}\n        </div>\n        <div className=\"flex gap-2\">\n          <Button onClick={step}>Step</Button>\n          <Button variant=\"outline\" onClick={reset}>Reset</Button>\n        </div>\n        <p className=\"text-sm text-muted-foreground\">{done ? (items[mid] === target ? \"Found it at index \" + mid : \"Not in the list\") : \"Press Step\"}</p>\n      </div>\n    );\n  }\n  return Interactive_core_widget;\n})());\n\nconst Interactive_introduction_widget = withBoundary(\"Interactive_introduction_widget\", (() => {\n  function Interactive_introduction_widget() {\n    const [part, setPart] = useState(\"cell\");\n    const labels = { cell: \"The whole cell\", nucleus: \"The nucleus holds the genes\", membrane: \"The membrane controls what passes\" };\n    return (\n      <div className=\"flex flex-col gap-2 rounded-lg border p-4\">\n        <svg viewBox=\"0 0 200 120\" className=\"h-40 w-full\" role=\"img\" aria-label=\"Labelled diagram\">\n          <ellipse cx=\"100\" cy=\"60\" rx=\"80\" ry=\"45\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"3\" onClick={() => setPart(\"membrane\")} />\n          <circle cx=\"100\" cy=\"60\" r=\"18\" fill=\"currentColor\" opacity=\"0.4\" onClick={() => setPart(\"nucleus\")} />\n        </svg>\n        <p className=\"text-sm\">{labels[part]}</p>\n        <Button variant=\"outline\" onClick={() => setPart(\"cell\")}>Reset</Button>\n      </div>\n    );\n  }\n  return Interactive_introduction_widget;\n})());\n\nfunction Page_introduction() {\n  const page = LESSON.pages.introduction;\n  return (\n    <PageFrame title={page.title}>\n      {page.sections.map((section) => (\n        <Section key={section.id} section={section}>\n          {section.id === \"s1\" ? (<><Interactive_introduction_widget /></>) : null}\n        </Section>\n      ))}\n      <KeyPoints title=\"Summary\" points={[page.summary]} />\n    </PageFrame>\n  );\n}\n\nfunction Page_core() {\n  const page = LESSON.pages.core;\n  return (\n    <PageFrame title={page.title}>\n      {page.sections.map((section) => (\n        <Section key={section.id} section={section}>\n          {section.id === \"s1\" ? (<><Interactive_core_widget /></>) : null}\n        </Section>\n      ))}\n      <KeyPoints title=\"Summary\" points={[page.summary]} />\n    </PageFrame>\n  );\n}\n\nfunction Page_advanced() {\n  const page = LESSON.pages.advanced;\n  return (\n    <PageFrame title={page.title}>\n      {page.sections.map((section) => (\n        <Section key={section.id} section={section}>\n          {section.id === \"s1\" ? (<><Interactive_advanced_widget /></>) : null}\n        </Section>\n      ))}\n      <KeyPoints title=\"Summary\" points={[page.summary]} />\n    </PageFrame>\n  );\n}\n\nconst PAGES = [\n  { key: \"introduction\", title: LESSON.pages.introduction.title, render: Page_introduction },\n  { key: \"core\", title: LESSON.pages.core.title, render: Page_core },\n  { key: \"advanced\", title: LESSON.pages.advanced.title, render: Page_advanced },\n];\n\nfunction LessonDocument() {\n  return <LessonShell pages={PAGES} />;\n}\n\nrender(<LessonDocument />);\n",
+  "code_version": 1,
+  "has_embedded_test": false,
+  "data": {
+   "title": "Binary search",
+   "topic": "Binary search",
+   "level": "proficient",
+   "pages": {
+    "core": {
+     "key": "core",
+     "title": "Binary search: core",
+     "summary": "A recap of the core page.",
+     "sections": [
+      {
+       "id": "s1",
+       "body": "The main idea of Binary search is the focus of this section. The key thing to understand about the main idea of binary search is how it fits the rest of Binary search. The key thing to understand about the main idea of binary search is how it fits the rest of Binary search. The key thing to understand about the main idea of binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "The main idea of Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say the main idea of binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "The main idea of Binary search"
+       ],
+       "formulas": [
+        {
+         "latex": "T(n) = O(\\log n)",
+         "explanation": "Cost as the input grows."
+        }
+       ],
+       "key_points": [
+        "The main idea of Binary search: know what it is.",
+        "The main idea of Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply The main idea of Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "body": "A worked example of Binary search is the focus of this section. The key thing to understand about a worked example of binary search is how it fits the rest of Binary search. The key thing to understand about a worked example of binary search is how it fits the rest of Binary search. The key thing to understand about a worked example of binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "A worked example of Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say a worked example of binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "A worked example of Binary search"
+       ],
+       "formulas": [],
+       "key_points": [
+        "A worked example of Binary search: know what it is.",
+        "A worked example of Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply A worked example of Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "body": "The usual steps of Binary search is the focus of this section. The key thing to understand about the usual steps of binary search is how it fits the rest of Binary search. The key thing to understand about the usual steps of binary search is how it fits the rest of Binary search. The key thing to understand about the usual steps of binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "The usual steps of Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say the usual steps of binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "The usual steps of Binary search"
+       ],
+       "formulas": [],
+       "key_points": [
+        "The usual steps of Binary search: know what it is.",
+        "The usual steps of Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply The usual steps of Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      }
+     ]
+    },
+    "advanced": {
+     "key": "advanced",
+     "title": "Binary search: advanced",
+     "summary": "A recap of the advanced page.",
+     "sections": [
+      {
+       "id": "s1",
+       "body": "Limits of Binary search is the focus of this section. The key thing to understand about limits of binary search is how it fits the rest of Binary search. The key thing to understand about limits of binary search is how it fits the rest of Binary search. The key thing to understand about limits of binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "Limits of Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say limits of binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "Limits of Binary search"
+       ],
+       "formulas": [
+        {
+         "latex": "T(n) = O(\\log n)",
+         "explanation": "Cost as the input grows."
+        }
+       ],
+       "key_points": [
+        "Limits of Binary search: know what it is.",
+        "Limits of Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply Limits of Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "body": "Common mistakes in Binary search is the focus of this section. The key thing to understand about common mistakes in binary search is how it fits the rest of Binary search. The key thing to understand about common mistakes in binary search is how it fits the rest of Binary search. The key thing to understand about common mistakes in binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "Common mistakes in Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say common mistakes in binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "Common mistakes in Binary search"
+       ],
+       "formulas": [],
+       "key_points": [
+        "Common mistakes in Binary search: know what it is.",
+        "Common mistakes in Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply Common mistakes in Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "body": "Where Binary search is used is the focus of this section. The key thing to understand about where binary search is used is how it fits the rest of Binary search. The key thing to understand about where binary search is used is how it fits the rest of Binary search. The key thing to understand about where binary search is used is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "Where Binary search is used",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say where binary search is used out loud once."
+        }
+       ],
+       "concepts": [
+        "Where Binary search is used"
+       ],
+       "formulas": [],
+       "key_points": [
+        "Where Binary search is used: know what it is.",
+        "Where Binary search is used: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply Where Binary search is used to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      }
+     ]
+    },
+    "introduction": {
+     "key": "introduction",
+     "title": "Binary search: introduction",
+     "summary": "A recap of the introduction page.",
+     "sections": [
+      {
+       "id": "s1",
+       "body": "What Binary search is is the focus of this section. The key thing to understand about what binary search is is how it fits the rest of Binary search. The key thing to understand about what binary search is is how it fits the rest of Binary search. The key thing to understand about what binary search is is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "What Binary search is",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say what binary search is out loud once."
+        }
+       ],
+       "concepts": [
+        "What Binary search is"
+       ],
+       "formulas": [
+        {
+         "latex": "T(n) = O(\\log n)",
+         "explanation": "Cost as the input grows."
+        }
+       ],
+       "key_points": [
+        "What Binary search is: know what it is.",
+        "What Binary search is: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply What Binary search is to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s2",
+       "body": "Why Binary search matters is the focus of this section. The key thing to understand about why binary search matters is how it fits the rest of Binary search. The key thing to understand about why binary search matters is how it fits the rest of Binary search. The key thing to understand about why binary search matters is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "Why Binary search matters",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say why binary search matters out loud once."
+        }
+       ],
+       "concepts": [
+        "Why Binary search matters"
+       ],
+       "formulas": [],
+       "key_points": [
+        "Why Binary search matters: know what it is.",
+        "Why Binary search matters: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply Why Binary search matters to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      },
+      {
+       "id": "s3",
+       "body": "The vocabulary of Binary search is the focus of this section. The key thing to understand about the vocabulary of binary search is how it fits the rest of Binary search. The key thing to understand about the vocabulary of binary search is how it fits the rest of Binary search. The key thing to understand about the vocabulary of binary search is how it fits the rest of Binary search. Try it on a small example of your own, then check your reasoning against the worked example below.",
+       "heading": "The vocabulary of Binary search",
+       "callouts": [
+        {
+         "kind": "tip",
+         "text": "Say the vocabulary of binary search out loud once."
+        }
+       ],
+       "concepts": [
+        "The vocabulary of Binary search"
+       ],
+       "formulas": [],
+       "key_points": [
+        "The vocabulary of Binary search: know what it is.",
+        "The vocabulary of Binary search: know when to use it."
+       ],
+       "code_snippets": [],
+       "worked_examples": [
+        {
+         "problem": "Apply The vocabulary of Binary search to a tiny case.",
+         "solution": "Step 1, then step 2."
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "final_test": {
+    "title": "Test your understanding",
+    "questions": []
+   },
+   "media": {}
+  }
+ }
+}

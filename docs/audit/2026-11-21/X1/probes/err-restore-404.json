@@ -1,0 +1,15 @@
+{
+ "request": "POST /api/lessons/c249cb9d-884f-4e01-82e5-43ef282a72f3/versions/99/restore",
+ "persona": "new-learner",
+ "body_sent": null,
+ "status": 404,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "POST, OPTIONS"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "That version of the lesson does not exist.",
+  "code": "not_found"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "request": "DELETE /api/console/models/1",
+ "persona": "staff",
+ "body_sent": null,
+ "status": 409,
+ "headers": {
+  "content-type": "application/json",
+  "allow": "PATCH, DELETE, OPTIONS",
+  "cache-control": "no-store"
+ },
+ "set_cookie_names": [],
+ "response": {
+  "detail": "fake/fake-model is used by alignment.judge, code.repair, diagnostic.generate, diagnostic.review, interactive.generate, interactive.plan, learner.assess, lesson.plan, media.search, media.verify, page.compile, page.generate, prerequisites.plan, runtime.repair, study.generate, test.generate, test.grade, topic.traits. Take it out of those steps first.",
+  "code": "model_in_use",
+  "nodes": [
+   "alignment.judge",
+   "code.repair",
+   "diagnostic.generate",
+   "diagnostic.review",
+   "interactive.generate",
+   "interactive.plan",
+   "learner.assess",
+   "lesson.plan",
+   "media.search",
+   "media.verify",
+   "page.compile",
+   "page.generate",
+   "prerequisites.plan",
+   "runtime.repair",
+   "study.generate",
+   "test.generate",
+   "test.grade",
+   "topic.traits"
+  ]
+ }
+}

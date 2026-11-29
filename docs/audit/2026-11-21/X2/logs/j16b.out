@@ -1,0 +1,8 @@
+  repair response 202 {"run_id":"6f0b3f3e-f135-4ff3-b44f-09e73625bcea"}
+  t=3s overlay: none
+  t=15s overlay: none
+  t=30s overlay: none
+  t=50s overlay: none
+  buttons:  | AL Asha Learner | PDF | | Introduction | Core | Advanced | ← Previous page | Next page →
+  after Enter on 'Next page' under the overlay: Page 2 of 3
+  lesson: ready active run: null bal=14 txsum=14 consistent held=[["quiz.create",2]] last=hold-2@quiz.create(held) commit+0@lesson.followup(committed)

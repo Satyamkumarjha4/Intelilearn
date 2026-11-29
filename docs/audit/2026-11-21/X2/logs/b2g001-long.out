@@ -1,0 +1,11 @@
+ledger before bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed) grant+30@
+redis stopped
+after submit with redis down (52s): url /lessons/0348d351-6b64-4d21-8a78-632de38e69b3
+toasts: 
+page: My lessons Fractions Fractions 1 Diagnose (you are here) 2 Your level 3 Learn 4 Test 5 Revisit Quick check done! Sending your answers…
+redis back
+lesson awaiting_diagnostic error: 
+ledger bal=28 txsum=28 consistent held=[] last=grant+1@ commit+0@lesson.create(committed) hold-3@lesson.create(committed) grant+30@
+page: My lessons Fractions Fractions Mastery Diagnose (done) Mastered (done) 3 Pick a sheet (you are here) 4 Study 10 out of 10. You already know this! No need for a full lesson. Pick a sheet to keep it sharp. What would you like next? Continue with an Expert lesson A full lesson pitched at your level, with a test at the end. Goes straight to the hard parts Includes a test you can retake Costs 7 credits
+buttons:  | AL Asha Learner | Start my Expert lesson | Review answers
+MAIL x2-b2g2-mx0uglyktwn@example.test LESSON 0348d351-6b64-4d21-8a78-632de38e69b3
